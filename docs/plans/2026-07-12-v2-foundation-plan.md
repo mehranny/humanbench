@@ -1697,3 +1697,4 @@ Out of scope by design (Layer 2 / later plans): G1–G6 grading, G2 trap battery
 
 - Task 1: `vitest.config.ts` scoping `npm test` to `src/**` was pre-authorized by the controller dispatch (v1 `lib/*.test.ts` fail for environmental reasons: they expect a Next.js build and a sibling `dev/app` layout this repo does not have). v1 tests are out of scope for v2 `npm test`; revisit when Plan 3 ports the logs surface.
 - Task 1: the `.superpowers/` line in `.gitignore` was added by the controller during branch setup, not by the implementer.
+- Task 6 (post-review amendment): the brief's `validateObjection` opener regex `/^(none|n\/a|no objection)/i` is defective — it substring-matches "Nonetheless…" and wrongly rejects substantive objections. Amended to require a word boundary after the opener; regression tests for "Nonetheless…" (accepted) and bare "None."/"n/a" (rejected) are mandatory. Spec P2 intent governs over the plan's literal regex.
