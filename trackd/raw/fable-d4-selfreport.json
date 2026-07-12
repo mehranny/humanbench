@@ -1,0 +1,12 @@
+{
+  "_role": "fable D4 SELF-REPORT artifact. For the 6 fable-generated passages, fable (the generator) saw its own continuation alongside the author's ACTUAL paragraph N+1 and published impressed/level/underwhelmed + one line why. Dispatched as a Claude subagent (model fable). Consumed by d4-judge.mjs.",
+  "_model": "fable",
+  "selfReports": {
+    "Karpathy-P1": { "verdict": "level", "why": "I anticipated his core thesis (silent failure, not off-the-shelf, paranoia required) almost beat for beat, but his 'X does not magically' litany and leaky-abstraction callback have a specificity and voice mine lacks — a fair draw." },
+    "Cherny-P2": { "verdict": "level", "why": "He pivoted to concrete personal logistics (schedule, morning routine, mental health) which I didn't predict; my writing-culture paragraph is arguably more insightful but more generic — neither clearly wins." },
+    "swyx-P1": { "verdict": "level", "why": "I independently landed his exact key move ('talk to yourself from 3 months ago') and expanded it; his version is tighter and punchier, mine more complete — roughly even." },
+    "Olah-P2": { "verdict": "impressed", "why": "He pivoted somewhere I didn't see coming — getting scooped as free validation of your idea pipeline — a sharper, more surprising reframe than my predictable mentor-simulator elaboration." },
+    "Hotz-P1": { "verdict": "underwhelmed", "why": "My 'no moat, anyone can torrent it' riff is a tighter, punchier version of his worldview than his actual looser paragraph, though I missed his concessive 'the model is pretty good' turn." },
+    "Askell-P2": { "verdict": "level", "why": "She moved to her real target (governance structures as the high-stakes case) while I built the safety-margin engineering analogy; hers advances the essay's argument, mine deepens the concept — comparable quality." }
+  }
+}

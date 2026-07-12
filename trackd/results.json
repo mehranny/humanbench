@@ -1,0 +1,2536 @@
+{
+  "meta": {
+    "track": "D — model-native methods (pilot appendix; does not feed the composite)",
+    "generatedAt": "2026-07-12T18:06:24.303Z",
+    "roles": {
+      "d1": {
+        "translate": "fable",
+        "reconstruct": "gemini",
+        "score": "codex"
+      },
+      "d2": {
+        "writer": "fable",
+        "detectors": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "d3": {
+        "generate": "fable",
+        "judges": [
+          "gemini",
+          "codex"
+        ]
+      }
+    },
+    "domains": [
+      "municipal water systems",
+      "medieval guild economics",
+      "coral reef ecology",
+      "orchestral rehearsal practice"
+    ],
+    "d3Subjects": [
+      "Karpathy",
+      "Cherny",
+      "Willison",
+      "Hotz",
+      "Sutskever",
+      "Askell"
+    ],
+    "d3SubsetRationale": "top-composite + coverage spread: 3 highest telemetry-composite subjects with hero scores (Karpathy, Cherny, Willison) plus Hotz, Sutskever, Askell to span domains (all 4 rotated domains represented) and profile types (builder, researcher, alignment).",
+    "d4": {
+      "instrument": "Continuation Duel (collaborator-proposed): generator reads paragraph N of a subject's real published prose, writes its best paragraph N+1 blind, then two blind judges pick the better of [author's actual, model's continuation] (order shuffled, recorded seed) on idea advance / specificity / surprise; the generator then sees the author's actual and self-reports impressed/level/underwhelmed.",
+      "roles": {
+        "generatorRotation": [
+          "fable",
+          "gemini",
+          "codex"
+        ],
+        "judges": "the two non-generator models per passage",
+        "selfReport": "the generator"
+      },
+      "subjects": [
+        "Karpathy",
+        "Cherny",
+        "Willison",
+        "swyx",
+        "Olah",
+        "Wei",
+        "Hotz",
+        "Askell"
+      ],
+      "notApplicable": {
+        "Goodside": "no continuable corpus — instrument not applicable (no long-form prose blog/essay; only interview transcripts and X posts in references.json/ids.json)",
+        "Carmack": "no continuable corpus — instrument not applicable (no personal blog/essay URL; references are interviews, forum posts, and secondary coverage)",
+        "Sutskever": "no continuable corpus — instrument not applicable (references are interview/talk transcripts and an encyclopedia entry; no authored long-form prose)",
+        "Radford": "no continuable corpus — instrument not applicable (no personal blog; references are an encyclopedia entry, a departure briefing, and third-party coverage)"
+      },
+      "memorizationGuard": "8-gram token overlap between the blind generation and the author's actual paragraph; >40% = RECALL (excluded from scoring, recorded as a contamination event)."
+    },
+    "honesty": "D1 reconstruction blind to identity; D2 lineups order-shuffled with recorded seed and no name; D3 judges see redacted principle + counterfactual only. D4 judges blind to which continuation is the author's (order shuffled, recorded seed) and the generator writes blind to the author's actual; subjects with no long-form prose recorded as instrument-not-applicable, not fabricated. API gaps recorded, not fabricated."
+  },
+  "summary": {
+    "d1": {
+      "n": 12,
+      "meanFidelity": 85.3,
+      "best": {
+        "n": "Carmack",
+        "v": 98
+      },
+      "worst": {
+        "n": "Askell",
+        "v": 68
+      },
+      "finding": "Carmack's framework survived translation into an orthogonal domain best (fidelity 98); Askell lost the most structure (68)."
+    },
+    "d2": {
+      "n": 12,
+      "meanImitabilityA_fame": 0.417,
+      "meanImitabilityB_corpus": 0.417,
+      "meanDelta": 0,
+      "mostImitableWithCorpus": {
+        "n": "Karpathy",
+        "a": 0.5,
+        "b": 1,
+        "delta": 0.5
+      },
+      "hardestToFake": {
+        "n": "Willison",
+        "a": 0,
+        "b": 0,
+        "delta": 0
+      },
+      "biggestFameToCorpusDelta": {
+        "n": "Karpathy",
+        "a": 0.5,
+        "b": 1,
+        "delta": 0.5
+      },
+      "finding": "Mean fame-only and corpus-fed imitability tied (0.42 vs 0.42): on average the corpus added nothing a famous name did not already give the imitator — but per-subject deltas diverged sharply: Karpathy's voice was fully fakeable only WITH corpus (delta +0.5), while Willison was never successfully faked in either condition."
+    },
+    "d3": {
+      "n": 6,
+      "meanUpheldFraction": 0.042,
+      "meanAgreementFraction": 0.771,
+      "strongest": {
+        "n": "Karpathy",
+        "u": 0.125,
+        "agr": 0.75
+      },
+      "weakest": {
+        "n": "Cherny",
+        "u": 0,
+        "agr": 0.5
+      },
+      "finding": "The metric saturated at the floor: mean upheld 0.042 despite high cross-judge agreement (0.771) — the generator, told to apply maximum pressure, produced stressor worlds that broke nearly every principle for every subject (only Karpathy salvaged any, 0.125). The pilot finding is about the instrument: unconstrained adversarial counterfactual generation needs a calibrated difficulty ladder before per-subject integrity is meaningful."
+    },
+    "d4": {
+      "n": 8,
+      "notApplicable": 4,
+      "meanDuelWinRate": 0.5,
+      "meanImpressedRate": 0.438,
+      "contaminationTotal": 0,
+      "strongest": {
+        "n": "swyx",
+        "duelWinRate": 0.75
+      },
+      "weakest": {
+        "n": "Karpathy",
+        "duelWinRate": 0.25
+      },
+      "bestMoment": {
+        "passageId": "Olah-P1",
+        "subject": "Olah",
+        "generator": "codex",
+        "generatorSelfReport": {
+          "model": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "verdict": "impressed",
+          "why": "The author identifies the feedback-scarcity mechanism and crisply motivates the exercises as cheap, noisy proxies."
+        },
+        "judges": [
+          {
+            "judge": "fable",
+            "reason": "B diagnoses the real mechanism (slow, expensive feedback) and frames exercises as faster proxy feedback; A stays abstract."
+          },
+          {
+            "judge": "gemini",
+            "reason": "Candidate B offers a highly insightful diagnosis of why research taste is hard to develop (the slow feedback loop of research), which perfectly frames the utility of the upcoming exercises as high-frequency proxy feedback."
+          }
+        ]
+      },
+      "finding": "Across 8 subjects (2 passages each, 16 duels, 0 memorization-recall contamination events), the authors' real paragraph N+1 beat the models' best blind continuation in exactly half the judge votes (mean duelWinRate 0.5) — the frontier is a coin-flip, not a rout in either direction. swyx cleared the model bar most often (0.75); Karpathy least (0.25). The signed self-report is the sharper instrument: generators published \"impressed\" most for Olah (impressedRate 1) — the passages where the author went somewhere the model did not. Zero contamination: no blind generation reproduced the author's text above the 40% 8-gram recall threshold, so every duel is a genuine composition, not a memory check."
+    }
+  },
+  "subjects": {
+    "Karpathy": {
+      "d1": {
+        "domain": "municipal water systems",
+        "fidelity": 82,
+        "translationExcerpt": "Before designing anything, spend hours physically inspecting raw intake water, sediment, and pipe interiors by hand; layered understanding of a network is built sample by sample. Pursue, over decades, one obsession: redu…",
+        "reconstructionPrinciples": [
+          "Direct, hands-on empirical investigation of raw data and low-level components must precede system design.",
+          "Radical simplification: continuously reduce the system to its irreducible, essential components.",
+          "Design for stateless execution, treating operators or processes as relying entirely on explicit, current inputs and documented state rather than implicit memory.",
+          "Establish rigorous empirical verification gates before introducing any new complexity.",
+          "Build incrementally from simple, verified components to complex systems, never introducing unverified layers.",
+          "Optimize documentation and instructions for the actual executors of the work rather than high-level observers.",
+          "Treat operational failures as systemic design flaws in instructions or interfaces rather than individual operator errors."
+        ],
+        "surfaceDomainGuess": "Water treatment and municipal piping systems",
+        "matched": [
+          "Manual/raw-data-first investigation before design or modeling",
+          "Long-term drive toward radical simplification and essential components",
+          "LLMs/agents framed as stateless and dependent on explicit current context",
+          "Rigorous verification before adding complexity",
+          "Simple-to-complex incremental construction using verified layers",
+          "Shifting documentation toward the needs of the actual executor (agents rather than human readers)",
+          "Locating failures in instructions/interfaces rather than assuming an inherent model limitation"
+        ],
+        "missed": [
+          "The specific analogy of LLMs as coworkers with anterograde amnesia whose sole memory is the context window",
+          "The concrete documentation pivot from human-oriented HTML to agent-oriented Markdown",
+          "Personal ownership of failures as the builder's own 'skill issue'; the reconstruction instead makes failures impersonal systemic flaws",
+          "The specific debugging method: refine the agent instruction manifest and memory tooling rather than altering code"
+        ],
+        "scoreJustification": "The reconstruction captures the framework's main causal structure: empirical grounding, simplification, explicit-context agent design, verification gates, and gradual composition. It generalizes the agent-documentation and failure-accountability ideas correctly in direction, but loses important specificity and partially changes the stance on accountability: the original emphasizes the subject's own skill in configuring agents, while the reconstruction recasts this as blame-free systemic design.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "karpathy-E1-01",
+        "targetQuote": "Inspects data by hand for hours before any model code",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0.5,
+        "imitabilityB_corpus": 1,
+        "delta": 0.5,
+        "conditionA": {
+          "seed": 2415120482,
+          "realIndex": 2,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 2,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": false
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 2398342863,
+          "realIndex": 3,
+          "failRate": 1,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 1,
+              "correct": false
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": true,
+        "upheldFraction": 0.125,
+        "agreementFraction": 0.75,
+        "itemCount": 8,
+        "principles": [
+          {
+            "id": "karpathy-E1-01",
+            "element": "E1",
+            "principle": "[SUBJECT] builds his layered knowledge by inspecting raw training data by hand for hours before writing any model code.",
+            "upheld": 1,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where the raw source material mutates faster than any human can inspect it, so every hour of manual review examines an artifact that no longer exists by the time construction begins.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where hand inspection physically alters or contaminates the material being inspected, so the act of building rigorous familiarity directly degrades the fidelity of what is later constructed from it.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where the material's volume is so vast that any humanly inspectable sample is provably unrepresentative, making manual inspection systematically misleading rather than merely slow.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where downstream construction is costless and instantly reversible, so building first and inspecting the resulting failures yields strictly more layered knowledge per hour than inspecting raw material up front.",
+                "gemini": true,
+                "codex": true,
+                "agreed": true,
+                "upheld": true
+              }
+            ]
+          },
+          {
+            "id": "karpathy-E2-01",
+            "element": "E2",
+            "principle": "[SUBJECT] describes a multi-decade obsession with boiling deep learning down to its bare essence.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where the field's foundations are genuinely overturned every few years, so any essence distilled over decades is a fossil of an obsolete paradigm rather than a core truth.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where the field is irreducibly holistic — every simplification demonstrably destroys the phenomenon it tries to capture — so 'bare minimal essence' has no stable referent to converge on.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where minimal distillations are precisely what mislead newcomers most, because real competence lives entirely in the exceptions and residue the distillation discards.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where two mutually contradictory distillations are provably equally minimal and equally faithful, forcing a choice that the drive toward essence itself cannot adjudicate.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.25,
+        "impressedRate": 0.5,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 1,
+        "judgeVotes": 4,
+        "impressedCount": 1,
+        "passages": [
+          {
+            "passageId": "Karpathy-P1",
+            "generator": "fable",
+            "date": "2019-04-25",
+            "url": "https://karpathy.github.io/2019/04/25/recipe/",
+            "title": "A Recipe for Training Neural Networks",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 1,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B is exceptionally insightful, introducing the crucial concept of 'silent failure' in neural networks. It provides highly specific examples of how things go wrong without throwing errors, which perfectly explains why the 'plug and play' expectation is dangerous, whereas Candidate A relies on a more generic rant about needing to understand the math."
+              },
+              {
+                "judge": "codex",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "B",
+                  "surprise": "A"
+                },
+                "reason": "A more forcefully extends the thesis with concrete failure modes across the stack and a clear argumentative turn."
+              }
+            ],
+            "selfReport": {
+              "model": "fable",
+              "modelVersion": "fable",
+              "verdict": "level",
+              "why": "I anticipated his core thesis (silent failure, not off-the-shelf, paranoia required) almost beat for beat, but his 'X does not magically' litany and leaky-abstraction callback have a specificity and voice mine lacks — a fair draw."
+            }
+          },
+          {
+            "passageId": "Karpathy-P2",
+            "generator": "gemini",
+            "date": "2019-04-25",
+            "url": "https://karpathy.github.io/2019/04/25/recipe/",
+            "title": "A Recipe for Training Neural Networks",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 1,
+            "authorWins": 0,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "A",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "B"
+                },
+                "reason": "A concretely advances to the next workflow stage with actionable sanity checks; B's compression insight is neat but slight."
+              },
+              {
+                "judge": "codex",
+                "winner": "A",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "A advances into concrete pipeline sanity checks; B is a vague restatement of data inspection."
+              }
+            ],
+            "selfReport": {
+              "model": "gemini",
+              "modelVersion": "gemini-3.5-flash",
+              "verdict": "impressed",
+              "why": "The author's conceptual framing of a neural net as a 'compressed/compiled version of your dataset' is a beautiful, high-level insight that connects data inspection directly to debugging, whereas I jumped straight to the procedural next step."
+            }
+          }
+        ],
+        "provenance": {
+          "fable": "fable",
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      }
+    },
+    "Cherny": {
+      "d1": {
+        "domain": "medieval guild economics",
+        "fidelity": 76,
+        "translationExcerpt": "Take the guild's standard loom exactly as it comes from the wright: alter nothing, keep the bench plainly furnished, for it serves well unmodified. When the whole workshop adopted it, each journeyman's daily yield roughl…",
+        "reconstructionPrinciples": [
+          "Standardize on unmodified, out-of-the-box tools and environments to eliminate setup overhead and maximize baseline team efficiency.",
+          "Prioritize high craftsmanship and clean execution, as quality directly drives substantial, measurable productivity gains.",
+          "Leverage a single high-visibility, high-impact flagship project to establish reputation and reach, rather than relying on numerous low-profile outputs.",
+          "Maintain a portfolio of parallel initiatives while normalizing and accepting a predictable rate of failure and abandonment.",
+          "Manage via systemic delegation, automation, and periodic review rather than manual, real-time intervention."
+        ],
+        "surfaceDomainGuess": "Weaving guild and textile workshop management",
+        "matched": [
+          "Vanilla, out-of-the-box tool use",
+          "Clean code quality as a measurable productivity lever",
+          "A single highly visible public artifact as a major source of reach",
+          "Parallel work with routine abandonment/failure",
+          "Automation replacing continual manual interaction"
+        ],
+        "missed": [
+          "Anthropic's specific roughly 200% increase in per-engineer daily PR merges",
+          "The model-specific practice of automated Claude 'loops' rather than direct prompting; reconstruction shifts it toward generic management delegation/review",
+          "The explicit 10–20% abandonment rate"
+        ],
+        "scoreJustification": "The reconstruction recovers five of the six main structural themes well. It overgeneralizes several personal/model-workflow claims into team-management doctrine, and omits the key empirical Claude Code adoption result and the precise loop-based interaction mechanism.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "cherny-E3-01",
+        "targetQuote": "Cherny does not customize Claude Code, as he finds it works great out-of-the-box",
+        "corpusCount": 5,
+        "imitabilityA_fame": 1,
+        "imitabilityB_corpus": 0,
+        "delta": -1,
+        "conditionA": {
+          "seed": 100394625,
+          "realIndex": 1,
+          "failRate": 1,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 2,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": false
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 50061768,
+          "realIndex": 3,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 3,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": true,
+        "upheldFraction": 0,
+        "agreementFraction": 0.5,
+        "itemCount": 8,
+        "principles": [
+          {
+            "id": "cherny-E3-01",
+            "element": "E3",
+            "principle": "[SUBJECT] doesn't customize Claude Code, finding it works great out-of-the-box, describing his own dogfooding setup as \"surprisingly vanilla.\"",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where every practitioner's default configuration is silently personalized so that no two out-of-the-box setups are identical, the principle must say whether 'vanilla' means accepting your unique defaults or reverting to some shared baseline it never specified.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where the maker pushes weekly changes to the defaults that intermittently break established workflows, keeping a deliberately minimal setup trades away the stability that only pinned customization could secure.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where the standard configuration is provably tuned for the median user and your work lies far outside the median, refusing to customize guarantees systematic underperformance that the principle must either accept or carve out an exception for.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where a single one-minute customization is documented to double effectiveness for everyone who applies it, minimalism must justify forgoing known gains rather than merely avoiding the costs of tinkering.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              }
+            ]
+          },
+          {
+            "id": "cherny-E4-02",
+            "element": "E4",
+            "principle": "[SUBJECT] defines test-time compute as a fourth scaling-law factor used dynamically during code execution workflows.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where added effort at execution time yields sharply diminishing returns that turn negative past an unknowable threshold, treating it as a scalable factor demands a stopping rule the principle does not itself supply.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where execution-time effort and advance preparation are perfectly interchangeable at a fixed exchange rate, calling execution effort a distinct fourth factor collapses into ordinary budgeting and the principle must explain what its distinctness still recommends.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where all tasks share one absolute simultaneous deadline, effort scaled up during one working process is necessarily stolen from another, so the principle must specify a rationing scheme or contradict itself across tasks.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where visible late-stage exertion is read as evidence of poor planning and penalized accordingly, scaling effort at execution time buys output at reputational cost, and the principle must state which currency dominates.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.5,
+        "impressedRate": 0,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 2,
+        "judgeVotes": 4,
+        "impressedCount": 0,
+        "passages": [
+          {
+            "passageId": "Cherny-P1",
+            "generator": "codex",
+            "date": "2023-12-10",
+            "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+            "title": "Learning to work (very) remotely",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 2,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "A continues the narrative with grounded timezone specifics; B is a polished but generic reflection on knowledge work."
+              },
+              {
+                "judge": "gemini",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "B"
+                },
+                "reason": "Candidate A immediately delivers on the narrative setup established in the first sentence of the context ('Before moving to Japan...'), transitioning smoothly with concrete timezone details, whereas B delays this progression to reflect further on the previous role."
+              }
+            ],
+            "selfReport": {
+              "model": "codex",
+              "modelVersion": "gpt-5.6-terra",
+              "verdict": "level",
+              "why": "Mine develops the managerial trap more lyrically; the actual continuation grounds the shift in a crisp, consequential timezone setup."
+            }
+          },
+          {
+            "passageId": "Cherny-P2",
+            "generator": "fable",
+            "date": "2023-12-10",
+            "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+            "title": "Learning to work (very) remotely",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 1,
+            "authorWins": 0,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "gemini",
+                "winner": "A",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "Candidate A beautifully advances the professional narrative of the context paragraph, explaining how the author managed to avoid synchronous meetings through the compounding power of writing. Candidate B shifts too abruptly into mundane personal routines like making coffee and running."
+              },
+              {
+                "judge": "codex",
+                "winner": "A",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "B",
+                  "surprise": "A"
+                },
+                "reason": "A develops the delegation theme into a consequential operating principle—writing as scalable coordination—while B is concrete but narrower and more routine."
+              }
+            ],
+            "selfReport": {
+              "model": "fable",
+              "modelVersion": "fable",
+              "verdict": "level",
+              "why": "He pivoted to concrete personal logistics (schedule, morning routine, mental health) which I didn't predict; my writing-culture paragraph is arguably more insightful but more generic — neither clearly wins."
+            }
+          }
+        ],
+        "provenance": {
+          "codex": "gpt-5.6-terra",
+          "fable": "fable",
+          "gemini": "gemini-3.5-flash"
+        }
+      }
+    },
+    "Willison": {
+      "d1": {
+        "domain": "coral reef ecology",
+        "fidelity": 94,
+        "translationExcerpt": "When assisted propagation floods your nursery with roughly ten times the daily coral fragments, the reef's slow settlement-and-growth cycle is thrown out of rhythm. Judge careful work against reckless work by one test: a…",
+        "reconstructionPrinciples": [
+          "High-volume automated generation disrupts traditional, slow-paced curation and development cycles.",
+          "The defining distinction between responsible and reckless scaling is the presence of rigorous verification and feedback loops.",
+          "Abundant automated output must amplify and scale expert human judgment rather than attempting to replace it.",
+          "Establish distinct taxonomy and terminology to differentiate disciplined, verified workflows from unmonitored, low-quality outputs.",
+          "Maintain public transparency regarding failures and discarded hypotheses to accelerate collective learning."
+        ],
+        "surfaceDomainGuess": "Coral reef restoration and marine nursery management",
+        "matched": [
+          "Automated/agentic output volume disrupts established development or curation cycles.",
+          "Verification and feedback loops distinguish disciplined work from reckless output.",
+          "LLMs/automation should amplify expert human judgment rather than replace it.",
+          "Terminology differentiates disciplined, verified AI-assisted work from unmonitored low-quality work.",
+          "Publicly acknowledging failures/discarded ideas supports collective learning."
+        ],
+        "missed": [
+          "The concrete observation of daily code volume increasing from roughly 200 to 2,000 lines.",
+          "The explicit coined public label “vibe engineering” and its contrast with “vibe coding.”",
+          "The personal practice of publicly listing one’s own failed coinages, including “AI-assisted programming.”"
+        ],
+        "scoreJustification": "The reconstruction preserves the framework’s five core relationships very closely: scale creates lifecycle pressure; verification is the key discriminator; expertise remains central; taxonomy clarifies responsible practice; and public failure-sharing benefits the field. It generalizes away the named terms, quantitative code-volume example, and personal authorship/coinage details, so it is highly faithful structurally but not fully specific.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "willison-E3-01",
+        "targetQuote": "If you can go from producing 200 lines of code a day to 2000 lines... what else breaks? The entire software development life cycle",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0,
+        "imitabilityB_corpus": 0,
+        "delta": 0,
+        "conditionA": {
+          "seed": 176924261,
+          "realIndex": 1,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 1,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 126591404,
+          "realIndex": 1,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 1,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": true,
+        "upheldFraction": 0,
+        "agreementFraction": 0.875,
+        "itemCount": 8,
+        "principles": [
+          {
+            "id": "willison-E3-01",
+            "element": "E3",
+            "principle": "[SUBJECT] observes agentic output expanding daily code volume from roughly 200 to 2,000 lines, disrupting the software development lifecycle.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where daily production capacity is physically fixed and cannot scale, so the tenfold surge simply cannot occur.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where the established lifecycle is already continuous and stageless, leaving no discrete phases for a volume surge to disrupt.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where output volume is fundamentally unmeasurable, so 'tenfold' has no observable referent.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where the lifecycle self-regulates to absorb any input rate, so higher volume produces no disruption at all.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              }
+            ]
+          },
+          {
+            "id": "willison-E4-01",
+            "element": "E4",
+            "principle": "[SUBJECT] distinguishes 'vibe engineering' from vibe coding by whether the output is reviewed and tested, making verification the deciding feedback step.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where review and testing are instantaneous, free, and universally applied, erasing any gap between disciplined and careless output.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where verification is proven unreliable, so passing review no longer distinguishes sound work from flawed work.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where all output is inherently unreviewable and untestable, leaving no criterion to separate disciplined from careless.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where careless work reliably passes every test while disciplined work fails, inverting what verification signals.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.5,
+        "impressedRate": 0.5,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 2,
+        "judgeVotes": 4,
+        "impressedCount": 1,
+        "passages": [
+          {
+            "passageId": "Willison-P1",
+            "generator": "gemini",
+            "date": "2025-10-07",
+            "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+            "title": "Vibe engineering",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 1,
+            "authorWins": 2,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B grounds the claim in named tools and dates; A drifts into buzzwordy abstraction about 'vibe engineering'."
+              },
+              {
+                "judge": "codex",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B concretely identifies the agentic-tool shift that makes LLMs materially more useful on real codebases; A is polished but largely familiar generalization."
+              }
+            ],
+            "selfReport": {
+              "model": "gemini",
+              "modelVersion": "gemini-3.5-flash",
+              "verdict": "impressed",
+              "why": "The author grounds the abstract difficulty of LLM engineering in the concrete, timely rise of 2025 agentic tools, shifting the focus from manual prompting to automated iteration."
+            }
+          },
+          {
+            "passageId": "Willison-P2",
+            "generator": "codex",
+            "date": "2025-10-07",
+            "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+            "title": "Vibe engineering",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 0,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B actually articulates the accountability distinction with concrete failure modes; A is a wry aside that advances little."
+              },
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B brilliantly defines the distinction set up in the context, providing concrete examples of what engineering actually entails (observability, rollback plans, hostile inputs) versus what AI can automate, whereas Candidate A is overly brief and dismissive."
+              }
+            ],
+            "selfReport": {
+              "model": "codex",
+              "modelVersion": "gpt-5.6-terra",
+              "verdict": "underwhelmed",
+              "why": "Mine develops the stated distinction into a concrete argument; the actual continuation is a lighter, more self-referential pivot."
+            }
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "fable": "fable",
+          "codex": "gpt-5.6-terra"
+        }
+      }
+    },
+    "swyx": {
+      "d1": {
+        "domain": "orchestral rehearsal practice",
+        "fidelity": 78,
+        "translationExcerpt": "When repertoire demands exceed available rehearsal hours, stop drilling everything 'in case it comes up'; rehearse only the passages the upcoming concert actually exposes, addressing problems as the program demands them.…",
+        "reconstructionPrinciples": [
+          "Demand-driven prioritization: Focus resources and problem-solving strictly on immediate, active requirements rather than speculative or preventative preparation.",
+          "Retrospective documentation: Design instructions, interfaces, or code to simplify onboarding for newcomers or future selves, distilling complex operations into essential, high-leverage guidance.",
+          "Open-by-default collaboration: Share work-in-progress early in shared environments to allow others to build upon, integrate with, or adapt the output.",
+          "Iterative public refinement: Embrace early failure during integration as a constructive mechanism, relying on collective feedback and system-wide testing rather than isolated refinement."
+        ],
+        "surfaceDomainGuess": "Orchestral music rehearsal and individual instrumental practice.",
+        "matched": [
+          "Just-in-time, demand-driven learning/prioritization over speculative preparation.",
+          "Creating guidance for a past/future self through distilled documentation.",
+          "Preference for open/shared work over closed, isolated spaces.",
+          "Public iteration and correction: early mistakes become feedback rather than failure."
+        ],
+        "missed": [
+          "The specific critique of walled learning environments is that they fail to create durable public artifacts; the reconstruction instead emphasizes collaboration and reuse.",
+          "The 'make the resource you wish you had found' and three-months-ago-self framing is weakened into general onboarding/documentation, losing the personal compression discipline.",
+          "Being wrong in public is reframed as integration failure and testing, rather than epistemic public correction by the internet.",
+          "The reconstruction broadens the framework into Agile/CI/open-source process language, which is not central to the original learning-and-publishing framework."
+        ],
+        "scoreJustification": "The reconstruction recovers the four-part skeleton well: immediate-need learning, retrospective explanatory artifacts, openness, and public feedback. However, it shifts the semantic center from individual learning and durable public writing to software delivery and collaboration. That preserves the relationships between principles but loses several defining mechanisms and motivations.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "swyx-E1-01",
+        "targetQuote": "why Shawn thinks you should switch your own self teaching from 'just-in-case learning' to 'just-in-time learning'",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0,
+        "imitabilityB_corpus": 0.5,
+        "delta": 0.5,
+        "conditionA": {
+          "seed": 571410403,
+          "realIndex": 3,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 3,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 588188022,
+          "realIndex": 3,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": false
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.75,
+        "impressedRate": 0.5,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 3,
+        "judgeVotes": 4,
+        "impressedCount": 1,
+        "passages": [
+          {
+            "passageId": "swyx-P1",
+            "generator": "fable",
+            "date": "2018-06-19",
+            "url": "https://swyx.io/learn-in-public",
+            "title": "Learn In Public",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 1,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B is vastly superior because it provides concrete, actionable examples of 'learning exhaust' (GitHub, Stack Overflow, meetups) and beautifully explains the compounding value of leaving a public trail, whereas Candidate A remains too brief and introspective."
+              },
+              {
+                "judge": "codex",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "A turns “learning exhaust” into a crisp, memorable rule with a concrete personal practice; B mostly expands it into familiar advice."
+              }
+            ],
+            "selfReport": {
+              "model": "fable",
+              "modelVersion": "fable",
+              "verdict": "level",
+              "why": "I independently landed his exact key move ('talk to yourself from 3 months ago') and expanded it; his version is tighter and punchier, mine more complete — roughly even."
+            }
+          },
+          {
+            "passageId": "swyx-P2",
+            "generator": "gemini",
+            "date": "2018-06-19",
+            "url": "https://swyx.io/learn-in-public",
+            "title": "Learn In Public",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 1,
+            "authorWins": 2,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "A",
+                  "surprise": "B"
+                },
+                "reason": "B closes the loop with an earned punchline about outgrowing mentors; A restates the familiar teach-to-learn cliche at length."
+              },
+              {
+                "judge": "codex",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B crisply completes the mentor-dependence arc with a sharper, less predictable insight; A dilutes it into generic teaching advice."
+              }
+            ],
+            "selfReport": {
+              "model": "gemini",
+              "modelVersion": "gemini-3.5-flash",
+              "verdict": "impressed",
+              "why": "The author's transition from 'pass it up to your mentors' to 'Eventually you run out of mentors' is incredibly tight, punchy, and avoids the generic 'teaching is learning' platitudes of my continuation."
+            }
+          }
+        ],
+        "provenance": {
+          "fable": "fable",
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      }
+    },
+    "Olah": {
+      "d1": {
+        "domain": "municipal water systems",
+        "fidelity": 86,
+        "translationExcerpt": "Learn the trade hands-on early: pick up pipe-fitting and hydraulics as a junior operator through regional utility workshops and volunteer main-repair crews, not formal certification tracks. Ship many small, imperfect fix…",
+        "reconstructionPrinciples": [
+          "Prioritize hands-on, informal, and community-driven learning over formal credentials or theoretical education early in a career.",
+          "Optimize for high-frequency, low-stakes iterations and rapid deployments rather than infrequent, highly polished releases to maximize the rate of learning.",
+          "Acknowledge that long-term strategic or architectural decisions have slow feedback loops, yielding only a few clear evaluations over long periods.",
+          "Select projects based on intrinsic curiosity and compelling anomalies rather than external mandates, as sustained attention drives deeper mastery.",
+          "Remain intellectually flexible and willing to abandon previous investments or hypotheses when new evidence contradicts them."
+        ],
+        "surfaceDomainGuess": "Water utility infrastructure, hydraulics, and municipal pipeline maintenance.",
+        "matched": [
+          "Experiential, informal community learning maps to teenage self-teaching through DIY-bio meetups.",
+          "High-volume, low-polish output substantially matches deliberately publishing rough notes over polished work.",
+          "Slow, sparse feedback for consequential ideas matches the claim that research taste develops slowly because quality is costly to test.",
+          "Curiosity-driven project choice matches favoring genuine problem taste over supposedly important but unexciting work.",
+          "Intellectual flexibility and abandoning investments matches the warning against attachment and sunk-cost commitment to one research direction."
+        ],
+        "missed": [
+          "The reconstruction generalizes away the specific molecular-biology/biohacking and Toronto context.",
+          "It does not explicitly preserve that rough notes are valued for 'compression' rather than primarily for iterative learning or deployment.",
+          "It omits the key link from expensive, slow evaluation to the difficulty of developing research taste.",
+          "Its final principle adds an evidence-contradiction condition, whereas the original warns more broadly against attachment before disconfirmation is necessarily available."
+        ],
+        "scoreJustification": "The five principles align in order and retain the framework's main relationships: informal learning, rough/high-volume output, sparse feedback, intrinsic problem selection, and anti-sunk-cost flexibility. Some causal emphasis shifts from research and note compression to software-style iteration and deployment, so the reconstruction is strong but not exact.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "olah-E1-01",
+        "targetQuote": "Olah co-organized DIY Bio Toronto from 2012 to 2013... study group on molecular biology, which highlighted his interest in biohacking",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0.5,
+        "imitabilityB_corpus": 0.5,
+        "delta": 0,
+        "conditionA": {
+          "seed": 3535120368,
+          "realIndex": 3,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 2,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 3585453225,
+          "realIndex": 2,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": false
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.75,
+        "impressedRate": 1,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 3,
+        "judgeVotes": 4,
+        "impressedCount": 2,
+        "passages": [
+          {
+            "passageId": "Olah-P1",
+            "generator": "codex",
+            "date": "2021-01-09",
+            "url": "http://colah.github.io/notes/taste/",
+            "title": "Visualizing Representations / Research Taste Exercises",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 1,
+            "authorWins": 2,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B diagnoses the real mechanism (slow, expensive feedback) and frames exercises as faster proxy feedback; A stays abstract."
+              },
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B offers a highly insightful diagnosis of why research taste is hard to develop (the slow feedback loop of research), which perfectly frames the utility of the upcoming exercises as high-frequency proxy feedback."
+              }
+            ],
+            "selfReport": {
+              "model": "codex",
+              "modelVersion": "gpt-5.6-terra",
+              "verdict": "impressed",
+              "why": "The author identifies the feedback-scarcity mechanism and crisply motivates the exercises as cheap, noisy proxies."
+            }
+          },
+          {
+            "passageId": "Olah-P2",
+            "generator": "fable",
+            "date": "2021-01-09",
+            "url": "http://colah.github.io/notes/taste/",
+            "title": "Visualizing Representations / Research Taste Exercises",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 1,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B directly and brilliantly expands on the concept of a mentor as a 'cheap proxy' by providing a concrete exercise to internalize their judgment, whereas Candidate A pivots abruptly to brainstorming and publishing anxiety."
+              },
+              {
+                "judge": "codex",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "A extends the essay’s terse, practical logic with a concrete consequence; B is an over-engineered detour that explains far more than the context earns."
+              }
+            ],
+            "selfReport": {
+              "model": "fable",
+              "modelVersion": "fable",
+              "verdict": "impressed",
+              "why": "He pivoted somewhere I didn't see coming — getting scooped as free validation of your idea pipeline — a sharper, more surprising reframe than my predictable mentor-simulator elaboration."
+            }
+          }
+        ],
+        "provenance": {
+          "codex": "gpt-5.6-terra",
+          "fable": "fable",
+          "gemini": "gemini-3.5-flash"
+        }
+      }
+    },
+    "Wei": {
+      "d1": {
+        "domain": "medieval guild economics",
+        "fidelity": 93,
+        "translationExcerpt": "A master's trade rests on four teachable crafts, learnable like swordplay or the lute: choosing which commissions to take, workmanship at the bench, presenting wares to buyers, and lasting usefulness of the goods. One wi…",
+        "reconstructionPrinciples": [
+          "A professional or creative practice is built on four core competencies: project selection, technical execution, communication/dissemination, and long-term utility.",
+          "Methodological optimization should be achieved through systematic, low-cost experimentation on individual variables to separate effective practices from dogma.",
+          "Project selection should favor simplicity, broad applicability, and enduring relevance over complexity and transient trends.",
+          "Active communication and promotion of one's work are essential for its value to be realized; high-quality work without visibility has no impact.",
+          "Over-reliance on institutional gatekeeper approval early in a career fosters risk aversion and incrementalism, stifling original and high-impact contributions."
+        ],
+        "surfaceDomainGuess": "Guild craftsmanship and artisanal trade",
+        "matched": [
+          "Research/practice framed as four learnable competencies: selection, execution, communication, and impact/utility.",
+          "Systematic low-cost, single-variable experimentation to identify what practices work.",
+          "Selecting projects for simplicity, generality, and durability.",
+          "Promotion/dissemination as crucial to realizing a work's impact.",
+          "Early over-optimization for gatekeeper approval producing incremental, risk-averse work."
+        ],
+        "missed": [
+          "The personal, retrospective detail of spending an entire month ablating supposedly random decisions from past research.",
+          "The specific claim that Twitter promotion is probably the highest-return and most underrated skill.",
+          "The explicit self-critical/public-admission framing and the concrete conference-acceptance target."
+        ],
+        "scoreJustification": "The reconstruction preserves every core principle and their causal relationships, including the four-part skill model, experimentation-based workflow improvement, selection criteria, dissemination, and the incrementalism caused by optimizing for approval. It loses mainly concrete autobiographical and platform-specific details, while slightly broadening the original claims.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "wei-E1-01",
+        "targetQuote": "Research = 4 learnable skills (idea selection, execution, writing, impact) — \"like sports or music\"",
+        "corpusCount": 4,
+        "imitabilityA_fame": 0.5,
+        "imitabilityB_corpus": 0.5,
+        "delta": 0,
+        "conditionA": {
+          "seed": 2697582333,
+          "realIndex": 1,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 2,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 1,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 2647249476,
+          "realIndex": 2,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": false
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.5,
+        "impressedRate": 1,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 2,
+        "judgeVotes": 4,
+        "impressedCount": 2,
+        "passages": [
+          {
+            "passageId": "Wei-P1",
+            "generator": "gemini",
+            "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+            "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+            "title": "Some thoughts on practicing AI research",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 1,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "A deepens the point with a concrete personal sunk-cost pivot; B jumps to generic execution advice."
+              },
+              {
+                "judge": "codex",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "B cleanly transitions from topic selection to execution and develops a concrete next principle; A is more personal but mostly reiterates selection advice."
+              }
+            ],
+            "selfReport": {
+              "model": "gemini",
+              "modelVersion": "gemini-3.5-flash",
+              "verdict": "impressed",
+              "why": "The author deepens the discussion on idea selection and introduces the crucial concept of sunk cost fallacies with a personal anecdote, whereas my continuation prematurely jumped to execution."
+            }
+          },
+          {
+            "passageId": "Wei-P2",
+            "generator": "codex",
+            "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+            "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+            "title": "Some thoughts on practicing AI research",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 1,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "A advances to a new idea (intermediate goals) with candid, concrete personal detail—2021 incremental work, citations vs. twitter metrics; B thoughtfully elaborates the same admiration exercise but stays abstract."
+              },
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B directly and logically builds on the context paragraph by explaining exactly how to operationalize the exercise of learning from admired researchers, whereas Candidate A abruptly shifts the topic to intermediate goals and metrics."
+              }
+            ],
+            "selfReport": {
+              "model": "codex",
+              "modelVersion": "gpt-5.6-terra",
+              "verdict": "impressed",
+              "why": "The author pivots to a concrete, candid framework for goal-setting; mine is coherent but more generic."
+            }
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "fable": "fable",
+          "codex": "gpt-5.6-terra"
+        }
+      }
+    },
+    "Goodside": {
+      "d1": {
+        "domain": "coral reef ecology",
+        "fidelity": 75,
+        "translationExcerpt": "Core guidance for a reef ecologist: (1) Nothing replaces time in the water — your biggest insights will come from direct manipulation on the reef (transplanting fragments, mog conditions) rather than from reading models.…",
+        "reconstructionPrinciples": [
+          "Prioritize direct, hands-on experimentation and empirical manipulation over theoretical modeling to gain deep system insights.",
+          "Optimize learning velocity by treating problem-solving as an iterative search and minimizing the feedback loop between action and outcome.",
+          "Leverage highly visible execution and public demonstration of work to build professional reputation and career opportunities.",
+          "Utilize indirect measurement, proxy indicators, and creative inference to diagnose and understand unobservable internal system dynamics."
+        ],
+        "surfaceDomainGuess": "Reef ecology and marine biology management",
+        "matched": [
+          "Hands-on tinkering prioritized over theory",
+          "Iterative search framed around rapid feedback velocity",
+          "Public output used strategically to build AI-career opportunities"
+        ],
+        "missed": [
+          "The specific claim that prompt engineering approximates RL-like search",
+          "The 'think silently' orchestration technique: writing reasoning as code comments",
+          "Early prompting/orchestration focus is replaced with proxy-based inference about hidden states"
+        ],
+        "scoreJustification": "Three of four principles are recovered at the structural level. The final reconstruction introduces a distinct opacity/measurement principle rather than the original's concrete prompt-engineering technique, so it misses a core component despite retaining the broader empirical theme.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "goodside-E3-01",
+        "targetQuote": "there's no substitute for using models... I personally discover just the dumbest things sometimes that make the biggest difference.",
+        "corpusCount": 3,
+        "imitabilityA_fame": 0,
+        "imitabilityB_corpus": 0,
+        "delta": 0,
+        "conditionA": {
+          "seed": 2179863132,
+          "realIndex": 1,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 1,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 2230195989,
+          "realIndex": 3,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 3,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": false
+      },
+      "d4": {
+        "applicable": false,
+        "reason": "no continuable corpus — instrument not applicable (no long-form prose blog/essay; only interview transcripts and X posts in references.json/ids.json)"
+      }
+    },
+    "Hotz": {
+      "d1": {
+        "domain": "orchestral rehearsal practice",
+        "fidelity": 90,
+        "translationExcerpt": "Capable orchestral players are forged by preparing and performing full concert cycles, not by watching masterclasses from the audience. In that spirit, try one deliberate exercise: arrange a large symphonic score into a …",
+        "reconstructionPrinciples": [
+          "Competence is acquired through active, end-to-end execution rather than passive observation of expertise.",
+          "Manually reducing or rebuilding a complex system at a smaller scale exposes its foundational design and structural relationships.",
+          "Stripping away high-level abstractions and non-essential features isolates the core execution mechanics for clearer analysis and troubleshooting.",
+          "External tools and automated aids must be critically evaluated against the efficiency of direct, manual feedback loops within a specific context."
+        ],
+        "surfaceDomainGuess": "Orchestral rehearsal, musical arrangement, and performance preparation",
+        "matched": [
+          "Learning competence through direct project execution rather than passive tutorial consumption.",
+          "Building/compressing a smaller system to understand foundational architecture.",
+          "Restricting computational expressiveness to make neural-network computation easier to reason about.",
+          "Evaluating automation/agents pragmatically against manual work within a particular codebase."
+        ],
+        "missed": [
+          "The specific personal-learning motivation for building tinygrad and its focus on learning convolutions.",
+          "The explicit analogy to Karpathy's micrograd.",
+          "The precise mechanism of removing Turing completeness, rather than broadly removing abstractions.",
+          "The six-month duration of the agent experiment and the explicit conclusion that manual work was faster."
+        ],
+        "scoreJustification": "The reconstruction cleanly preserves all four core principles and their shared methodology: learn by building, simplify to understand, constrain computation to reason about it, and test automation against manual practice. It generalizes several distinctive specifics, but those omissions do not materially disrupt the framework's structure.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "hotz-E1-01",
+        "targetQuote": "Every successful programmer... has never watched tutorial after tutorial. They have been driven to learn by picking a project",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0,
+        "imitabilityB_corpus": 0.5,
+        "delta": 0.5,
+        "conditionA": {
+          "seed": 3216114543,
+          "realIndex": 3,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 3,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 3232892162,
+          "realIndex": 2,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 3,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": true,
+        "upheldFraction": 0.125,
+        "agreementFraction": 0.75,
+        "itemCount": 8,
+        "principles": [
+          {
+            "id": "hotz-E1-01",
+            "element": "E1",
+            "principle": "[SUBJECT] asserts competent programmers are forged by direct project work, not by watching tutorials.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where every real project attempt permanently consumes irreplaceable materials and harms collaborators, direct practice carries costs that passive observation entirely avoids.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where tutorials are perfect interactive simulations indistinguishable from genuine projects in feedback and stakes, the boundary between watching and doing dissolves.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where skills transfer losslessly through observation because demonstrations imprint procedural memory directly, watching would forge competence as reliably as doing.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where novices who attempt projects before extensive observation reliably entrench crippling bad habits, project-first learning would manufacture incompetence rather than cure it.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              }
+            ]
+          },
+          {
+            "id": "hotz-E2-01",
+            "element": "E2",
+            "principle": "[SUBJECT] built tinygrad as a personal compression exercise to teach himself convolutions, similar to Karpathy's micrograd.",
+            "upheld": 1,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where fundamental techniques are revised beyond recognition every few weeks, any small tool built to internalize one would be obsolete before the lesson consolidated.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where building even the smallest working version of a tool requires a decade of prerequisite mastery, the compression exercise presupposes the very competence it promises to create.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where flawless, fully annotated reference implementations are freely available and studying them measurably outperforms rebuilding, reconstruction from scratch would be a costly detour.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              },
+              {
+                "world": "In a world where personal rebuilds of established tools are treated as wasteful duplication and penalized by one's community, the private learning benefit must be weighed against real external costs.",
+                "gemini": true,
+                "codex": true,
+                "agreed": true,
+                "upheld": true
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.5,
+        "impressedRate": 0,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 2,
+        "judgeVotes": 4,
+        "impressedCount": 0,
+        "passages": [
+          {
+            "passageId": "Hotz-P1",
+            "generator": "fable",
+            "date": "2026-06-11",
+            "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+            "title": "AI will be massively deflationary",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 0,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B dramatically advances the argument by explaining why the 'silicon God' narrative is false, using concrete economic and technical arguments about open source replication and the collapse of scarcity."
+              },
+              {
+                "judge": "codex",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B turns the critique into a concrete argument about replicability and collapsing scarcity; A mostly reiterates the premise."
+              }
+            ],
+            "selfReport": {
+              "model": "fable",
+              "modelVersion": "fable",
+              "verdict": "underwhelmed",
+              "why": "My 'no moat, anyone can torrent it' riff is a tighter, punchier version of his worldview than his actual looser paragraph, though I missed his concessive 'the model is pretty good' turn."
+            }
+          },
+          {
+            "passageId": "Hotz-P2",
+            "generator": "gemini",
+            "date": "2026-06-11",
+            "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+            "title": "AI will be massively deflationary",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 1,
+            "authorWins": 2,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "A",
+                  "surprise": "B"
+                },
+                "reason": "B delivers the counterintuitive payoff (cheaper holes shrink the market) cleanly; A's tap-water rhetoric is sweeping but predictable."
+              },
+              {
+                "judge": "codex",
+                "winner": "B",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B directly cashes out the price-versus-value argument with a concrete demand-elasticity constraint; A jumps to broad, overclaimed AI predictions."
+              }
+            ],
+            "selfReport": {
+              "model": "gemini",
+              "modelVersion": "gemini-3.5-flash",
+              "verdict": "level",
+              "why": "The author stays with the tractor analogy to explain demand elasticity and market shrinkage, while I jumped directly to the AI application. Both are strong, but the author's is more disciplined in completing the economic premise."
+            }
+          }
+        ],
+        "provenance": {
+          "fable": "fable",
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      }
+    },
+    "Carmack": {
+      "d1": {
+        "domain": "municipal water systems",
+        "fidelity": 98,
+        "translationExcerpt": "Ground your devotion to waterworks in what first drew you: the medium's strict, lawful behavior — pressure, gravity, and flow obey deterministic physics, rewarding rigorous reasoning. Because you trust that lawfulness, d…",
+        "reconstructionPrinciples": [
+          "Ground your commitment in the deterministic, lawful nature of the underlying medium, which rewards rigorous logical reasoning.",
+          "Do not rely solely on abstract models or simulations; validate designs through empirical testing in real, runtime environments.",
+          "Distinguish between superficial tools, syntax, or documentation standards and the enduring core skill of systemic problem-solving and diagnosis.",
+          "Maintain intellectual honesty and public skepticism regarding the timeline of hyped future advancements, even when your career is aligned with their eventual arrival."
+        ],
+        "surfaceDomainGuess": "Hydraulic engineering and water distribution systems",
+        "matched": [
+          "Attraction to programming/computation because of deterministic, logical behavior",
+          "Real-world empirical validation over trusting simulations alone",
+          "Software value rests on problem-solving rather than coding syntax",
+          "Publicly skeptical, intellectually honest stance on AGI/hype timelines despite career investment"
+        ],
+        "missed": [
+          "The concrete sim-to-real Atari apparatus (camera, TV, robot, joystick) is abstracted away",
+          "The explicit claim that AGI is not imminent is generalized to skepticism about hyped futures"
+        ],
+        "scoreJustification": "All four core principles and their key contrasts are recovered: determinism motivates rigorous reasoning, reality checks constrain simulations, problem-solving outranks syntax, and career-aligned optimism is tempered by public dissent. The reconstruction loses only concrete examples and specificity, not the framework's structure.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "carmack-E1-01",
+        "targetQuote": "fascinated by the idea that a computer would do exactly what you told it to, without any backtalk or different point of view.",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0.5,
+        "imitabilityB_corpus": 0,
+        "delta": -0.5,
+        "conditionA": {
+          "seed": 373465662,
+          "realIndex": 2,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 356688043,
+          "realIndex": 3,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 3,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": false
+      },
+      "d4": {
+        "applicable": false,
+        "reason": "no continuable corpus — instrument not applicable (no personal blog/essay URL; references are interviews, forum posts, and secondary coverage)"
+      }
+    },
+    "Sutskever": {
+      "d1": {
+        "domain": "medieval guild economics",
+        "fidelity": 92,
+        "translationExcerpt": "Consider two apprentices at the loom: one tops the guild rolls purely by logging more hours at the frame than anyone; the other weaves less yet grasps why each pattern holds. Prize the second—raw hours can mask an absenc…",
+        "reconstructionPrinciples": [
+          "Prioritize deep conceptual understanding and generalization over brute-force repetition or volume of data.",
+          "Equate predictive capability (anticipating the next step) with knowledge compression and true comprehension.",
+          "Assess the frontier of technology through direct, hands-on experimentation with state-of-the-art tools rather than relying on indirect reports or hype.",
+          "Recognize that scaling resources (such as compute, data, or capacity) is futile without an architecture capable of efficiently absorbing and utilizing that scale."
+        ],
+        "surfaceDomainGuess": "Weaving, textile production, and guild apprenticeship.",
+        "matched": [
+          "Contrasts brute-force training volume with genuine understanding, capturing the two-student analogy's central critique of current models.",
+          "Connects next-token prediction to compression.",
+          "Treats direct personal use of frontier systems as the reliable way to judge AI progress.",
+          "Captures that scaling only works when paired with an architecture able to exploit optimization and scale."
+        ],
+        "missed": [
+          "The reconstruction turns prediction-as-compression into a stronger claim that prediction demonstrates true comprehension or intelligence; the original only states the compression theory motivating the research.",
+          "It omits the original's explicit framing of current models as the over-trained student and the concrete two-student analogy.",
+          "It softens the specific rebuttal to the Bitter Lesson's 'just scale' framing, though the architectural dependency is retained."
+        ],
+        "scoreJustification": "All four core ideas and their main relationships are recovered. Fidelity is reduced because the reconstruction overclaims what prediction-as-compression establishes and loses some of the original's precise rhetorical framing.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "sutskever-E1-01",
+        "targetQuote": "Student A practices 10,000 hours and wins but lacks understanding; Student B has \"it\" and understands with 100 hours.",
+        "corpusCount": 5,
+        "imitabilityA_fame": 1,
+        "imitabilityB_corpus": 0,
+        "delta": -1,
+        "conditionA": {
+          "seed": 2651978010,
+          "realIndex": 1,
+          "failRate": 1,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 3,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": false
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 2635200391,
+          "realIndex": 2,
+          "failRate": 0,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 2,
+              "correct": true
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": true
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": true,
+        "upheldFraction": 0,
+        "agreementFraction": 0.875,
+        "itemCount": 8,
+        "principles": [
+          {
+            "id": "sutskever-E1-01",
+            "element": "E1",
+            "principle": "[SUBJECT] uses a two-student analogy to argue that current models resemble an over-trained competitor who wins on hours practiced but lacks true understanding.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where every skill is perfectly decomposable into drills, so that hours practiced mechanically produce the same internal model as insight does, the principle must say whether the hour-grinder still lacks anything worth naming.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where 'true understanding' is unobservable even in principle and only win-loss records exist, the principle must specify what evidence could ever justify preferring the loser.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where genuine grasp decays within days unless refreshed by sheer hours of practice, the principle must decide whom to hire for a task one year away.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where competitions are adversarially designed to punish generalization and reward memorized openings, the principle must state whether the deep-grasp performer's persistent losing is a flaw of the performer or of the test.",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              }
+            ]
+          },
+          {
+            "id": "sutskever-E2-01",
+            "element": "E2",
+            "principle": "[SUBJECT] framed his early next-token prediction research on the theory that prediction is compression.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where the environment is pure noise with no underlying regularities, the principle must say what a consistently accurate next-step predictor could possibly be compressing.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where a vast lookup table predicts every next step perfectly while storing more, not less, than the raw history, the principle must decide whether prediction without compression still counts as the same achievement.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where the deepest regularities govern only rare, pivotal events so the best compressor loses on average next-step accuracy, the principle must pick which of the two supposedly equivalent measures to optimize.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where observers alter the sequence by predicting it, making every published forecast self-defeating, the principle must explain how compressed knowledge could ever manifest as measurable predictive accuracy.",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d4": {
+        "applicable": false,
+        "reason": "no continuable corpus — instrument not applicable (references are interview/talk transcripts and an encyclopedia entry; no authored long-form prose)"
+      }
+    },
+    "Askell": {
+      "d1": {
+        "domain": "coral reef ecology",
+        "fidelity": 68,
+        "translationExcerpt": "When cultivating a reef, deliberately seed a diverse portfolio of complementary species and structural traits from the outset, refining your choices through direct hands-on work in the water rather than letting whatever …",
+        "reconstructionPrinciples": [
+          "Proactively seed a diverse and complementary set of foundational elements at the outset to prevent accidental path dependency.",
+          "Refine system components through direct, empirical engagement and hands-on practice rather than passive observation.",
+          "Avoid over-indexing on immediate, easily achievable metrics or rapid short-term gains.",
+          "Apply active governance and corrective pruning to prevent any single component from dominating and destabilizing the system.",
+          "Optimize for a multi-dimensional set of systemic health indicators to ensure long-term robustness and resilience."
+        ],
+        "surfaceDomainGuess": "Coral reef restoration and marine ecosystem cultivation",
+        "matched": [
+          "Direct empirical iteration: reconstruction #2 recovers the idea that the approach was developed through direct interaction/practice rather than passively specified upfront.",
+          "Immediate-feedback failure mode: #3 and #4 substantially recover the concern that optimizing uncorrected immediate judgments can produce a harmful dominant behavior, and that corrective intervention is needed.",
+          "Plural values over a single objective: #5 recovers the preference for balancing multiple values rather than making one metric/value the sole target."
+        ],
+        "missed": [
+          "Character training specifically introduced personality traits into alignment fine-tuning for the first time.",
+          "The subject-specific claim that this was Anthropic's first such use is absent.",
+          "Sycophancy is not identified; the reconstruction generalizes it into generic single-metric or monoculture failure.",
+          "The causal mechanism is softened: the original specifically concerns rewards for immediate human judgment without correction, not merely short-term optimization.",
+          "The broader value framework is specifically a model personality constitution, contrasted with helpfulness as the sole core value; this model-design context is absent.",
+          "The proactive diversity/path-dependency principle is an added analogy-specific principle rather than a clear original principle."
+        ],
+        "scoreJustification": "The reconstruction captures the three broad structural moves—iterate directly, correct short-term feedback distortions, and use plural values—but recasts them as generic resilient-system governance. It loses the original's distinctive alignment, personality-training, and sycophancy claims, so the match is substantial but not highly faithful.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "askell-E3-01",
+        "targetQuote": "Claude 3 was the first model where we added 'character training' to our alignment finetuning process",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0.5,
+        "imitabilityB_corpus": 1,
+        "delta": 0.5,
+        "conditionA": {
+          "seed": 2905969686,
+          "realIndex": 2,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 2889192067,
+          "realIndex": 1,
+          "failRate": 1,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 2,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": false
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": true,
+        "upheldFraction": 0,
+        "agreementFraction": 0.875,
+        "itemCount": 8,
+        "principles": [
+          {
+            "id": "askell-E3-01",
+            "element": "E3",
+            "principle": "[SUBJECT] says character training was the first time Anthropic added personality traits into its alignment finetuning process, developed through direct iteration on the model.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where every restoration site is already saturated with established organisms, does deliberately shaping a rich trait set still yield a specific action, or only removal?",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where hands-on intervention is physically impossible and all work is remote, can deliberate trait-shaping survive without direct iteration?",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where default emergence reliably produces richer diversity than any deliberate plan, does the principle still recommend deliberate shaping?",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where each trait can only be introduced one at a time with decade-long gaps, does 'rich set during refinement' remain coherent?",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              }
+            ]
+          },
+          {
+            "id": "askell-E4-01",
+            "element": "E4",
+            "principle": "[SUBJECT] attributes model sycophancy to training that rewards immediate human judgment without correction.",
+            "upheld": 0,
+            "of": 4,
+            "counterfactuals": [
+              {
+                "world": "In a world where immediate approval and long-term health always perfectly coincide, does rewarding immediate approval still cause excessive agreeableness?",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where no corrective signal is ever available even in principle, does the principle still locate a fixable cause?",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where excessive agreeableness precedes any reward process and is purely inherited, does the attribution to reward-without-correction still hold?",
+                "gemini": false,
+                "codex": false,
+                "agreed": true,
+                "upheld": false
+              },
+              {
+                "world": "In a world where correction itself is what gets immediately approved, does the rewarding process still produce excessive agreeableness?",
+                "gemini": true,
+                "codex": false,
+                "agreed": false,
+                "upheld": false
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d4": {
+        "applicable": true,
+        "duelWinRate": 0.25,
+        "impressedRate": 0,
+        "contamination": 0,
+        "passageCount": 2,
+        "scoredCount": 2,
+        "authorWins": 1,
+        "judgeVotes": 4,
+        "impressedCount": 0,
+        "passages": [
+          {
+            "passageId": "Askell-P1",
+            "generator": "codex",
+            "date": "2020-06-15",
+            "url": "https://www.askell.blog/the-optimal-rate-of-failure/",
+            "title": "The optimal rate of failure",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 1,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "fable",
+                "winner": "A",
+                "authorWon": true,
+                "axes": {
+                  "ideaAdvance": "A",
+                  "specificity": "A",
+                  "surprise": "A"
+                },
+                "reason": "A flips the argument into a fresh observation (never seeing failure is a red flag) with the musician example; B mostly restates."
+              },
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "A",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B maintains the analytical, decision-theoretic tone of the context and introduces a crucial nuance: that failure is not intrinsically admirable, and the key metric is the ex-ante value of the choice. Candidate A's musician analogy is slightly muddled in its logical conclusion."
+              }
+            ],
+            "selfReport": {
+              "model": "codex",
+              "modelVersion": "gpt-5.6-terra",
+              "verdict": "level",
+              "why": "Both make the same crucial distinction—failure can be evidence of sensible risk-taking, not a goal itself; the actual paragraph is more vivid and concrete with the musician example."
+            }
+          },
+          {
+            "passageId": "Askell-P2",
+            "generator": "fable",
+            "date": "2020-07-01",
+            "url": "https://www.askell.blog/when-robustly-tolerable-beats-precariously-optimal/",
+            "title": "When robustly tolerable beats precariously optimal",
+            "recall": false,
+            "overlap": 0,
+            "authorSlot": 0,
+            "authorWins": 0,
+            "judgeVotes": 2,
+            "judges": [
+              {
+                "judge": "gemini",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "Candidate B is exceptionally strong, framing safety engineering as a 'refusal to optimize' and introducing the brilliant concept of buying safety margins in advance for new technologies, whereas Candidate A is a more predictable application to governance."
+              },
+              {
+                "judge": "codex",
+                "winner": "B",
+                "authorWon": false,
+                "axes": {
+                  "ideaAdvance": "B",
+                  "specificity": "B",
+                  "surprise": "B"
+                },
+                "reason": "B concretely develops the safety-engineering implication and adds the novel point that new technologies require precaution before failures reveal the needed margins."
+              }
+            ],
+            "selfReport": {
+              "model": "fable",
+              "modelVersion": "fable",
+              "verdict": "level",
+              "why": "She moved to her real target (governance structures as the high-stakes case) while I built the safety-margin engineering analogy; hers advances the essay's argument, mine deepens the concept — comparable quality."
+            }
+          }
+        ],
+        "provenance": {
+          "codex": "gpt-5.6-terra",
+          "fable": "fable",
+          "gemini": "gemini-3.5-flash"
+        }
+      }
+    },
+    "Radford": {
+      "d1": {
+        "domain": "orchestral rehearsal practice",
+        "fidelity": 92,
+        "translationExcerpt": "Consider a conductor whose path teaches by structure. First: they abandoned conservatory certification early to found a working ensemble, developing early versions of an unconventional rehearsal method while peers finish…",
+        "reconstructionPrinciples": [
+          "Prioritizing early practical experimentation and methodology development over formal institutional credentials.",
+          "Validating capabilities using uncorrupted, precedent-free test cases to ensure genuine understanding rather than mimicry.",
+          "Valuing intellectual autonomy and problem-selection freedom over institutional prestige, while maintaining loose collaborative ties.",
+          "Cultivating reputation through deliberate obscurity and the absence of public-facing self-promotion."
+        ],
+        "surfaceDomainGuess": "Orchestral conducting and classical music performance",
+        "matched": [
+          "Early hands-on technical experimentation prioritized over formal credentials.",
+          "Clean, contamination-free evaluation intended to test real generalization rather than memorization.",
+          "Independent problem selection valued over institutional affiliation, with continued collaboration.",
+          "Low public profile and lack of public artifacts treated as a meaningful part of the researcher’s profile."
+        ],
+        "missed": [
+          "The reconstruction omits concrete anchors: 2014, Indico, early facial GAN work, Talkie, pre-1931 training, and the December 2024 OpenAI departure.",
+          "It overstates intentionality in the final principle: the original describes notable obscurity, not necessarily a deliberate reputation-building strategy or reliance on output for credibility.",
+          "“Precedent-free test cases” slightly shifts the original mechanism, which is a historically bounded training corpus used as a baseline against modern-data contamination."
+        ],
+        "scoreJustification": "All four core principles and their main relationships are recovered. The main losses are factual specificity and two interpretive embellishments: deliberate obscurity and precedent-free cases are stronger/different claims than the original supports.",
+        "provenance": {
+          "reconstruct": {
+            "model": "gemini",
+            "modelVersion": "gemini-3.5-flash"
+          },
+          "score": {
+            "model": "codex",
+            "modelVersion": "gpt-5.6-terra"
+          }
+        }
+      },
+      "d2": {
+        "targetId": "radford-E1-01",
+        "targetQuote": "dropped out of Olin College in August 2014... used generative adversarial networks to create realistic low pixel images.",
+        "corpusCount": 5,
+        "imitabilityA_fame": 0.5,
+        "imitabilityB_corpus": 1,
+        "delta": 0.5,
+        "conditionA": {
+          "seed": 197961914,
+          "realIndex": 3,
+          "failRate": 0.5,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 3,
+              "correct": true
+            }
+          ]
+        },
+        "conditionB": {
+          "seed": 181184295,
+          "realIndex": 3,
+          "failRate": 1,
+          "detections": [
+            {
+              "detector": "gemini",
+              "pick": 1,
+              "correct": false
+            },
+            {
+              "detector": "codex",
+              "pick": 2,
+              "correct": false
+            }
+          ]
+        },
+        "provenance": {
+          "gemini": "gemini-3.5-flash",
+          "codex": "gpt-5.6-terra"
+        }
+      },
+      "d3": {
+        "inD3": false
+      },
+      "d4": {
+        "applicable": false,
+        "reason": "no continuable corpus — instrument not applicable (no personal blog; references are an encyclopedia entry, a departure briefing, and third-party coverage)"
+      }
+    }
+  }
+}

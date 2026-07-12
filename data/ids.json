@@ -1,0 +1,90 @@
+{
+  "Karpathy": {
+    "github": "karpathy",
+    "s2": "2354728",
+    "blog": "https://karpathy.github.io",
+    "x": "karpathy",
+    "openalex": "A5009290031",
+    "pypi": [
+      "micrograd"
+    ]
+  },
+  "Cherny": {
+    "github": "bcherny",
+    "s2": null,
+    "blog": "https://borischerny.com",
+    "x": "bcherny",
+    "npm": "json-schema-to-typescript"
+  },
+  "Willison": {
+    "github": "simonw",
+    "s2": null,
+    "blog": "https://simonwillison.net",
+    "x": "simonw",
+    "pypi": [
+      "datasette",
+      "llm",
+      "sqlite-utils"
+    ]
+  },
+  "swyx": {
+    "github": "swyxio",
+    "s2": null,
+    "blog": "https://www.swyx.io",
+    "x": "swyx"
+  },
+  "Olah": {
+    "github": "colah",
+    "s2": "2287268442",
+    "blog": "https://colah.github.io",
+    "x": "ch402",
+    "openalex": "A5027253674"
+  },
+  "Wei": {
+    "github": "jasonwei20",
+    "s2": "119640649",
+    "blog": "https://www.jasonwei.net",
+    "x": "_jasonwei",
+    "openalex": "A5078446912"
+  },
+  "Goodside": {
+    "github": "goodside",
+    "s2": null,
+    "blog": null,
+    "x": "goodside"
+  },
+  "Hotz": {
+    "github": "geohot",
+    "s2": null,
+    "blog": "https://geohot.github.io",
+    "x": "realGeorgeHotz",
+    "pypi": [
+      "tinygrad"
+    ]
+  },
+  "Carmack": {
+    "github": null,
+    "s2": null,
+    "blog": null,
+    "x": "ID_AA_Carmack"
+  },
+  "Sutskever": {
+    "github": null,
+    "openalex": "A5006446297",
+    "blog": null,
+    "x": "ilyasut"
+  },
+  "Askell": {
+    "github": null,
+    "openalex": "A5030305998",
+    "blog": "https://askell.io",
+    "x": "AmandaAskell"
+  },
+  "Radford": {
+    "github": "Newmu",
+    "s2": "38909097",
+    "blog": null,
+    "x": "AlecRad",
+    "openalex": "A5051250767"
+  }
+}

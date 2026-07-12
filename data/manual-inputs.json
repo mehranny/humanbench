@@ -1,0 +1,181 @@
+{
+  "Karpathy": {
+    "blog": {
+      "raw": 30,
+      "provenance": "github.com/karpathy/karpathy.github.io/tree/master/_posts: 28 files spanning 2011-2026 (microgpt); plus ~10-15 posts on karpathy.medium.com (2018-2020); captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 20000000,
+      "provenance": "Sum of top ~20 lecture/talk videos on YouTube @AndrejKarpathy (~1.5M subs per SocialBlade 2026) + Stanford CS231n lectures ('Let's build GPT', 'Intro to LLMs', 'Deep Dive into LLMs', 'State of GPT', Zero to Hero series, 'Let's reproduce GPT-2'); order-of-magnitude estimate from public per-video ranges (hundreds of thousands to multi-million); captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 3300000,
+      "provenance": "web search snippet x.com/karpathy follower count 3.3M; matches scout; 2026-07-11",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Cherny": {
+    "blog": {
+      "raw": 17,
+      "provenance": "borischerny.com homepage listing: 17 posts Nov 2012 - Jun 2024; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 400000,
+      "provenance": "No formal conference talks; cumulative views of ~8 podcast/interview appearances (Lenny's Podcast 'Coding Is Solved', Big Technology, The Lightcone 'Inside Claude Code', etc.); rough order-of-magnitude, low confidence; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 250900,
+      "provenance": "web search snippet x.com/bcherny 250.9K; matches scout; 2026-07-11",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Willison": {
+    "blog": {
+      "raw": 17300,
+      "provenance": "datasette.simonwillison.net/simonwillisonblog table counts: blog_entry 3,315 + blogmark 8,397 + quotation 1,417 + note 145 + beat 3,460 + til 579 = ~17,313 items since 2002; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 100000,
+      "provenance": "Spot-checked YouTube talk views (PyCon 2024 keynote 3.6K in Aug 2024, DjangoCon 2024, Pragmatic Summit, ~20 talks low-thousands each); order-of-magnitude sum; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 189800,
+      "provenance": "web search snippet x.com/simonw 189.8K; matches scout; 2026-07-11",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "swyx": {
+    "blog": {
+      "raw": 630,
+      "provenance": "swyx.io/ideas page header text states '630 essays, snippets, tutorials, podcasts, talks, and notes'; fetched 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 500000,
+      "provenance": "Order-of-magnitude sum of ~20 top swyx conference talks/podcast appearances (React Summit US 2023 'The Rise of the AI Engineer', AI Engineer Summit/World's Fair keynotes, Latent Space podcast episodes, CascadiaJS closing keynote) found via YouTube/Google search; AI Engineer's own YouTube channel cited ~10M cumulative views across all content, swyx's individual talks a fraction; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 172900,
+      "provenance": "Web search snippet: 'swyx has 172.9K followers on X' (x.com/swyx); captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Olah": {
+    "blog": {
+      "raw": 10,
+      "provenance": "colah.github.io/archive.html fetched and enumerated: 10 posts listed; captured 2026-07-11. Note: does not include Distill.pub/Transformer Circuits articles, a separate outlet.",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 300000,
+      "provenance": "Order-of-magnitude sum of ~10-15 identifiable Olah talk/interview videos (Lex clip, 80,000 Hours #107 + clips, FAR.AI talk, SlidesLive NeurIPS talk); per-video counts not directly retrievable; magnitude estimate; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 149000,
+      "provenance": "Web search snippet: 'Chris Olah (@ch402) has 149K followers according to his X profile'; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Wei": {
+    "blog": {
+      "raw": 12,
+      "provenance": "jasonwei.net/blog fetched and enumerated 11-12 distinct posts; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 250000,
+      "provenance": "Order-of-magnitude estimate from Stanford CS25 Wei/Chung lecture plus other appearances, anchored against CS25 max episode ~500K views; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 97900,
+      "provenance": "Web search snippet: 'Jason Wei (@_jasonwei) has 97.9K followers on X'; captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Goodside": {
+    "x": {
+      "raw": 151000,
+      "provenance": "Scout cross-check figure (151K) used as anchor 2026-07-10/11; WebSearch snippets inconsistent (97K, 214.5K, one erroneous 7.9M); order-of-magnitude 10^5 confirmed, exact figure low-confidence",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Hotz": {
+    "blog": {
+      "raw": 160,
+      "provenance": "WebFetch of https://geohot.github.io/blog/ on 2026-07-11: counted ~160 chronologically-listed posts spanning Aug 2020 to Jun 2026",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 24074452,
+      "provenance": "Sum of confirmed YouTube viewCounts captured 2026-07-11 via returnyoutubedislikeapi.com: 'george hotz archive' channel total 20,280,753 (playboard.co) + Lex #387 1,648,462 + Lex #132 1,574,937 + SXSW 2019 570,300",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 303500,
+      "provenance": "WebSearch snippet 2026-07-11 x.com/realGeorgeHotz '303.5K followers'; matches scout 304K",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Carmack": {
+    "talks": {
+      "raw": 2514938,
+      "provenance": "Sum of 12 confirmed YouTube viewCounts captured 2026-07-11 via returnyoutubedislikeapi.com: Lex #309 1,834,476 + QuakeCon 2011 keynote 294,026 + QuakeCon 2013 pt.1 93,653 + QuakeCon 2011 Q&A 53,019 + FB Connect 2020 110,698 + Oculus Connect 2014 75,956 + OC3 2016 30,938 + QuakeCon 2012 10,519 + QuakeCon 2013 HD 3,496 + QuakeCon 2006 3,115 + QuakeCon 2002 2,991 + QuakeCon 2009 2,051; floor estimate, order 10^6-10^7",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 2100000,
+      "provenance": "WebSearch 2026-07-11 snippet confirming x.com/ID_AA_Carmack 2.1M followers; matches scout exactly",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Sutskever": {
+    "talks": {
+      "raw": 923000,
+      "provenance": "Sum of YouTube viewCounts (returnyoutubedislikeapi.com, 2026-07-11): Dwarkesh 2023 interview 779,297 (dominates; long-form interview not keynote \u2014 flagged); NeurIPS 2024 reuploads 15,693+20,061+46,174+1,434+580; 'How the Past Year Changed...' 39,915; 'Silicon valley has more companies than ideas' 18,377; NIPS 2014 seq2seq 510; Dwarkesh 2025 reupload 280; ~11 videos",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 696000,
+      "provenance": "mixerno.space + x.com/ilyasut, captured 2026-07-11, ~696.3K followers",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Askell": {
+    "blog": {
+      "raw": 22,
+      "provenance": "Manual count askell.blog archive pages 1-3 (8+8+6), captured 2026-07-11",
+      "capturedAt": "2026-07-11"
+    },
+    "talks": {
+      "raw": 366000,
+      "provenance": "Sum of YouTube viewCounts (returnyoutubedislikeapi.com, 2026-07-11) for podcast/interview appearances (not formal lectures \u2014 flagged): 'Anthropic's philosopher answers your questions' 281,742 + 6 others 2,734-33,168 each",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 104600,
+      "provenance": "WebSearch @AmandaAskell, 2026-07-11, ~104.6K followers (scout 103K)",
+      "capturedAt": "2026-07-11"
+    }
+  },
+  "Radford": {
+    "talks": {
+      "raw": 35600,
+      "provenance": "Sum of the only 3 identifiable Radford talk videos (returnyoutubedislikeapi.com, 2026-07-11): Berkeley Deep Unsupervised Learning guest lecture 30,272 + CLIP paper talk 2,504 + 'Learning From Text (2020)' 2,837; very thin coverage, low-confidence",
+      "capturedAt": "2026-07-11"
+    },
+    "x": {
+      "raw": 71000,
+      "provenance": "WebSearch @AlecRad, 2026-07-11, ~71K followers, matches scout",
+      "capturedAt": "2026-07-11"
+    }
+  }
+}

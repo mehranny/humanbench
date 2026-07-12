@@ -1,0 +1,50 @@
+[
+  {
+    "claim": "Karpathy no-code / 16-hrs-a-day claims were killed as unverifiable (note.com-only sourcing)",
+    "reason": "REINSTATED — kept as a process record only. Re-verification found the primary No Priors podcast transcript (Mar 2026) confirming the quotes verbatim, plus Forbes/Benzinga corroboration (merge.md V1). Live claims cite the transcript."
+  },
+  {
+    "claim": "\"Prediction is compression\" attributed to Karpathy",
+    "reason": "Misattribution — the cited source is an Ilya Sutskever interview; it is Sutskever's line (merge.md V7)."
+  },
+  {
+    "claim": "You remember 90% of what you teach (Sanderson retention figure)",
+    "reason": "Learning-pyramid folk science; the 90% figure is debunked. Use Fiorella & Mayer 2013 (teaching effect) and Roediger & Karpicke 2006 (retrieval practice) instead (merge.md V8)."
+  },
+  {
+    "claim": "Hotz called AI agents the costliest mistake in software history",
+    "reason": "Superlative appears only in secondary paraphrases of his Comma Con talk. His verified positions are code-is-a-liability and six-months-of-agents-on-tinygrad-then-manual-was-faster (merge.md V14)."
+  },
+  {
+    "claim": "Meta compensation figures ($100M+ packages) stated as fact",
+    "reason": "Retained only as attributed reporting — always \"per the WSJ / per Fortune / per Altman\"; never stated as independent fact (merge.md V9)."
+  },
+  {
+    "claim": "Radford deleted all his tweets",
+    "reason": "Single-blog, unverified. His OpenAI departure and the Talkie paper are the solid Radford claims (merge.md §6 item 6)."
+  },
+  {
+    "claim": "FourWeekMBA Meta Superintelligence Labs stats (180 researchers, $12B budget, benchmark claims)",
+    "reason": "Speculative single-source figures; not corroborated (merge.md §6 item 7)."
+  },
+  {
+    "claim": "Karpathy net-worth figures",
+    "reason": "Tabloid estimates with no primary sourcing (merge.md §6 item 8)."
+  },
+  {
+    "claim": "An audience makes you perform better, stated flat",
+    "reason": "Chib et al. 2018 is real, but Zajonc's social-facilitation work shows observation helps practiced skills and can impair novel ones. Must carry the practiced-vs-novel nuance (merge.md V13)."
+  },
+  {
+    "claim": "Anthropic interview mechanics from prep sites stated as Anthropic policy",
+    "reason": "Third-party interview-prep sites, not Anthropic sources; attribute as \"per interview-prep reports\" (merge.md CO3 / §6 item 10)."
+  },
+  {
+    "claim": "Anthropic 200% merge increase and 2-day onboarding stated as independent fact",
+    "reason": "Single-channel provenance (WorkOS summary of Cherny's interview); must be attributed to Cherny's interview, never stated as independent fact (merge.md V4 / §6 item 11)."
+  },
+  {
+    "claim": "Any Gemini-sourced timestamp or date used without a re-check",
+    "reason": "Gemini research pass had date anomalies (an old Lex clip dated Jun 2026; repeated Feb 19, 2026 stamps). Claims verified, but every Gemini timestamp needs independent re-verification (merge.md V16)."
+  }
+]

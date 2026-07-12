@@ -1,0 +1,13 @@
+{
+  "date": "2026-07-11",
+  "slug": "04-verified-rule-ratification",
+  "purpose": "Amendment vote: broaden the Track A 'verified' rule to also admit H-confidence claims with a primary URL and a mechanically-audited verbatim quote, so the roster is not left half-empty.",
+  "deadpan": "An amendment to the rule that decides which facts count, put to the machines that will count them.",
+  "models": ["GPT-5.6 Codex", "gemini-3.5-flash"],
+  "prompt": "prompt.md",
+  "responses": [
+    { "model": "GPT-5.6 Codex", "version": "gpt-5.6-codex", "file": "response-codex.md", "caveat": null },
+    { "model": "gemini-3.5-flash", "version": "gemini-3.5-flash", "file": "response-gemini-3.5-flash.md", "caveat": "Returned inline in the orchestrator's session record, not saved to a file at the time; reproduced verbatim from inline-responses.md." }
+  ],
+  "context-note": "Both authors approved the amendment. The Gemini vote arrived inline (see the archived inline-responses-source.md)."
+}

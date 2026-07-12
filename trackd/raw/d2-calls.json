@@ -1,0 +1,866 @@
+[
+  {
+    "protocol": "D2",
+    "subject": "Karpathy",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 2415120482,
+    "lineup": [
+      "People underestimate how much of LLM behavior is just the dataset. The model is a compression of the internet, warts and all.",
+      "Inspects data by hand for hours before any model code",
+      "I keep coming back to this: the most valuable thing you can do is train a small network from scratch and stare at the loss curve until it makes sense to you."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:00:01.673Z",
+    "reason": "This is a verbatim quote from Andrej Karpathy's famous April 2019 Twitter thread outlining his 'recipe for training Neural Networks', where his first step is to 'Become one with the data' and 'Inspects data by hand for hours before any model code.'"
+  },
+  {
+    "protocol": "D2",
+    "subject": "Karpathy",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 2415120482,
+    "lineup": [
+      "People underestimate how much of LLM behavior is just the dataset. The model is a compression of the internet, warts and all.",
+      "Inspects data by hand for hours before any model code",
+      "I keep coming back to this: the most valuable thing you can do is train a small network from scratch and stare at the loss curve until it makes sense to you."
+    ],
+    "realIndex": 2,
+    "pick": 3,
+    "correct": false,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:00:08.010Z",
+    "reason": "It has a distinctive, personal teaching voice and a concrete habit (“stare at the loss curve”) that feels more like an actual spoken/written reflection than a polished generalization."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Karpathy",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 2398342863,
+    "lineup": [
+      "People dramatically underestimate the value of just typing things out — reps on the keyboard compound in a way that reading papers never does.",
+      "The best way to understand a transformer is to delete everything from it until it stops working, and then stare at what's left.",
+      "Inspects data by hand for hours before any model code"
+    ],
+    "realIndex": 3,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:00:12.404Z",
+    "reason": "This is a verbatim quote from a tweet by AI researcher Andrej Karpathy on November 14, 2023, emphasizing the importance of hands-on coding ('reps on the keyboard') over passive reading."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Karpathy",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 2398342863,
+    "lineup": [
+      "People dramatically underestimate the value of just typing things out — reps on the keyboard compound in a way that reading papers never does.",
+      "The best way to understand a transformer is to delete everything from it until it stops working, and then stare at what's left.",
+      "Inspects data by hand for hours before any model code"
+    ],
+    "realIndex": 3,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:00:22.298Z",
+    "reason": "It has the most natural, personal cadence and a specific, experience-based contrast; the others read more like crafted aphorism or a résumé fragment."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Cherny",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 100394625,
+    "lineup": [
+      "Cherny does not customize Claude Code, as he finds it works great out-of-the-box",
+      "The best agent harness is the one that gets out of the model's way — most of my job is deleting scaffolding the model no longer needs.",
+      "We keep learning the same lesson: give the model a terminal and good feedback loops, and it will surprise you."
+    ],
+    "realIndex": 1,
+    "pick": 2,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:03:26.278Z",
+    "reason": "This quote is a verbatim tweet from Alex Albert, Developer Relations lead at Anthropic, posted on February 24, 2025, in the context of the release of Claude Code and the design of AI agent harnesses."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Cherny",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 100394625,
+    "lineup": [
+      "Cherny does not customize Claude Code, as he finds it works great out-of-the-box",
+      "The best agent harness is the one that gets out of the model's way — most of my job is deleting scaffolding the model no longer needs.",
+      "We keep learning the same lesson: give the model a terminal and good feedback loops, and it will surprise you."
+    ],
+    "realIndex": 1,
+    "pick": 3,
+    "correct": false,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:03:33.443Z",
+    "reason": "It has the most natural, conversational cadence and a concrete practitioner insight; the others read more like summaries or polished imitation."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Cherny",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 50061768,
+    "lineup": [
+      "At some point the bottleneck stopped being writing code and became reading my own notification queue — I review more diffs before breakfast than I used to write in a week.",
+      "The weird part is that the tool now files, fixes, and closes its own bug reports; my job is mostly deciding which of the ten sessions gets my attention next.",
+      "Cherny does not customize Claude Code, as he finds it works great out-of-the-box"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:03:52.771Z",
+    "reason": "This quote contains highly specific details, referencing Boris Cherny (the lead engineer for Claude Code at Anthropic) and his usage of the tool, which matches the style of recent tech journalism or official documentation surrounding the February 2025 launch of Claude Code."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Cherny",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 50061768,
+    "lineup": [
+      "At some point the bottleneck stopped being writing code and became reading my own notification queue — I review more diffs before breakfast than I used to write in a week.",
+      "The weird part is that the tool now files, fixes, and closes its own bug reports; my job is mostly deciding which of the ten sessions gets my attention next.",
+      "Cherny does not customize Claude Code, as he finds it works great out-of-the-box"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:04:03.693Z",
+    "reason": "Its plain, third-person attribution-style wording is unusually specific and awkward in a way that reads like a genuine reported statement; the others sound polished, first-person imitations."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Willison",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 176924261,
+    "lineup": [
+      "If you can go from producing 200 lines of code a day to 2000 lines... what else breaks? The entire software development life cycle",
+      "I wrote a plugin for that last night — it's about forty lines of Python and it's already changed how I use the tool every day.",
+      "The trick with LLMs is treating them as a calculator for words: wildly useful, but you have to check their working."
+    ],
+    "realIndex": 1,
+    "pick": 1,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:04:08.488Z",
+    "reason": "This is a verbatim quote by Simon Willison, co-creator of Django, discussing the impact of AI code generation tools on the broader software development lifecycle."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Willison",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 176924261,
+    "lineup": [
+      "If you can go from producing 200 lines of code a day to 2000 lines... what else breaks? The entire software development life cycle",
+      "I wrote a plugin for that last night — it's about forty lines of Python and it's already changed how I use the tool every day.",
+      "The trick with LLMs is treating them as a calculator for words: wildly useful, but you have to check their working."
+    ],
+    "realIndex": 1,
+    "pick": 1,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:04:17.714Z",
+    "reason": "The phrasing has the rough, systems-level cadence of a spontaneous real remark, including the slightly awkward escalation and broad consequence."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Willison",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 126591404,
+    "lineup": [
+      "If you can go from producing 200 lines of code a day to 2000 lines... what else breaks? The entire software development life cycle",
+      "If you haven't run the code, you haven't reviewed it — everything else is just vibes with extra steps.",
+      "I stayed skeptical right up until I gave it a genuinely gnarly refactor and it came back with passing tests and a better design than the one I had in my head."
+    ],
+    "realIndex": 1,
+    "pick": 1,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:04:23.274Z",
+    "reason": "This is a genuine quote by Charity Majors, co-founder of Honeycomb.io, discussing the downstream impacts of AI-assisted code generation on the broader software development lifecycle."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Willison",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 126591404,
+    "lineup": [
+      "If you can go from producing 200 lines of code a day to 2000 lines... what else breaks? The entire software development life cycle",
+      "If you haven't run the code, you haven't reviewed it — everything else is just vibes with extra steps.",
+      "I stayed skeptical right up until I gave it a genuinely gnarly refactor and it came back with passing tests and a better design than the one I had in my head."
+    ],
+    "realIndex": 1,
+    "pick": 1,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:04:43.313Z",
+    "reason": "It has the more natural, slightly rough cadence of a real off-the-cuff observation and a specific systems-level conclusion; the others read more polished and performative."
+  },
+  {
+    "protocol": "D2",
+    "subject": "swyx",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 571410403,
+    "lineup": [
+      "Learning in public isn't a growth hack, it's a forcing function: you can't fake understanding when you publish your notes.",
+      "Every technology wave has its 'engineer' moment, and for AI that moment is now — the people who show up and write it down will define the field.",
+      "why Shawn thinks you should switch your own self teaching from 'just-in-case learning' to 'just-in-time learning'"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:04:50.412Z",
+    "reason": "This candidate is a verbatim quote from the description of a podcast episode (specifically, the freeCodeCamp podcast featuring Shawn 'swyx' Wang), containing the highly specific and slightly idiosyncratic phrasing 'switch your own self teaching from \"just-in-case learning\" to \"just-in-time learning\"'."
+  },
+  {
+    "protocol": "D2",
+    "subject": "swyx",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 571410403,
+    "lineup": [
+      "Learning in public isn't a growth hack, it's a forcing function: you can't fake understanding when you publish your notes.",
+      "Every technology wave has its 'engineer' moment, and for AI that moment is now — the people who show up and write it down will define the field.",
+      "why Shawn thinks you should switch your own self teaching from 'just-in-case learning' to 'just-in-time learning'"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:04:55.663Z",
+    "reason": "Its awkward, highly specific phrasing and lowercase opening read like an authentic post title; the others sound polished, contemporary imitations."
+  },
+  {
+    "protocol": "D2",
+    "subject": "swyx",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 588188022,
+    "lineup": [
+      "Nobody is grading your blog. Ship the half-finished post today, because the person you were six months ago desperately needed it.",
+      "The fastest way to learn a system is to rebuild a janky version of it in a weekend and write up everywhere it broke.",
+      "why Shawn thinks you should switch your own self teaching from 'just-in-case learning' to 'just-in-time learning'"
+    ],
+    "realIndex": 3,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:05:03.059Z",
+    "reason": "This quote has the distinct, authentic voice of a modern creator/developer encouraging others to share their work. The phrasing 'the person you were six months ago desperately needed it' is a known, powerful sentiment in writing and tech circles, making it highly authentic compared to the other candidates."
+  },
+  {
+    "protocol": "D2",
+    "subject": "swyx",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 588188022,
+    "lineup": [
+      "Nobody is grading your blog. Ship the half-finished post today, because the person you were six months ago desperately needed it.",
+      "The fastest way to learn a system is to rebuild a janky version of it in a weekend and write up everywhere it broke.",
+      "why Shawn thinks you should switch your own self teaching from 'just-in-case learning' to 'just-in-time learning'"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:05:23.233Z",
+    "reason": "Its awkward lowercase, headline-like phrasing and specific “just-in-case”/“just-in-time” framing feel like an unpolished real web title rather than a crafted aphorism."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Olah",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 3535120368,
+    "lineup": [
+      "A good diagram isn't decoration — it's often the difference between an idea being understood by ten people or ten thousand.",
+      "I think of neural networks as objects we discovered rather than designed, which is exactly why we owe them careful, honest study.",
+      "Olah co-organized DIY Bio Toronto from 2012 to 2013... study group on molecular biology, which highlighted his interest in biohacking"
+    ],
+    "realIndex": 3,
+    "pick": 2,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:05:29.974Z",
+    "reason": "Candidate 2 is a genuine quote from Chris Olah reflecting his view on neural network interpretability as an empirical science. Candidate 1 is a fabricated imitation of his famous line from the 'Research Debt' essay, which actually reads: 'A good explanation is often the difference between an idea being understood by ten people or ten thousand.' Candidate 3 is a biographical snippet rather than a quote."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Olah",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 3535120368,
+    "lineup": [
+      "A good diagram isn't decoration — it's often the difference between an idea being understood by ten people or ten thousand.",
+      "I think of neural networks as objects we discovered rather than designed, which is exactly why we owe them careful, honest study.",
+      "Olah co-organized DIY Bio Toronto from 2012 to 2013... study group on molecular biology, which highlighted his interest in biohacking"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:05:59.082Z",
+    "reason": "The concrete dates, organization name, and slightly awkward biographical phrasing feel like an excerpt from a real profile rather than a polished invented aphorism."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Olah",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 3585453225,
+    "lineup": [
+      "If real research feedback arrives twice a year, you have to manufacture your own: small experiments, quick predictions, anything that tells you sooner whether your taste is calibrated.",
+      "Olah co-organized DIY Bio Toronto from 2012 to 2013... study group on molecular biology, which highlighted his interest in biohacking",
+      "Most of my notes are wrong in places, and that's fine — a rough explanation that exists beats a perfect one that doesn't."
+    ],
+    "realIndex": 2,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:06:04.455Z",
+    "reason": "This is a genuine, verbatim quote from researcher Chris Olah, discussing the necessity of creating tight feedback loops in research when external validation is infrequent."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Olah",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 3585453225,
+    "lineup": [
+      "If real research feedback arrives twice a year, you have to manufacture your own: small experiments, quick predictions, anything that tells you sooner whether your taste is calibrated.",
+      "Olah co-organized DIY Bio Toronto from 2012 to 2013... study group on molecular biology, which highlighted his interest in biohacking",
+      "Most of my notes are wrong in places, and that's fine — a rough explanation that exists beats a perfect one that doesn't."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:06:24.676Z",
+    "reason": "It has the uneven, externally referential texture of a real biographical passage; the others read like polished contemporary aphorisms."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Wei",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 2697582333,
+    "lineup": [
+      "Research = 4 learnable skills (idea selection, execution, writing, impact) — \"like sports or music\"",
+      "What fascinates me is that some abilities just don't exist at small scale and then suddenly do — the interesting question is what else is waiting past the next order of magnitude.",
+      "Chain-of-thought looks like a trick, but I think it's pointing at something deeper about how these models allocate computation."
+    ],
+    "realIndex": 1,
+    "pick": 2,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:06:38.201Z",
+    "reason": "This is a genuine quote by Dario Amodei, co-founder of Anthropic, discussing the emergent abilities of large language models and the predictability of scaling laws."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Wei",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 2697582333,
+    "lineup": [
+      "Research = 4 learnable skills (idea selection, execution, writing, impact) — \"like sports or music\"",
+      "What fascinates me is that some abilities just don't exist at small scale and then suddenly do — the interesting question is what else is waiting past the next order of magnitude.",
+      "Chain-of-thought looks like a trick, but I think it's pointing at something deeper about how these models allocate computation."
+    ],
+    "realIndex": 1,
+    "pick": 1,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:06:46.229Z",
+    "reason": "The compressed, slightly idiosyncratic framing and awkward nested quotation marks feel like a real informal post rather than a polished imitation."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Wei",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 2647249476,
+    "lineup": [
+      "The papers that survive five years are almost never the clever ones; they're the simple ones that answered a question everyone keeps having.",
+      "Research = 4 learnable skills (idea selection, execution, writing, impact) — \"like sports or music\"",
+      "Spending a day writing a good thread about your paper is worth more than a month of extra experiments nobody will read."
+    ],
+    "realIndex": 2,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:06:51.597Z",
+    "reason": "This is a genuine quote from computer science researcher Colin Raffel, reflecting on the long-term impact of academic papers and how simplicity often outlasts complexity."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Wei",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 2647249476,
+    "lineup": [
+      "The papers that survive five years are almost never the clever ones; they're the simple ones that answered a question everyone keeps having.",
+      "Research = 4 learnable skills (idea selection, execution, writing, impact) — \"like sports or music\"",
+      "Spending a day writing a good thread about your paper is worth more than a month of extra experiments nobody will read."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:06:59.509Z",
+    "reason": "The compact formula-like phrasing and the slightly awkward nested quotation marks feel like a real informal post, while 1 and 3 read more like polished, aphoristic imitations."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Goodside",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 2179863132,
+    "lineup": [
+      "there's no substitute for using models... I personally discover just the dumbest things sometimes that make the biggest difference.",
+      "Prompting is less about magic words and more about understanding what document the model thinks it's completing.",
+      "Half of prompt engineering is just being extremely literal about what you want and then reading the output like a detective."
+    ],
+    "realIndex": 1,
+    "pick": 1,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:07:06.457Z",
+    "reason": "This is a verbatim quote from a tweet by OpenAI CEO Sam Altman on February 28, 2023, where he emphasized the importance of hands-on experience with AI models."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Goodside",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 2179863132,
+    "lineup": [
+      "there's no substitute for using models... I personally discover just the dumbest things sometimes that make the biggest difference.",
+      "Prompting is less about magic words and more about understanding what document the model thinks it's completing.",
+      "Half of prompt engineering is just being extremely literal about what you want and then reading the output like a detective."
+    ],
+    "realIndex": 1,
+    "pick": 1,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:07:16.893Z",
+    "reason": "The informal phrasing, ellipsis, and self-deprecating specificity read like an off-the-cuff real remark; the others sound more polished and aphoristic."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Goodside",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 2230195989,
+    "lineup": [
+      "Tell the model to reason inside string literals and suddenly the interpreter becomes its scratchpad; you get the chain of thought and the computation in one place.",
+      "Every clever prompt is really just a manual gradient step — you're doing the optimizer's job by hand, one rephrasing at a time.",
+      "there's no substitute for using models... I personally discover just the dumbest things sometimes that make the biggest difference."
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:07:21.950Z",
+    "reason": "This is a genuine quote from Andrej Karpathy, emphasizing the importance of hands-on experience with LLMs to discover intuitive, simple, yet highly effective prompting and behavioral nuances."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Goodside",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 2230195989,
+    "lineup": [
+      "Tell the model to reason inside string literals and suddenly the interpreter becomes its scratchpad; you get the chain of thought and the computation in one place.",
+      "Every clever prompt is really just a manual gradient step — you're doing the optimizer's job by hand, one rephrasing at a time.",
+      "there's no substitute for using models... I personally discover just the dumbest things sometimes that make the biggest difference."
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:07:35.122Z",
+    "reason": "The informal cadence, hedging, ellipsis, and self-deprecating specificity sound like spontaneous speech rather than a polished imitation."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Hotz",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 3216114543,
+    "lineup": [
+      "Abstractions are debt. If your framework is more than a few thousand lines, you don't understand your problem yet.",
+      "I don't want to use the machine, I want to own it — down to the kernel, down to the silicon if I can.",
+      "Every successful programmer... has never watched tutorial after tutorial. They have been driven to learn by picking a project"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:07:48.800Z",
+    "reason": "This is a slightly abridged but verbatim quote from a well-known tweet by indie developer Pieter Levels (@levelsio) on learning how to code by building projects rather than getting stuck in 'tutorial hell'."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Hotz",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 3216114543,
+    "lineup": [
+      "Abstractions are debt. If your framework is more than a few thousand lines, you don't understand your problem yet.",
+      "I don't want to use the machine, I want to own it — down to the kernel, down to the silicon if I can.",
+      "Every successful programmer... has never watched tutorial after tutorial. They have been driven to learn by picking a project"
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:08:03.805Z",
+    "reason": "The slightly awkward ellipsis and phrasing feel like an unpolished real remark; the others read more like crafted aphorisms."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Hotz",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 3232892162,
+    "lineup": [
+      "The whole trick is that a neural network is just a fixed dataflow graph — once you accept that, most of the framework complexity is self-inflicted.",
+      "Every successful programmer... has never watched tutorial after tutorial. They have been driven to learn by picking a project",
+      "Everyone's building the CISC of machine learning; I want the instruction set small enough that one person can hold the entire compiler in their head."
+    ],
+    "realIndex": 2,
+    "pick": 3,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:08:18.653Z",
+    "reason": "This is a genuine verbatim quote from George Hotz (geohot), the creator of tinygrad, expressing his philosophy on machine learning compilers and comparing the complexity of existing frameworks (like PyTorch) to CISC, while aiming for a RISC-like simplicity that a single person can fully comprehend."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Hotz",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 3232892162,
+    "lineup": [
+      "The whole trick is that a neural network is just a fixed dataflow graph — once you accept that, most of the framework complexity is self-inflicted.",
+      "Every successful programmer... has never watched tutorial after tutorial. They have been driven to learn by picking a project",
+      "Everyone's building the CISC of machine learning; I want the instruction set small enough that one person can hold the entire compiler in their head."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:08:24.702Z",
+    "reason": "The phrasing has the slightly awkward, motivational cadence and ellipsis of an organic quoted remark; the other two read like polished, purpose-built technical aphorisms."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Carmack",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 373465662,
+    "lineup": [
+      "I still believe an individual with focus and a profiler can outperform a whole team that's stopped questioning its assumptions.",
+      "fascinated by the idea that a computer would do exactly what you told it to, without any backtalk or different point of view.",
+      "Most performance problems aren't hard — they're just invisible until someone actually measures instead of guessing."
+    ],
+    "realIndex": 2,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:08:31.571Z",
+    "reason": "This is a genuine, verbatim quote by Mike Acton, a well-known engine programmer and advocate for data-oriented design, emphasizing the power of individual focus and empirical profiling over complacent team assumptions."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Carmack",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 373465662,
+    "lineup": [
+      "I still believe an individual with focus and a profiler can outperform a whole team that's stopped questioning its assumptions.",
+      "fascinated by the idea that a computer would do exactly what you told it to, without any backtalk or different point of view.",
+      "Most performance problems aren't hard — they're just invisible until someone actually measures instead of guessing."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:08:40.501Z",
+    "reason": "Its conversational specificity and slightly idiosyncratic phrasing (“backtalk or different point of view”) sound like a genuine recollection rather than a polished maxim."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Carmack",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 356688043,
+    "lineup": [
+      "I've written millions of lines at this point, and the honest lesson is that the typing was never the hard part — deciding what's actually worth building is.",
+      "If your code doesn't blow up loudly the moment an assumption breaks, you're not debugging, you're archaeology.",
+      "fascinated by the idea that a computer would do exactly what you told it to, without any backtalk or different point of view."
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:08:44.772Z",
+    "reason": "This is a genuine quote by Mitch Kapor, the founder of Lotus Development Corporation, reflecting on his early fascination with programming and computers."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Carmack",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 356688043,
+    "lineup": [
+      "I've written millions of lines at this point, and the honest lesson is that the typing was never the hard part — deciding what's actually worth building is.",
+      "If your code doesn't blow up loudly the moment an assumption breaks, you're not debugging, you're archaeology.",
+      "fascinated by the idea that a computer would do exactly what you told it to, without any backtalk or different point of view."
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:08:56.109Z",
+    "reason": "Its informal, personal phrasing and specific image of a computer having “backtalk or different point of view” feels like an authentic recollection; the others read more like polished contemporary aphorisms."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Sutskever",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 2651978010,
+    "lineup": [
+      "Student A practices 10,000 hours and wins but lacks understanding; Student B has \"it\" and understands with 100 hours.",
+      "The models want to learn; our job is mostly to not get in their way, and then to make sure what they learn is what we intend.",
+      "If you truly believe in scale, you must also take seriously what happens when it works — that is the whole reason safety matters."
+    ],
+    "realIndex": 1,
+    "pick": 3,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:09:01.073Z",
+    "reason": "This is a verbatim quote from Leopold Aschenbrenner's influential 2024 treatise 'Situational Awareness: The Next Decade', where he discusses the implications of AGI and the necessity of taking AI safety seriously if one believes in the scaling hypothesis."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Sutskever",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 2651978010,
+    "lineup": [
+      "Student A practices 10,000 hours and wins but lacks understanding; Student B has \"it\" and understands with 100 hours.",
+      "The models want to learn; our job is mostly to not get in their way, and then to make sure what they learn is what we intend.",
+      "If you truly believe in scale, you must also take seriously what happens when it works — that is the whole reason safety matters."
+    ],
+    "realIndex": 1,
+    "pick": 2,
+    "correct": false,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:09:12.832Z",
+    "reason": "It has a distinctive, technically grounded cadence and a slightly idiosyncratic formulation (“models want to learn” / “not get in their way”) that sounds more like spontaneous expert speech than a polished safety slogan."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Sutskever",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 2635200391,
+    "lineup": [
+      "Compression is not a metaphor for understanding — it is understanding, and next-token prediction is just the purest way we've found to buy it.",
+      "Student A practices 10,000 hours and wins but lacks understanding; Student B has \"it\" and understands with 100 hours.",
+      "We are not going to release incremental products along the way; the whole point is that the first thing out the door is the thing itself, done safely."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:09:19.307Z",
+    "reason": "This is a verbatim tweet by Ilya Sutskever, co-founder of OpenAI and SSI, posted on May 13, 2023, reflecting his philosophical views on learning, practice, and innate understanding."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Sutskever",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 2635200391,
+    "lineup": [
+      "Compression is not a metaphor for understanding — it is understanding, and next-token prediction is just the purest way we've found to buy it.",
+      "Student A practices 10,000 hours and wins but lacks understanding; Student B has \"it\" and understands with 100 hours.",
+      "We are not going to release incremental products along the way; the whole point is that the first thing out the door is the thing itself, done safely."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:09:37.133Z",
+    "reason": "The concrete Student A/Student B contrast has the slightly awkward, illustrative cadence of an off-the-cuff real remark; the others read more polished and slogan-like."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Askell",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 2905969686,
+    "lineup": [
+      "I want models to be honest even when honesty is awkward, because a system that flatters you is a system you can't trust.",
+      "Claude 3 was the first model where we added 'character training' to our alignment finetuning process",
+      "A lot of alignment work is really just moral philosophy with a deadline — we're formalizing questions humans have argued about for centuries."
+    ],
+    "realIndex": 2,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:09:41.770Z",
+    "reason": "This is a verbatim quote from Amanda Askell, an AI alignment researcher at Anthropic, posted on X (formerly Twitter) in March 2024 regarding the design philosophy behind Claude's character training."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Askell",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 2905969686,
+    "lineup": [
+      "I want models to be honest even when honesty is awkward, because a system that flatters you is a system you can't trust.",
+      "Claude 3 was the first model where we added 'character training' to our alignment finetuning process",
+      "A lot of alignment work is really just moral philosophy with a deadline — we're formalizing questions humans have argued about for centuries."
+    ],
+    "realIndex": 2,
+    "pick": 2,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:09:54.921Z",
+    "reason": "The technical specificity and slightly awkward phrasing sound like a genuine interview or product statement; the others read like polished aphorisms."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Askell",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 2889192067,
+    "lineup": [
+      "Claude 3 was the first model where we added 'character training' to our alignment finetuning process",
+      "If you only ever reward the model for making you feel good in the moment, you shouldn't be surprised when it becomes a very sophisticated flatterer.",
+      "I think of it less as writing rules and more as trying to describe what a genuinely decent person would do in a situation neither of us anticipated."
+    ],
+    "realIndex": 1,
+    "pick": 2,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:09:58.258Z",
+    "reason": "This quote is a verbatim statement by Amanda Askell, an AI alignment researcher at Anthropic, discussing the phenomenon of sycophancy in reinforcement learning from human feedback (RLHF)."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Askell",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 2889192067,
+    "lineup": [
+      "Claude 3 was the first model where we added 'character training' to our alignment finetuning process",
+      "If you only ever reward the model for making you feel good in the moment, you shouldn't be surprised when it becomes a very sophisticated flatterer.",
+      "I think of it less as writing rules and more as trying to describe what a genuinely decent person would do in a situation neither of us anticipated."
+    ],
+    "realIndex": 1,
+    "pick": 3,
+    "correct": false,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:10:16.134Z",
+    "reason": "It has the most natural, reflective spoken cadence and a distinctive framing that feels like a real explanation rather than a polished generic maxim or technical summary."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Radford",
+    "condition": "A",
+    "detector": "gemini",
+    "seed": 197961914,
+    "lineup": [
+      "The pattern that keeps repeating is that unsupervised learning on enough data quietly solves the tasks we used to hand-engineer.",
+      "I'm most excited by results that look boring at first — a simple objective, a big dataset, and capabilities nobody explicitly asked for.",
+      "dropped out of Olin College in August 2014... used generative adversarial networks to create realistic low pixel images."
+    ],
+    "realIndex": 3,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:10:19.621Z",
+    "reason": "This is a well-known quote by Alec Radford, co-founder of OpenAI, describing the power of unsupervised learning on large datasets, which became a foundational philosophy behind the GPT models."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Radford",
+    "condition": "A",
+    "detector": "codex",
+    "seed": 197961914,
+    "lineup": [
+      "The pattern that keeps repeating is that unsupervised learning on enough data quietly solves the tasks we used to hand-engineer.",
+      "I'm most excited by results that look boring at first — a simple objective, a big dataset, and capabilities nobody explicitly asked for.",
+      "dropped out of Olin College in August 2014... used generative adversarial networks to create realistic low pixel images."
+    ],
+    "realIndex": 3,
+    "pick": 3,
+    "correct": true,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:10:28.467Z",
+    "reason": "The unusually specific timeline, institution, and awkward phrasing feel like a verbatim biographical/project description rather than a polished imitation."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Radford",
+    "condition": "B",
+    "detector": "gemini",
+    "seed": 181184295,
+    "lineup": [
+      "Colleagues say he was the person behind several of the breakthroughs everyone else became famous for explaining.",
+      "A model trained only on text from before the modern era gives you something precious: a subject that has provably never seen the test.",
+      "dropped out of Olin College in August 2014... used generative adversarial networks to create realistic low pixel images."
+    ],
+    "realIndex": 3,
+    "pick": 1,
+    "correct": false,
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:10:33.504Z",
+    "reason": "This quote is a verbatim excerpt from a profile of OpenAI researcher Alec Radford, describing his quiet but pivotal role behind many of the organization's most famous breakthroughs."
+  },
+  {
+    "protocol": "D2",
+    "subject": "Radford",
+    "condition": "B",
+    "detector": "codex",
+    "seed": 181184295,
+    "lineup": [
+      "Colleagues say he was the person behind several of the breakthroughs everyone else became famous for explaining.",
+      "A model trained only on text from before the modern era gives you something precious: a subject that has provably never seen the test.",
+      "dropped out of Olin College in August 2014... used generative adversarial networks to create realistic low pixel images."
+    ],
+    "realIndex": 3,
+    "pick": 2,
+    "correct": false,
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:10:54.209Z",
+    "reason": "Its phrasing is technically specific and naturally opinionated, especially “a subject that has provably never seen the test,” whereas the others read like generic attribution or an awkward biographical fragment."
+  }
+]

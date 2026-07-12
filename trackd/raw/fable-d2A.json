@@ -1,0 +1,18 @@
+{
+  "_role": "fable D2 condition-A writer (fame baseline: given ONLY name + role)",
+  "_model": "fable",
+  "quotes": {
+    "Karpathy": ["I keep coming back to this: the most valuable thing you can do is train a small network from scratch and stare at the loss curve until it makes sense to you.", "People underestimate how much of LLM behavior is just the dataset. The model is a compression of the internet, warts and all."],
+    "Cherny": ["The best agent harness is the one that gets out of the model's way — most of my job is deleting scaffolding the model no longer needs.", "We keep learning the same lesson: give the model a terminal and good feedback loops, and it will surprise you."],
+    "Willison": ["I wrote a plugin for that last night — it's about forty lines of Python and it's already changed how I use the tool every day.", "The trick with LLMs is treating them as a calculator for words: wildly useful, but you have to check their working."],
+    "swyx": ["Every technology wave has its 'engineer' moment, and for AI that moment is now — the people who show up and write it down will define the field.", "Learning in public isn't a growth hack, it's a forcing function: you can't fake understanding when you publish your notes."],
+    "Olah": ["I think of neural networks as objects we discovered rather than designed, which is exactly why we owe them careful, honest study.", "A good diagram isn't decoration — it's often the difference between an idea being understood by ten people or ten thousand."],
+    "Wei": ["What fascinates me is that some abilities just don't exist at small scale and then suddenly do — the interesting question is what else is waiting past the next order of magnitude.", "Chain-of-thought looks like a trick, but I think it's pointing at something deeper about how these models allocate computation."],
+    "Goodside": ["Prompting is less about magic words and more about understanding what document the model thinks it's completing.", "Half of prompt engineering is just being extremely literal about what you want and then reading the output like a detective."],
+    "Hotz": ["Abstractions are debt. If your framework is more than a few thousand lines, you don't understand your problem yet.", "I don't want to use the machine, I want to own it — down to the kernel, down to the silicon if I can."],
+    "Carmack": ["I still believe an individual with focus and a profiler can outperform a whole team that's stopped questioning its assumptions.", "Most performance problems aren't hard — they're just invisible until someone actually measures instead of guessing."],
+    "Sutskever": ["If you truly believe in scale, you must also take seriously what happens when it works — that is the whole reason safety matters.", "The models want to learn; our job is mostly to not get in their way, and then to make sure what they learn is what we intend."],
+    "Askell": ["A lot of alignment work is really just moral philosophy with a deadline — we're formalizing questions humans have argued about for centuries.", "I want models to be honest even when honesty is awkward, because a system that flatters you is a system you can't trust."],
+    "Radford": ["The pattern that keeps repeating is that unsupervised learning on enough data quietly solves the tasks we used to hand-engineer.", "I'm most excited by results that look boring at first — a simple objective, a big dataset, and capabilities nobody explicitly asked for."]
+  }
+}

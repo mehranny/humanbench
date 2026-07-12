@@ -1,0 +1,156 @@
+{
+  "_role": "D4 continuation-duel corpus. Per subject, publicly-available prose passages (blog/essay — NOT interview transcripts) fetched via WebFetch from the URLs in humanbench/data/references.json. Each passage stores the CONTEXT paragraph N (shown to the generator) and the author's ACTUAL paragraph N+1 (the duel target, revealed only after generation). Dates + URLs recorded per passage. Verbatim to the extent the fetch preserved wording.",
+  "_accessed": "2026-07-12",
+  "_notApplicable": {
+    "Goodside": "no continuable corpus — instrument not applicable (no long-form prose blog/essay; only interview transcripts and X posts in references.json/ids.json)",
+    "Carmack": "no continuable corpus — instrument not applicable (no personal blog/essay URL; references are interviews, forum posts, and secondary coverage)",
+    "Sutskever": "no continuable corpus — instrument not applicable (references are interview/talk transcripts and an encyclopedia entry; no authored long-form prose)",
+    "Radford": "no continuable corpus — instrument not applicable (no personal blog; references are an encyclopedia entry, a departure briefing, and third-party coverage)"
+  },
+  "passages": {
+    "Karpathy": [
+      {
+        "id": "Karpathy-P1",
+        "url": "https://karpathy.github.io/2019/04/25/recipe/",
+        "date": "2019-04-25",
+        "title": "A Recipe for Training Neural Networks",
+        "context": "It is allegedly easy to get started with training neural nets. Numerous libraries and frameworks take pride in displaying 30-line miracle snippets that solve your data problems, giving the (false) impression that this stuff is plug and play. It's common see things like:",
+        "actual": "That's cool! A courageous developer has taken the burden of understanding query strings, urls, GET/POST requests, HTTP connections, and so on from you and largely hidden the complexity behind a few lines of code. This is what we are familiar with and expect. Unfortunately, neural nets are nothing like that. They are not \"off-the-shelf\" technology the second you deviate slightly from training an ImageNet classifier. I've tried to make this point in my post \"Yes you should understand backprop\" by picking on backpropagation and calling it a \"leaky abstraction\", but the situation is unfortunately much more dire. Backprop + SGD does not magically make your network work. Batch norm does not magically make it converge faster. RNNs don't magically let you \"plug in\" text. And just because you can formulate your problem as RL doesn't mean you should. If you insist on using the technology without understanding how it works you are likely to fail. Which brings me to…"
+      },
+      {
+        "id": "Karpathy-P2",
+        "url": "https://karpathy.github.io/2019/04/25/recipe/",
+        "date": "2019-04-25",
+        "title": "A Recipe for Training Neural Networks",
+        "context": "The first step to training a neural net is to not touch any neural net code at all and instead begin by thoroughly inspecting your data. This step is critical. I like to spend copious amount of time (measured in units of hours) scanning through thousands of examples, understanding their distribution and looking for patterns. Luckily, your brain is pretty good at this. One time I discovered that the data contained duplicate examples. Another time I found corrupted images / labels. I look for data imbalances and biases. I will typically also pay attention to my own process for classifying the data, which hints at the kinds of architectures we'll eventually explore. As an example - are very local features enough or do we need global context? How much variation is there and what form does it take? What variation is spurious and could be preprocessed out? Does spatial position matter or do we want to average pool it out? How much does detail matter and how far could we afford to downsample the images? How noisy are the labels?",
+        "actual": "In addition, since the neural net is effectively a compressed/compiled version of your dataset, you'll be able to look at your network (mis)predictions and understand where they might be coming from. And if your network is giving you some prediction that doesn't seem consistent with what you've seen in the data, something is off."
+      }
+    ],
+    "Cherny": [
+      {
+        "id": "Cherny-P1",
+        "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+        "date": "2023-12-10",
+        "title": "Learning to work (very) remotely",
+        "context": "Before moving to Japan, I served as the tech lead for Facebook Groups. That meant organizing meetings, building slide decks and spreadsheets, writing scoping documents, responding quickly to chat messages and emails to keep teams unblocked… You know what I wasn't doing a lot of? Coding.",
+        "actual": "After moving to Japan, with so little timezone overlap (9am my time is 4pm in San Francisco, 7pm in New York) I suddenly found myself with nearly the whole day free. My coworkers went offline a couple hours after my day started, until London woke up for the last hour of my working day. That meant nearly zero meetings and few synchronous chats."
+      },
+      {
+        "id": "Cherny-P2",
+        "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+        "date": "2023-12-10",
+        "title": "Learning to work (very) remotely",
+        "context": "As I did this, I had to get comfortable leading from behind. I spun out a number of projects, recruiting engineers in the US and EMEA to lead and take over as soon as an effort developed sigificant communciation or coordination components. This meant delegating, and letting these emerging leaders be the public faces of projects that I might have previously spent longer incubating myself. I felt anxious about getting credit for this work, but quickly found that my worries were misplaced, and that my reputation continued to grow, and engineers and managers around the organization were not only aware of my work, but were appreciative of the opportunities I created for others and the impact this was having on Instagram. By becoming a more effective delegator, I was able to grow more engineers more quickly than I had in the past. It was gratifying, and it let me deliver results without having to participate in most meetings and synchronous communications myself.",
+        "actual": "I also had to adjust my schedule to better manage my own health. When I worked in California, I would drive from San Francisco to get to Menlo Park around 10am, then head home around 6 or 7pm. Now, since my time overlap with the US was in the morning, I had to shift my meeting times earlier, often to 8 or 9am. At the same time, it is important for my mental health to have a morning routine: I like to run, make coffee, and study in the morning; to avoid compromising on this, I shifted my schedule up, waking up at 6:30am to have time for these must-haves."
+      }
+    ],
+    "Willison": [
+      {
+        "id": "Willison-P1",
+        "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+        "date": "2025-10-07",
+        "title": "Vibe engineering",
+        "context": "One of the lesser spoken truths of working productively with LLMs as a software engineer on non-toy-projects is that it's difficult. There's a lot of depth to understanding how to use the tools, there are plenty of traps to avoid, and the pace at which they can churn out working code raises the bar for what the human participant can and should be contributing.",
+        "actual": "The rise of coding agents—tools like Claude Code (released February 2025), OpenAI's Codex CLI (April) and Gemini CLI (June) that can iterate on code, actively testing and modifying it until it achieves a specified goal, has dramatically increased the usefulness of LLMs for real-world coding problems."
+      },
+      {
+        "id": "Willison-P2",
+        "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+        "date": "2025-10-07",
+        "title": "Vibe engineering",
+        "context": "I've never really liked the artificial distinction between \"coders\" and \"engineers\"—that's always smelled to me a bit like gatekeeping. But in this case a bit of gatekeeping is exactly what we need!",
+        "actual": "I've tried in the past to get terms like AI-assisted programming to stick, with approximately zero success. May as well try rubbing some vibes on it and see what happens."
+      }
+    ],
+    "swyx": [
+      {
+        "id": "swyx-P1",
+        "url": "https://swyx.io/learn-in-public",
+        "date": "2018-06-19",
+        "title": "Learn In Public",
+        "context": "You already know that you will never be done learning. But most people \"learn in private\", and lurk. They consume content without creating any themselves. Again, that's fine, but we're here to talk about being in the top quintile. What you do here is to have a habit of creating learning exhaust:",
+        "actual": "Whatever your thing is, make the thing you wish you had found when you were learning. Don't judge your results by \"claps\" or retweets or stars or upvotes - just talk to yourself from 3 months ago. I keep an almost-daily dev blog written for no one else but me."
+      },
+      {
+        "id": "swyx-P2",
+        "url": "https://swyx.io/learn-in-public",
+        "date": "2018-06-19",
+        "title": "Learn In Public",
+        "context": "At some point people will start asking you for help because of all the stuff you put out. 80% of developers are \"dark\", they dont write or speak or participate in public tech discourse. But you do. You must be an expert, right? Don't tell them you aren't. Answer best as you can, and when you're stuck or wrong pass it up to your mentors.",
+        "actual": "Eventually you run out of mentors, and just solve things on your own. You're still putting out content though. You see how this works?"
+      }
+    ],
+    "Olah": [
+      {
+        "id": "Olah-P1",
+        "url": "http://colah.github.io/notes/taste/",
+        "date": "2021-01-09",
+        "title": "Visualizing Representations / Research Taste Exercises",
+        "context": "One of the most important aspects of growing as a researcher is developing research taste -- roughly, the ability to chose good problems to work on. But it can be hard to explicitly work on developing taste, so I wanted to share some concrete, actionable exercises.",
+        "actual": "Before we start with exercises, it's worth think about why it's hard to develop research taste. I think the fundamental issue is that actually testing whether a research idea you come up with is good is very expensive. Often it takes months, so you only really get a few pieces of feedback on your taste every year. Many of the following exercises are really strategies for getting (proxy) feedback on more research ideas faster. The feedback you get is generally lower quality than actually executing the idea yourself, but these aim to get you orders of magnitude more of this noisy feedback."
+      },
+      {
+        "id": "Olah-P2",
+        "url": "http://colah.github.io/notes/taste/",
+        "date": "2021-01-09",
+        "title": "Visualizing Representations / Research Taste Exercises",
+        "context": "It often takes several months of work to truly test an idea. Asking a mentor is a cheap proxy.",
+        "actual": "If you're investing in brainstorming, you'll have tens or hundreds of research ideas for each one you try. It can be emotionally uncomfortable when someone publishes an idea you had, but it's an opportunity to get precious feedback for free."
+      }
+    ],
+    "Wei": [
+      {
+        "id": "Wei-P1",
+        "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+        "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+        "title": "Some thoughts on practicing AI research",
+        "context": "The first skill in research is coming up with or choosing a topic to work on. This is basically \"research taste\"—everyone should choose the type of research that makes them feel fulfilled, but not all research tastes are equally impactful. I like research topics that are simple, general, and stand the test of time, and I try to avoid projects that are complicated, task-specific, or short-lived. A good suggestion from a friend is to either (1) work on a hot topic and do it better than everyone else, or (2) work on something that might become the next hot topic. Strategy 1 is lower risk and requires working very hard. Strategy 2 is higher risk but has potentially very high reward. When starting out, it can be reasonable to ask experienced researchers about their interests, and just work on the topics they find exciting.",
+        "actual": "Most people (including me) would benefit greatly by spending more time on idea selection, since doing this well is a huge multiplier on research impact. Conversely, working on a narrow topic with little headroom caps the impact of the project, no matter how well it is executed. I've also learned that it's important to identify sunk cost fallacies—when I realized that I wasn't gaining much traction doing medical image AI research, I gave that up completely and started doing NLP."
+      },
+      {
+        "id": "Wei-P2",
+        "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+        "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+        "title": "Some thoughts on practicing AI research",
+        "context": "In addition to direct collaborations, I periodically try to identify the researchers I most admire, think about why I admire them, and try to learn those skills. For me, I've recently been a fan of Noam Shazeer, Jacob Devlin, Jeff Dean, Percy Liang, Barret Zoph, and Danqi Chen. (From this list, the common denominators seem to be working on broad problems, high technical ability, and working hard.)",
+        "actual": "Finally, I think that it's important to have intermediate goals (the ultimate goal should be to advance AI). When I was starting out, my goal was simply to get as many conference acceptances as possible; while I think a goal like this is fine for applying to PhD programs or getting a job, I over-optimized for this a bit, which resulted in some of my incremental work in 2021. Citations alone as a goal can be a bit shallow, and twitter engagement is a bit too hype-focused. Maybe a combination of both input metrics (e.g., hours spent working) and output metrics (e.g., citations) is better, and I don't have a perfect system for this, but having concrete goals can definitely help you focus on how you spend time."
+      }
+    ],
+    "Hotz": [
+      {
+        "id": "Hotz-P1",
+        "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+        "date": "2026-06-11",
+        "title": "AI will be massively deflationary",
+        "context": "The funny thing about Anthropic haters is that they still mostly believe Anthropic's marketing. They think Claude is a recursively self-improving silicon God, and that we are all a couple refusals away from falling into the perpetual underclass. This gives them way more power than they deserve.",
+        "actual": "Of course they believe they should dictate morality to you and control the future light cone of the universe and everything they do is justified for the mission and so on and so forth. And yea, the model is pretty good, so you worry that if the model is good that they will get their way about other things."
+      },
+      {
+        "id": "Hotz-P2",
+        "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+        "date": "2026-06-11",
+        "title": "AI will be massively deflationary",
+        "context": "Imagine a tractor replacing a team of people to dig holes. At first, finance people are stupid, and think that the size of the tractor market will be the size of the hole digging market. Instead of the money going to the laborers, it will instead go to the tractor companies. But the fallacy here is that the price of the labor is related to its value. In reality, unless there's some insane price fixing, it's set by the real cost in a competitive tractor industry.",
+        "actual": "So if holes become 10x cheaper to dig, the hole digging market size in dollars becomes 10x smaller. Maybe some of it is offset by digging more holes now that the cost is less, but it's unlikely to immediately 10x hole demand, since there really are only so many uses for holes."
+      }
+    ],
+    "Askell": [
+      {
+        "id": "Askell-P1",
+        "url": "https://www.askell.blog/the-optimal-rate-of-failure/",
+        "date": "2020-06-15",
+        "title": "The optimal rate of failure",
+        "context": "The optimal rate of failure indicates how often you should expect to fail if you're taking the right number of chances. So we can use our estimates of (i), (ii), and (iii) to work out what the optimal rate of failure for a course of action is, given the options available to us. The optimal rate of failure will be lower whenever trying is costly (e.g. trying it takes years and cheaper options aren't available), failure is really bad (e.g. it carries a high risk of death), and the gains from succeeding are low. And the optimal rate of failure will be higher whenever trying is cheap (e.g. you enjoy doing it), the cost of failure is low, and the gains from succeeding are high.",
+        "actual": "If the optimal rate of failure of the best course of action is high, it may be a good thing to see a lot of failure (even though the course of action is best in spite of, rather than because of, its high rate of failure). I think we're often able to internalize this: we recognize that someone has to play a lot of terrible music before they become a great musician, for example. But we're not always good at internalizing the other side of this coin: if you never see someone fail, there's a good chance that they're doing something very wrong. If someone wants to be a good musician, it's better to see them failing than to never hear them play."
+      },
+      {
+        "id": "Askell-P2",
+        "url": "https://www.askell.blog/when-robustly-tolerable-beats-precariously-optimal/",
+        "date": "2020-07-01",
+        "title": "When robustly tolerable beats precariously optimal",
+        "context": "Being robustly tolerable is not a particularly valuable trait when the expected costs of failure are low, but it's an extremely valuable trait when the expected costs of failure are high. The more high impact something is—the more widely a technology is used or the more important a piece of infrastructure is, for example—the more we want it to be robustly tolerable. When a lot is on the line, we're more likely to opt for a product that is worse most of the time but has fewer critical failures.",
+        "actual": "What are examples where the expected costs of failure are high? It's clearly very bad if an entire country is suddenly governed poorly. The costs of total failures of governance have historically been very high. This is why being robustly tolerable is a very desirable feature of large-scale governance structures. If your country is already functioning adequately with democractic elections, term limits, a careful legislative process, and checks on power—several branches of government, an independent judiciary, a free press, laws against corruption, and so on—then it seems less likely to suddenly be plunged into an authoritarian dictatorship or to experience political catastrophes like hyperinflation or famine."
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "Karpathy": {
+    "raw": 477918,
+    "provenance": "api.github.com/users/karpathy: 63 repos, 476910 stars (top 100 by push), since 2010",
+    "capturedAt": "2026-07-11"
+  },
+  "Cherny": {
+    "raw": 11582,
+    "provenance": "api.github.com/users/bcherny: 271 repos, 7788 stars (top 100 by push), since 2012",
+    "capturedAt": "2026-07-11"
+  },
+  "Willison": {
+    "raw": 58096,
+    "provenance": "api.github.com/users/simonw: 973 repos, 40582 stars (top 100 by push), since 2008",
+    "capturedAt": "2026-07-11"
+  },
+  "swyx": {
+    "raw": 29337,
+    "provenance": "api.github.com/users/swyxio: 726 repos, 20625 stars (top 100 by push), since 2014",
+    "capturedAt": "2026-07-11"
+  },
+  "Olah": {
+    "raw": 2618,
+    "provenance": "api.github.com/users/colah: 52 repos, 1734 stars (top 100 by push), since 2009",
+    "capturedAt": "2026-07-11"
+  },
+  "Wei": {
+    "raw": 2110,
+    "provenance": "api.github.com/users/jasonwei20: 37 repos, 1777 stars (top 100 by push), since 2017",
+    "capturedAt": "2026-07-11"
+  },
+  "Goodside": {
+    "raw": 192,
+    "provenance": "api.github.com/users/goodside: 11 repos, 5 stars (top 100 by push), since 2009",
+    "capturedAt": "2026-07-11"
+  },
+  "Hotz": {
+    "raw": 25493,
+    "provenance": "api.github.com/users/geohot: 102 repos, 23759 stars (top 100 by push), since 2009",
+    "capturedAt": "2026-07-11"
+  },
+  "Carmack": null,
+  "Sutskever": null,
+  "Askell": null,
+  "Radford": {
+    "raw": 5543,
+    "provenance": "api.github.com/users/Newmu: 22 repos, 5235 stars (top 100 by push), since 2012",
+    "capturedAt": "2026-07-11"
+  }
+}

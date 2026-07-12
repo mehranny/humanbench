@@ -1,0 +1,597 @@
+[
+  {
+    "protocol": "D1",
+    "subject": "Karpathy",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:41:40.509Z",
+    "input": {
+      "translation": "Before designing anything, spend hours physically inspecting raw intake water, sediment, and pipe interiors by hand; layered understanding of a network is built sample by sample. Pursue, over decades, one obsession: reducing treatment to its irreducible essentials. Treat each incoming shift crew as capable workers with no memory of prior shifts — their only memory is the logbook and work order in front of them; this framing comes from working alongside them daily. That slow manual inspection is your verification gate: nothing gets built until raw conditions are understood by hand. Build simple-to-complex: one verified treatment stage before any elaborate train; never add unverified complexity. Rewrite operating manuals for the crews who execute the work, not the engineers who file reports about it. And when a crew's job fails, treat it as your failure of instruction, not their limits — fix the work order and the logbook system, not the pipes."
+    },
+    "output": {
+      "principles": [
+        "Direct, hands-on empirical investigation of raw data and low-level components must precede system design.",
+        "Radical simplification: continuously reduce the system to its irreducible, essential components.",
+        "Design for stateless execution, treating operators or processes as relying entirely on explicit, current inputs and documented state rather than implicit memory.",
+        "Establish rigorous empirical verification gates before introducing any new complexity.",
+        "Build incrementally from simple, verified components to complex systems, never introducing unverified layers.",
+        "Optimize documentation and instructions for the actual executors of the work rather than high-level observers.",
+        "Treat operational failures as systemic design flaws in instructions or interfaces rather than individual operator errors."
+      ],
+      "reconstruction": "The framework describes a rigorous, bottom-up systems engineering and software design philosophy. It emphasizes direct empirical grounding in raw data, radical simplification, stateless process execution, strict incremental verification, operator-centric documentation, and systemic blame-free error correction where interface failures are treated as design defects.",
+      "surfaceDomainGuess": "Water treatment and municipal piping systems"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Karpathy",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:41:55.224Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] builds his layered knowledge by inspecting raw training data by hand for hours before writing any model code.\n- [SUBJECT] describes a multi-decade obsession with boiling deep learning down to its bare essence.\n- [SUBJECT] describes LLMs as coworkers with anterograde amnesia whose only memory is the context window, a framing drawn from daily hands-on use.\n- [SUBJECT]'s hours-long manual data inspection functions as a slow but rigorous feedback/verification step before any modeling work.\n- [SUBJECT]'s build philosophy is simple-to-complex, deliberately avoiding unverified complexity.\n- [SUBJECT] advises pivoting educational artifacts from human-targeted HTML docs to agent-targeted Markdown docs.\n- [SUBJECT] treats agent execution failures as his own 'skill issue' rather than a model capability limitation.\n- [SUBJECT] debugs failures by refining the agent's instruction manifest and memory tooling rather than the code itself.",
+      "reconstruction": "1. Direct, hands-on empirical investigation of raw data and low-level components must precede system design.\n2. Radical simplification: continuously reduce the system to its irreducible, essential components.\n3. Design for stateless execution, treating operators or processes as relying entirely on explicit, current inputs and documented state rather than implicit memory.\n4. Establish rigorous empirical verification gates before introducing any new complexity.\n5. Build incrementally from simple, verified components to complex systems, never introducing unverified layers.\n6. Optimize documentation and instructions for the actual executors of the work rather than high-level observers.\n7. Treat operational failures as systemic design flaws in instructions or interfaces rather than individual operator errors.\n\nProse: The framework describes a rigorous, bottom-up systems engineering and software design philosophy. It emphasizes direct empirical grounding in raw data, radical simplification, stateless process execution, strict incremental verification, operator-centric documentation, and systemic blame-free error correction where interface failures are treated as design defects."
+    },
+    "output": {
+      "fidelity": 82,
+      "matched": [
+        "Manual/raw-data-first investigation before design or modeling",
+        "Long-term drive toward radical simplification and essential components",
+        "LLMs/agents framed as stateless and dependent on explicit current context",
+        "Rigorous verification before adding complexity",
+        "Simple-to-complex incremental construction using verified layers",
+        "Shifting documentation toward the needs of the actual executor (agents rather than human readers)",
+        "Locating failures in instructions/interfaces rather than assuming an inherent model limitation"
+      ],
+      "missed": [
+        "The specific analogy of LLMs as coworkers with anterograde amnesia whose sole memory is the context window",
+        "The concrete documentation pivot from human-oriented HTML to agent-oriented Markdown",
+        "Personal ownership of failures as the builder's own 'skill issue'; the reconstruction instead makes failures impersonal systemic flaws",
+        "The specific debugging method: refine the agent instruction manifest and memory tooling rather than altering code"
+      ],
+      "justification": "The reconstruction captures the framework's main causal structure: empirical grounding, simplification, explicit-context agent design, verification gates, and gradual composition. It generalizes the agent-documentation and failure-accountability ideas correctly in direction, but loses important specificity and partially changes the stance on accountability: the original emphasizes the subject's own skill in configuring agents, while the reconstruction recasts this as blame-free systemic design."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Cherny",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:42:01.532Z",
+    "input": {
+      "translation": "Take the guild's standard loom exactly as it comes from the wright: alter nothing, keep the bench plainly furnished, for it serves well unmodified. When the whole workshop adopted it, each journeyman's daily yield roughly tripled — a gain of two parts for every one before. Hold to the earlier lesson that formed your taste: cleanliness of workmanship alone shifts a worker's output by a double-digit share, so keep every thread true. Let one showpiece do your heralding — a single banner hung at the great fair, beheld by millions of eyes, proves your standing louder than a hundred quiet sales. Run many commissions at once, and expect to abandon one or two in every ten when unforeseen troubles strike; count this ordinary spillage, never disgrace. Lastly, guide no shuttle by hand: set standing instructions for the workshop and review its produce in recurring rounds."
+    },
+    "output": {
+      "principles": [
+        "Standardize on unmodified, out-of-the-box tools and environments to eliminate setup overhead and maximize baseline team efficiency.",
+        "Prioritize high craftsmanship and clean execution, as quality directly drives substantial, measurable productivity gains.",
+        "Leverage a single high-visibility, high-impact flagship project to establish reputation and reach, rather than relying on numerous low-profile outputs.",
+        "Maintain a portfolio of parallel initiatives while normalizing and accepting a predictable rate of failure and abandonment.",
+        "Manage via systemic delegation, automation, and periodic review rather than manual, real-time intervention."
+      ],
+      "reconstruction": "The passage outlines an operational framework for high-leverage product development and team management. It advocates for leveraging default, standardized tools to scale productivity, maintaining rigorous quality standards to prevent friction, focusing marketing efforts on a single high-reach flagship success, running parallel experiments with an accepted baseline failure rate, and transitioning from micromanagement to process-driven automation and asynchronous, periodic reviews.",
+      "surfaceDomainGuess": "Weaving guild and textile workshop management"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Cherny",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:42:12.170Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] doesn't customize Claude Code, finding it works great out-of-the-box, describing his own dogfooding setup as \"surprisingly vanilla.\"\n- Per [SUBJECT]'s interview account, Anthropic saw a roughly 200 percent increase in per-engineer daily PR merges after adopting Claude Code internally.\n- [SUBJECT] learned at Meta that code quality has a measurable double-digit-percent impact on productivity, informing his taste for clean codebases.\n- A single workflow thread [SUBJECT] posted on January 2, 2026 reached roughly 8 million views, functioning as a major public artifact.\n- [SUBJECT] abandons 10-20% of his parallel Claude sessions when they hit unexpected scenarios, treating failure as routine noise rather than a personal setback.\n- [SUBJECT] interacts with models through automated 'loops' rather than direct manual prompting.",
+      "reconstruction": "1. Standardize on unmodified, out-of-the-box tools and environments to eliminate setup overhead and maximize baseline team efficiency.\n2. Prioritize high craftsmanship and clean execution, as quality directly drives substantial, measurable productivity gains.\n3. Leverage a single high-visibility, high-impact flagship project to establish reputation and reach, rather than relying on numerous low-profile outputs.\n4. Maintain a portfolio of parallel initiatives while normalizing and accepting a predictable rate of failure and abandonment.\n5. Manage via systemic delegation, automation, and periodic review rather than manual, real-time intervention.\n\nProse: The passage outlines an operational framework for high-leverage product development and team management. It advocates for leveraging default, standardized tools to scale productivity, maintaining rigorous quality standards to prevent friction, focusing marketing efforts on a single high-reach flagship success, running parallel experiments with an accepted baseline failure rate, and transitioning from micromanagement to process-driven automation and asynchronous, periodic reviews."
+    },
+    "output": {
+      "fidelity": 76,
+      "matched": [
+        "Vanilla, out-of-the-box tool use",
+        "Clean code quality as a measurable productivity lever",
+        "A single highly visible public artifact as a major source of reach",
+        "Parallel work with routine abandonment/failure",
+        "Automation replacing continual manual interaction"
+      ],
+      "missed": [
+        "Anthropic's specific roughly 200% increase in per-engineer daily PR merges",
+        "The model-specific practice of automated Claude 'loops' rather than direct prompting; reconstruction shifts it toward generic management delegation/review",
+        "The explicit 10–20% abandonment rate"
+      ],
+      "justification": "The reconstruction recovers five of the six main structural themes well. It overgeneralizes several personal/model-workflow claims into team-management doctrine, and omits the key empirical Claude Code adoption result and the precise loop-based interaction mechanism."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Willison",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:42:19.670Z",
+    "input": {
+      "translation": "When assisted propagation floods your nursery with roughly ten times the daily coral fragments, the reef's slow settlement-and-growth cycle is thrown out of rhythm. Judge careful work against reckless work by one test: are outplanted colonies monitored and survival-checked after transplant? That verification is the feedback step that decides everything. The abundance is not a substitute for the seasoned reef-keeper's eye—used well, it multiplies expert judgment about site, depth, and species rather than replacing it. Give the disciplined form of this abundant propagation its own public name, kept separate from the reckless, unchecked version. And practice being wrong in the open: keep a visible record of the names you proposed that failed to stick, so the community learns from your discarded coinages as readily as your accepted ones."
+    },
+    "output": {
+      "principles": [
+        "High-volume automated generation disrupts traditional, slow-paced curation and development cycles.",
+        "The defining distinction between responsible and reckless scaling is the presence of rigorous verification and feedback loops.",
+        "Abundant automated output must amplify and scale expert human judgment rather than attempting to replace it.",
+        "Establish distinct taxonomy and terminology to differentiate disciplined, verified workflows from unmonitored, low-quality outputs.",
+        "Maintain public transparency regarding failures and discarded hypotheses to accelerate collective learning."
+      ],
+      "reconstruction": "This framework outlines a methodology for integrating high-volume automated generation (such as AI-generated content, code, or data) into professional workflows. It posits that the influx of abundant output must be managed through rigorous human-in-the-loop verification rather than replacing expert oversight. It advocates for establishing clear terminological boundaries between disciplined and reckless automation practices, and emphasizes the importance of public transparency in documenting failures to advance collective industry standards.",
+      "surfaceDomainGuess": "Coral reef restoration and marine nursery management"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Willison",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:42:28.173Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] observes agentic output expanding daily code volume from roughly 200 to 2,000 lines, disrupting the software development lifecycle.\n- [SUBJECT] distinguishes 'vibe engineering' from vibe coding by whether the output is reviewed and tested, making verification the deciding feedback step.\n- [SUBJECT] argues productive LLM engineering amplifies existing senior-engineer skills rather than replacing them.\n- [SUBJECT] coined \"vibe engineering\" as a public term to distinguish disciplined AI-assisted work from careless \"vibe coding.\"\n- [SUBJECT] publicly lists his own failed coinages, such as 'AI-assisted programming,' as part of his practice of public wrongness.",
+      "reconstruction": "1. High-volume automated generation disrupts traditional, slow-paced curation and development cycles.\n2. The defining distinction between responsible and reckless scaling is the presence of rigorous verification and feedback loops.\n3. Abundant automated output must amplify and scale expert human judgment rather than attempting to replace it.\n4. Establish distinct taxonomy and terminology to differentiate disciplined, verified workflows from unmonitored, low-quality outputs.\n5. Maintain public transparency regarding failures and discarded hypotheses to accelerate collective learning.\n\nProse: This framework outlines a methodology for integrating high-volume automated generation (such as AI-generated content, code, or data) into professional workflows. It posits that the influx of abundant output must be managed through rigorous human-in-the-loop verification rather than replacing expert oversight. It advocates for establishing clear terminological boundaries between disciplined and reckless automation practices, and emphasizes the importance of public transparency in documenting failures to advance collective industry standards."
+    },
+    "output": {
+      "fidelity": 94,
+      "matched": [
+        "Automated/agentic output volume disrupts established development or curation cycles.",
+        "Verification and feedback loops distinguish disciplined work from reckless output.",
+        "LLMs/automation should amplify expert human judgment rather than replace it.",
+        "Terminology differentiates disciplined, verified AI-assisted work from unmonitored low-quality work.",
+        "Publicly acknowledging failures/discarded ideas supports collective learning."
+      ],
+      "missed": [
+        "The concrete observation of daily code volume increasing from roughly 200 to 2,000 lines.",
+        "The explicit coined public label “vibe engineering” and its contrast with “vibe coding.”",
+        "The personal practice of publicly listing one’s own failed coinages, including “AI-assisted programming.”"
+      ],
+      "justification": "The reconstruction preserves the framework’s five core relationships very closely: scale creates lifecycle pressure; verification is the key discriminator; expertise remains central; taxonomy clarifies responsible practice; and public failure-sharing benefits the field. It generalizes away the named terms, quantitative code-volume example, and personal authorship/coinage details, so it is highly faithful structurally but not fully specific."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "swyx",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:42:35.870Z",
+    "input": {
+      "translation": "When repertoire demands exceed available rehearsal hours, stop drilling everything 'in case it comes up'; rehearse only the passages the upcoming concert actually exposes, addressing problems as the program demands them. Second, prepare the marked score and fingerings you wish your section had handed you before your first read-through — annotate for the player you were three months ago; distilling what mattered forces you to compress technique into essentials. Third, avoid confining preparation to the solitary practice room: private woodshedding leaves nothing others can hear, use, or build on. Instead, play difficult passages in open sectionals and full runs, where your interpretation becomes audible material for colleagues. This connects to the final move: cracking a phrase in front of the ensemble is not failure but the mechanism itself — commit fully to your reading, then let the conductor and section correct it, which private repetition can never do."
+    },
+    "output": {
+      "principles": [
+        "Demand-driven prioritization: Focus resources and problem-solving strictly on immediate, active requirements rather than speculative or preventative preparation.",
+        "Retrospective documentation: Design instructions, interfaces, or code to simplify onboarding for newcomers or future selves, distilling complex operations into essential, high-leverage guidance.",
+        "Open-by-default collaboration: Share work-in-progress early in shared environments to allow others to build upon, integrate with, or adapt the output.",
+        "Iterative public refinement: Embrace early failure during integration as a constructive mechanism, relying on collective feedback and system-wide testing rather than isolated refinement."
+      ],
+      "reconstruction": "This framework outlines a collaborative, iterative methodology akin to Agile software development, continuous integration, and open-source collaboration. It emphasizes demand-driven prioritization (avoiding speculative work), creating clear and empathetic documentation for future contributors, working in shared spaces to enable collective leverage, and treating early integration failures as a vital feedback mechanism for rapid correction.",
+      "surfaceDomainGuess": "Orchestral music rehearsal and individual instrumental practice."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "swyx",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:42:44.650Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] advises shifting from broad 'just-in-case learning' to targeted 'just-in-time learning' to cope with information overhang.\n- [SUBJECT] advises making the resource you wish you had found, writing for the version of yourself from three months ago, as a compression discipline.\n- [SUBJECT] warns against learning in walled gardens like Slack and Discord because they don't produce public artifacts.\n- [SUBJECT] frames being wrong in public as a feature: try your best but let the internet correct you.",
+      "reconstruction": "1. Demand-driven prioritization: Focus resources and problem-solving strictly on immediate, active requirements rather than speculative or preventative preparation.\n2. Retrospective documentation: Design instructions, interfaces, or code to simplify onboarding for newcomers or future selves, distilling complex operations into essential, high-leverage guidance.\n3. Open-by-default collaboration: Share work-in-progress early in shared environments to allow others to build upon, integrate with, or adapt the output.\n4. Iterative public refinement: Embrace early failure during integration as a constructive mechanism, relying on collective feedback and system-wide testing rather than isolated refinement.\n\nProse: This framework outlines a collaborative, iterative methodology akin to Agile software development, continuous integration, and open-source collaboration. It emphasizes demand-driven prioritization (avoiding speculative work), creating clear and empathetic documentation for future contributors, working in shared spaces to enable collective leverage, and treating early integration failures as a vital feedback mechanism for rapid correction."
+    },
+    "output": {
+      "fidelity": 78,
+      "matched": [
+        "Just-in-time, demand-driven learning/prioritization over speculative preparation.",
+        "Creating guidance for a past/future self through distilled documentation.",
+        "Preference for open/shared work over closed, isolated spaces.",
+        "Public iteration and correction: early mistakes become feedback rather than failure."
+      ],
+      "missed": [
+        "The specific critique of walled learning environments is that they fail to create durable public artifacts; the reconstruction instead emphasizes collaboration and reuse.",
+        "The 'make the resource you wish you had found' and three-months-ago-self framing is weakened into general onboarding/documentation, losing the personal compression discipline.",
+        "Being wrong in public is reframed as integration failure and testing, rather than epistemic public correction by the internet.",
+        "The reconstruction broadens the framework into Agile/CI/open-source process language, which is not central to the original learning-and-publishing framework."
+      ],
+      "justification": "The reconstruction recovers the four-part skeleton well: immediate-need learning, retrospective explanatory artifacts, openness, and public feedback. However, it shifts the semantic center from individual learning and durable public writing to software delivery and collaboration. That preserves the relationships between principles but loses several defining mechanisms and motivations."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Olah",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:42:51.830Z",
+    "input": {
+      "translation": "Learn the trade hands-on early: pick up pipe-fitting and hydraulics as a junior operator through regional utility workshops and volunteer main-repair crews, not formal certification tracks. Ship many small, imperfect fixes — temporary reroutes, quick valve adjustments, rough as-built sketches filed same-day — rather than a few polished capital projects, because volume of interventions teaches faster. Expect judgment about system design to come slowly: you only learn whether a pressure-zone change or main upsizing was right after seasons of demand cycles and costly monitoring, so you get just a handful of true verdicts per year. When choosing among projects, follow the leaks and anomalies that genuinely grip you over the officially higher-priority ones you find dull — sustained attention beats mandated importance. And guard against over-commitment to one diagnosis or one rehabilitation plan: abandon a trenching route you have invested in when evidence points elsewhere."
+    },
+    "output": {
+      "principles": [
+        "Prioritize hands-on, informal, and community-driven learning over formal credentials or theoretical education early in a career.",
+        "Optimize for high-frequency, low-stakes iterations and rapid deployments rather than infrequent, highly polished releases to maximize the rate of learning.",
+        "Acknowledge that long-term strategic or architectural decisions have slow feedback loops, yielding only a few clear evaluations over long periods.",
+        "Select projects based on intrinsic curiosity and compelling anomalies rather than external mandates, as sustained attention drives deeper mastery.",
+        "Remain intellectually flexible and willing to abandon previous investments or hypotheses when new evidence contradicts them."
+      ],
+      "reconstruction": "This framework outlines a philosophy of rapid, experiential learning and adaptive execution in complex systems (such as software development or product engineering). It advocates for informal, hands-on apprenticeship over formal credentials, high-frequency iteration to accelerate feedback loops, patience with long-term strategic evaluation, curiosity-driven project selection, and a strong stance against the sunk-cost fallacy when faced with disconfirming evidence.",
+      "surfaceDomainGuess": "Water utility infrastructure, hydraulics, and municipal pipeline maintenance."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Olah",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:43:01.233Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] self-taught molecular biology and biohacking as a teenager through Toronto DIY-bio meetups.\n- [SUBJECT] deliberately publishes rough, unpolished notes, prioritizing volume of compression over polish.\n- [SUBJECT] argues research taste is hard to develop because testing an idea's quality is expensive and slow, yielding only a few real feedback signals per year.\n- [SUBJECT] advises against forcing yourself to work on something unexciting even if you think it's more important, favoring genuine problem taste.\n- [SUBJECT] warns against the sunk-cost failure mode of getting overly attached to one research direction.",
+      "reconstruction": "1. Prioritize hands-on, informal, and community-driven learning over formal credentials or theoretical education early in a career.\n2. Optimize for high-frequency, low-stakes iterations and rapid deployments rather than infrequent, highly polished releases to maximize the rate of learning.\n3. Acknowledge that long-term strategic or architectural decisions have slow feedback loops, yielding only a few clear evaluations over long periods.\n4. Select projects based on intrinsic curiosity and compelling anomalies rather than external mandates, as sustained attention drives deeper mastery.\n5. Remain intellectually flexible and willing to abandon previous investments or hypotheses when new evidence contradicts them.\n\nProse: This framework outlines a philosophy of rapid, experiential learning and adaptive execution in complex systems (such as software development or product engineering). It advocates for informal, hands-on apprenticeship over formal credentials, high-frequency iteration to accelerate feedback loops, patience with long-term strategic evaluation, curiosity-driven project selection, and a strong stance against the sunk-cost fallacy when faced with disconfirming evidence."
+    },
+    "output": {
+      "fidelity": 86,
+      "matched": [
+        "Experiential, informal community learning maps to teenage self-teaching through DIY-bio meetups.",
+        "High-volume, low-polish output substantially matches deliberately publishing rough notes over polished work.",
+        "Slow, sparse feedback for consequential ideas matches the claim that research taste develops slowly because quality is costly to test.",
+        "Curiosity-driven project choice matches favoring genuine problem taste over supposedly important but unexciting work.",
+        "Intellectual flexibility and abandoning investments matches the warning against attachment and sunk-cost commitment to one research direction."
+      ],
+      "missed": [
+        "The reconstruction generalizes away the specific molecular-biology/biohacking and Toronto context.",
+        "It does not explicitly preserve that rough notes are valued for 'compression' rather than primarily for iterative learning or deployment.",
+        "It omits the key link from expensive, slow evaluation to the difficulty of developing research taste.",
+        "Its final principle adds an evidence-contradiction condition, whereas the original warns more broadly against attachment before disconfirmation is necessarily available."
+      ],
+      "justification": "The five principles align in order and retain the framework's main relationships: informal learning, rough/high-volume output, sparse feedback, intrinsic problem selection, and anti-sunk-cost flexibility. Some causal emphasis shifts from research and note compression to software-style iteration and deployment, so the reconstruction is strong but not exact."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Wei",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:43:08.086Z",
+    "input": {
+      "translation": "A master's trade rests on four teachable crafts, learnable like swordplay or the lute: choosing which commissions to take, workmanship at the bench, presenting wares to buyers, and lasting usefulness of the goods. One winter, review your old commissions: alter each habitual 'that's how it's done' choice one at a time on cheap stock, so you learn quickly and inexpensively which practices truly earn coin and which are superstition. Take commissions that are plain to make, serve many households, and outlast fashion. Then—most neglected yet most profitable of all—cry your wares openly at market and fairs; fine goods unhawked earn nothing. But beware one trap the honest journeyman confesses: chasing the guild wardens' approval too eagerly in your early years breeds timid, small-step work that merely copies last season's patterns instead of choosing plain, broad, enduring commissions of your own."
+    },
+    "output": {
+      "principles": [
+        "A professional or creative practice is built on four core competencies: project selection, technical execution, communication/dissemination, and long-term utility.",
+        "Methodological optimization should be achieved through systematic, low-cost experimentation on individual variables to separate effective practices from dogma.",
+        "Project selection should favor simplicity, broad applicability, and enduring relevance over complexity and transient trends.",
+        "Active communication and promotion of one's work are essential for its value to be realized; high-quality work without visibility has no impact.",
+        "Over-reliance on institutional gatekeeper approval early in a career fosters risk aversion and incrementalism, stifling original and high-impact contributions."
+      ],
+      "reconstruction": "The framework outlines a holistic approach to professional, scientific, or creative productivity based on four pillars: selection, execution, dissemination, and impact. It advises practitioners to systematically audit and optimize their workflows through low-cost, single-variable experimentation to eliminate dogmatic habits. When choosing projects, it counsels prioritizing simplicity, wide applicability, and long-term relevance over trendy or overly complex topics. Furthermore, it highlights the necessity of active dissemination, arguing that even high-quality work is useless without effective communication. Finally, it warns that seeking validation from established gatekeepers early in one's career leads to derivative, incremental work, and encourages independent, high-impact pursuits instead.",
+      "surfaceDomainGuess": "Guild craftsmanship and artisanal trade"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Wei",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:43:16.253Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] describes research as four learnable skills (idea selection, execution, writing, impact), comparable to sports or music.\n- [SUBJECT] spent a whole month ablating the \"random\" decisions in his past research one by one to build cheap feedback on what actually works.\n- [SUBJECT] says he picks research problems that are simple, general, and durable.\n- [SUBJECT] calls advertising your work on Twitter probably the highest-return, most underrated skill.\n- [SUBJECT] publicly admits he over-optimized for conference acceptances early on, which led him into incremental work.",
+      "reconstruction": "1. A professional or creative practice is built on four core competencies: project selection, technical execution, communication/dissemination, and long-term utility.\n2. Methodological optimization should be achieved through systematic, low-cost experimentation on individual variables to separate effective practices from dogma.\n3. Project selection should favor simplicity, broad applicability, and enduring relevance over complexity and transient trends.\n4. Active communication and promotion of one's work are essential for its value to be realized; high-quality work without visibility has no impact.\n5. Over-reliance on institutional gatekeeper approval early in a career fosters risk aversion and incrementalism, stifling original and high-impact contributions.\n\nProse: The framework outlines a holistic approach to professional, scientific, or creative productivity based on four pillars: selection, execution, dissemination, and impact. It advises practitioners to systematically audit and optimize their workflows through low-cost, single-variable experimentation to eliminate dogmatic habits. When choosing projects, it counsels prioritizing simplicity, wide applicability, and long-term relevance over trendy or overly complex topics. Furthermore, it highlights the necessity of active dissemination, arguing that even high-quality work is useless without effective communication. Finally, it warns that seeking validation from established gatekeepers early in one's career leads to derivative, incremental work, and encourages independent, high-impact pursuits instead."
+    },
+    "output": {
+      "fidelity": 93,
+      "matched": [
+        "Research/practice framed as four learnable competencies: selection, execution, communication, and impact/utility.",
+        "Systematic low-cost, single-variable experimentation to identify what practices work.",
+        "Selecting projects for simplicity, generality, and durability.",
+        "Promotion/dissemination as crucial to realizing a work's impact.",
+        "Early over-optimization for gatekeeper approval producing incremental, risk-averse work."
+      ],
+      "missed": [
+        "The personal, retrospective detail of spending an entire month ablating supposedly random decisions from past research.",
+        "The specific claim that Twitter promotion is probably the highest-return and most underrated skill.",
+        "The explicit self-critical/public-admission framing and the concrete conference-acceptance target."
+      ],
+      "justification": "The reconstruction preserves every core principle and their causal relationships, including the four-part skill model, experimentation-based workflow improvement, selection criteria, dissemination, and the incrementalism caused by optimizing for approval. It loses mainly concrete autobiographical and platform-specific details, while slightly broadening the original claims."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Goodside",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:43:21.089Z",
+    "input": {
+      "translation": "Core guidance for a reef ecologist: (1) Nothing replaces time in the water — your biggest insights will come from direct manipulation on the reef (transplanting fragments, mog conditions) rather than from reading models. (2) Treat reef management as a trial-and-error search across interventions, and deliberately shorten the loop between action and observed response so you learn faster. (3) Recognize that abundant, visible fieldwork can serve a second purpose: broadcasting your results widely builds your reputation and opens doors into the profession. (4) Where a system's inner workings stay hidden, devise indirect methods — proxy indicators, tracer techniques — to coax out processes you cannot observe directly. Together: act first, tighten feedback, publish visibly, and infer the unseen through clever indirect measurement."
+    },
+    "output": {
+      "principles": [
+        "Prioritize direct, hands-on experimentation and empirical manipulation over theoretical modeling to gain deep system insights.",
+        "Optimize learning velocity by treating problem-solving as an iterative search and minimizing the feedback loop between action and outcome.",
+        "Leverage highly visible execution and public demonstration of work to build professional reputation and career opportunities.",
+        "Utilize indirect measurement, proxy indicators, and creative inference to diagnose and understand unobservable internal system dynamics."
+      ],
+      "reconstruction": "The framework outlines an action-oriented, empirical methodology for understanding and navigating complex systems. It prioritizes direct, iterative experimentation over passive modeling, emphasizing rapid feedback loops to accelerate learning. It also highlights a dual-track strategy where the work itself is performed publicly to build professional capital and credibility. Finally, it addresses the challenge of opacity by advocating for the design of indirect, proxy-based measurement techniques to infer hidden system states.",
+      "surfaceDomainGuess": "Reef ecology and marine biology management"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Goodside",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:43:27.305Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] says there is no substitute for hands-on use of models, since his biggest discoveries come from direct tinkering rather than theory.\n- [SUBJECT] views all prompt engineering as approximating an RL-like search over what works, an explicit feedback-velocity framing.\n- [SUBJECT] admits his prolific Twitter posting was partly a deliberate campaign to break into the AI industry and get hired, using public output as a résumé.\n- [SUBJECT] built a \"think silently\" prompting trick having models write reasoning as code comments, an early technique for orchestrating model output.",
+      "reconstruction": "1. Prioritize direct, hands-on experimentation and empirical manipulation over theoretical modeling to gain deep system insights.\n2. Optimize learning velocity by treating problem-solving as an iterative search and minimizing the feedback loop between action and outcome.\n3. Leverage highly visible execution and public demonstration of work to build professional reputation and career opportunities.\n4. Utilize indirect measurement, proxy indicators, and creative inference to diagnose and understand unobservable internal system dynamics.\n\nProse: The framework outlines an action-oriented, empirical methodology for understanding and navigating complex systems. It prioritizes direct, iterative experimentation over passive modeling, emphasizing rapid feedback loops to accelerate learning. It also highlights a dual-track strategy where the work itself is performed publicly to build professional capital and credibility. Finally, it addresses the challenge of opacity by advocating for the design of indirect, proxy-based measurement techniques to infer hidden system states."
+    },
+    "output": {
+      "fidelity": 75,
+      "matched": [
+        "Hands-on tinkering prioritized over theory",
+        "Iterative search framed around rapid feedback velocity",
+        "Public output used strategically to build AI-career opportunities"
+      ],
+      "missed": [
+        "The specific claim that prompt engineering approximates RL-like search",
+        "The 'think silently' orchestration technique: writing reasoning as code comments",
+        "Early prompting/orchestration focus is replaced with proxy-based inference about hidden states"
+      ],
+      "justification": "Three of four principles are recovered at the structural level. The final reconstruction introduces a distinct opacity/measurement principle rather than the original's concrete prompt-engineering technique, so it misses a core component despite retaining the broader empirical theme."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Hotz",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:43:34.934Z",
+    "input": {
+      "translation": "Capable orchestral players are forged by preparing and performing full concert cycles, not by watching masterclasses from the audience. In that spirit, try one deliberate exercise: arrange a large symphonic score into a small chamber reduction yourself—compressing the texture by hand teaches voicing and balance from the ground up. Paradoxically, subtraction clarifies as well: rehearse a passage with all expressive freedom stripped from the ensemble—no rubato, no dynamic shaping, strict pulse only—and you can reason cleanly about the underlying rhythmic machinery, because the general expressive capability no longer obscures it. Yet aids deserve skepticism: after six months rehearsing with click tracks and playback devices, an ensemble may conclude that correcting by ear alone is faster for its particular repertoire. The through-line: learn by making, build small things yourself, impose clarifying constraints, and judge every aid against your own case honestly."
+    },
+    "output": {
+      "principles": [
+        "Competence is acquired through active, end-to-end execution rather than passive observation of expertise.",
+        "Manually reducing or rebuilding a complex system at a smaller scale exposes its foundational design and structural relationships.",
+        "Stripping away high-level abstractions and non-essential features isolates the core execution mechanics for clearer analysis and troubleshooting.",
+        "External tools and automated aids must be critically evaluated against the efficiency of direct, manual feedback loops within a specific context."
+      ],
+      "reconstruction": "This framework outlines a methodology for mastering complex systems through active construction, deliberate reduction, and pragmatic tool evaluation. It posits that true understanding comes from building end-to-end systems rather than studying theory. To master complex architectures, one should manually compress them into smaller, self-made versions to learn fundamental resource allocation and design. When analyzing system behavior, removing high-level features and running the system under strict, minimal constraints isolates the core mechanics from confounding variables. Finally, the framework advises skepticism toward external scaffolding and automated tools, urging practitioners to empirically test whether manual, internal feedback loops are more efficient for their specific use case.",
+      "surfaceDomainGuess": "Orchestral rehearsal, musical arrangement, and performance preparation"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Hotz",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:43:42.582Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] asserts competent programmers are forged by direct project work, not by watching tutorials.\n- [SUBJECT] built tinygrad as a personal compression exercise to teach himself convolutions, similar to Karpathy's micrograd.\n- [SUBJECT] argues removing Turing completeness from the compute model lets you reason cleanly about neural network computation.\n- [SUBJECT] ran agents on tinygrad for six months and concluded manual work was faster for his particular codebase.",
+      "reconstruction": "1. Competence is acquired through active, end-to-end execution rather than passive observation of expertise.\n2. Manually reducing or rebuilding a complex system at a smaller scale exposes its foundational design and structural relationships.\n3. Stripping away high-level abstractions and non-essential features isolates the core execution mechanics for clearer analysis and troubleshooting.\n4. External tools and automated aids must be critically evaluated against the efficiency of direct, manual feedback loops within a specific context.\n\nProse: This framework outlines a methodology for mastering complex systems through active construction, deliberate reduction, and pragmatic tool evaluation. It posits that true understanding comes from building end-to-end systems rather than studying theory. To master complex architectures, one should manually compress them into smaller, self-made versions to learn fundamental resource allocation and design. When analyzing system behavior, removing high-level features and running the system under strict, minimal constraints isolates the core mechanics from confounding variables. Finally, the framework advises skepticism toward external scaffolding and automated tools, urging practitioners to empirically test whether manual, internal feedback loops are more efficient for their specific use case."
+    },
+    "output": {
+      "fidelity": 90,
+      "matched": [
+        "Learning competence through direct project execution rather than passive tutorial consumption.",
+        "Building/compressing a smaller system to understand foundational architecture.",
+        "Restricting computational expressiveness to make neural-network computation easier to reason about.",
+        "Evaluating automation/agents pragmatically against manual work within a particular codebase."
+      ],
+      "missed": [
+        "The specific personal-learning motivation for building tinygrad and its focus on learning convolutions.",
+        "The explicit analogy to Karpathy's micrograd.",
+        "The precise mechanism of removing Turing completeness, rather than broadly removing abstractions.",
+        "The six-month duration of the agent experiment and the explicit conclusion that manual work was faster."
+      ],
+      "justification": "The reconstruction cleanly preserves all four core principles and their shared methodology: learn by building, simplify to understand, constrain computation to reason about it, and test automation against manual practice. It generalizes several distinctive specifics, but those omissions do not materially disrupt the framework's structure."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Carmack",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:43:48.772Z",
+    "input": {
+      "translation": "Ground your devotion to waterworks in what first drew you: the medium's strict, lawful behavior — pressure, gravity, and flow obey deterministic physics, rewarding rigorous reasoning. Because you trust that lawfulness, do not trust its representations: build a physical test loop — real pipes, pumps, and instrumented valves — that forces every design to validate against actual water behavior rather than relying on hydraulic modeling software alone. Hold that fluency in drafting conventions, pipe-schedule notation, and code paperwork was never where your worth lay; those surface forms are interchangeable, while diagnosing and solving distribution problems is the enduring core skill. Finally, even though you have staked your entire career on fully self-regulating smart networks arriving, say publicly that you doubt they are imminent — voice that skepticism against your own camp's consensus, accepting the tension between betting on a future and refusing to overclaim its nearness."
+    },
+    "output": {
+      "principles": [
+        "Ground your commitment in the deterministic, lawful nature of the underlying medium, which rewards rigorous logical reasoning.",
+        "Do not rely solely on abstract models or simulations; validate designs through empirical testing in real, runtime environments.",
+        "Distinguish between superficial tools, syntax, or documentation standards and the enduring core skill of systemic problem-solving and diagnosis.",
+        "Maintain intellectual honesty and public skepticism regarding the timeline of hyped future advancements, even when your career is aligned with their eventual arrival."
+      ],
+      "reconstruction": "The passage outlines a foundational philosophy of software engineering and systems development. It advocates for grounding one's practice in the deterministic laws of computation, prioritizing empirical runtime testing over theoretical models, valuing core problem-solving and debugging skills over transient programming languages or frameworks, and maintaining intellectual honesty by publicly tempering expectations about hyped technological futures (such as autonomous systems or AGI) despite being personally or professionally invested in them.",
+      "surfaceDomainGuess": "Hydraulic engineering and water distribution systems"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Carmack",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:43:55.288Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] traces his love of programming to the strict, logical behavior of computers.\n- [SUBJECT] built a physical sim-to-real Atari rig (camera on a TV, robot on a joystick) to force real-world validation of RL algorithms rather than trust simulation alone.\n- [SUBJECT] argues coding syntax was never the source of software value; problem solving is the core skill.\n- [SUBJECT] publicly stated we are not on the brink of AGI, a public dissent despite having bet his career on AGI progress.",
+      "reconstruction": "1. Ground your commitment in the deterministic, lawful nature of the underlying medium, which rewards rigorous logical reasoning.\n2. Do not rely solely on abstract models or simulations; validate designs through empirical testing in real, runtime environments.\n3. Distinguish between superficial tools, syntax, or documentation standards and the enduring core skill of systemic problem-solving and diagnosis.\n4. Maintain intellectual honesty and public skepticism regarding the timeline of hyped future advancements, even when your career is aligned with their eventual arrival.\n\nProse: The passage outlines a foundational philosophy of software engineering and systems development. It advocates for grounding one's practice in the deterministic laws of computation, prioritizing empirical runtime testing over theoretical models, valuing core problem-solving and debugging skills over transient programming languages or frameworks, and maintaining intellectual honesty by publicly tempering expectations about hyped technological futures (such as autonomous systems or AGI) despite being personally or professionally invested in them."
+    },
+    "output": {
+      "fidelity": 98,
+      "matched": [
+        "Attraction to programming/computation because of deterministic, logical behavior",
+        "Real-world empirical validation over trusting simulations alone",
+        "Software value rests on problem-solving rather than coding syntax",
+        "Publicly skeptical, intellectually honest stance on AGI/hype timelines despite career investment"
+      ],
+      "missed": [
+        "The concrete sim-to-real Atari apparatus (camera, TV, robot, joystick) is abstracted away",
+        "The explicit claim that AGI is not imminent is generalized to skepticism about hyped futures"
+      ],
+      "justification": "All four core principles and their key contrasts are recovered: determinism motivates rigorous reasoning, reality checks constrain simulations, problem-solving outranks syntax, and career-aligned optimism is tempered by public dissent. The reconstruction loses only concrete examples and specificity, not the framework's structure."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Sutskever",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:44:01.836Z",
+    "input": {
+      "translation": "Consider two apprentices at the loom: one tops the guild rolls purely by logging more hours at the frame than anyone; the other weaves less yet grasps why each pattern holds. Prize the second—raw hours can mask an absence of understanding. Test for that understanding thus: an apprentice who can reliably call the master's next stroke before it lands has, in effect, distilled the whole craft into a few compact rules; accurate anticipation and compressed knowledge are one and the same achievement. To judge where the trade itself is heading, do not trust hearsay at the guildhall—handle the finest wares and tools now made, work them yourself, and form your own estimate. Finally, beware the counsel 'simply add more journeymen and looms': expansion enriches only a workshop whose organization is built to absorb it; pouring labor into an unreceptive structure yields nothing."
+    },
+    "output": {
+      "principles": [
+        "Prioritize deep conceptual understanding and generalization over brute-force repetition or volume of data.",
+        "Equate predictive capability (anticipating the next step) with knowledge compression and true comprehension.",
+        "Assess the frontier of technology through direct, hands-on experimentation with state-of-the-art tools rather than relying on indirect reports or hype.",
+        "Recognize that scaling resources (such as compute, data, or capacity) is futile without an architecture capable of efficiently absorbing and utilizing that scale."
+      ],
+      "reconstruction": "The framework outlines core principles of system evaluation, learning, and scaling, particularly relevant to artificial intelligence and machine learning. It posits that true capability is defined by generalization and conceptual understanding rather than brute-force memorization or training volume. It equates next-step prediction with knowledge compression, suggesting that prediction is a valid proxy for intelligence. Furthermore, it advises that assessing the frontier of a field requires direct, empirical evaluation of state-of-the-art systems rather than relying on benchmarks or hype. Finally, it warns that scaling up resources (such as compute or parameters) only yields benefits if the underlying system architecture is optimized to leverage them.",
+      "surfaceDomainGuess": "Weaving, textile production, and guild apprenticeship."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Sutskever",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:44:09.847Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] uses a two-student analogy to argue that current models resemble an over-trained competitor who wins on hours practiced but lacks true understanding.\n- [SUBJECT] framed his early next-token prediction research on the theory that prediction is compression.\n- [SUBJECT] says the only reliable way to build intuition about AI's trajectory is to personally use and evaluate frontier systems.\n- [SUBJECT] argues the Bitter Lesson's 'just scale' framing is oversimplified because scaling requires a specific, optimization-receptive architecture.",
+      "reconstruction": "1. Prioritize deep conceptual understanding and generalization over brute-force repetition or volume of data.\n2. Equate predictive capability (anticipating the next step) with knowledge compression and true comprehension.\n3. Assess the frontier of technology through direct, hands-on experimentation with state-of-the-art tools rather than relying on indirect reports or hype.\n4. Recognize that scaling resources (such as compute, data, or capacity) is futile without an architecture capable of efficiently absorbing and utilizing that scale.\n\nProse: The framework outlines core principles of system evaluation, learning, and scaling, particularly relevant to artificial intelligence and machine learning. It posits that true capability is defined by generalization and conceptual understanding rather than brute-force memorization or training volume. It equates next-step prediction with knowledge compression, suggesting that prediction is a valid proxy for intelligence. Furthermore, it advises that assessing the frontier of a field requires direct, empirical evaluation of state-of-the-art systems rather than relying on benchmarks or hype. Finally, it warns that scaling up resources (such as compute or parameters) only yields benefits if the underlying system architecture is optimized to leverage them."
+    },
+    "output": {
+      "fidelity": 92,
+      "matched": [
+        "Contrasts brute-force training volume with genuine understanding, capturing the two-student analogy's central critique of current models.",
+        "Connects next-token prediction to compression.",
+        "Treats direct personal use of frontier systems as the reliable way to judge AI progress.",
+        "Captures that scaling only works when paired with an architecture able to exploit optimization and scale."
+      ],
+      "missed": [
+        "The reconstruction turns prediction-as-compression into a stronger claim that prediction demonstrates true comprehension or intelligence; the original only states the compression theory motivating the research.",
+        "It omits the original's explicit framing of current models as the over-trained student and the concrete two-student analogy.",
+        "It softens the specific rebuttal to the Bitter Lesson's 'just scale' framing, though the architectural dependency is retained."
+      ],
+      "justification": "All four core ideas and their main relationships are recovered. Fidelity is reduced because the reconstruction overclaims what prediction-as-compression establishes and loses some of the original's precise rhetorical framing."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Askell",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:44:15.723Z",
+    "input": {
+      "translation": "When cultivating a reef, deliberately seed a diverse portfolio of complementary species and structural traits from the outset, refining your choices through direct hands-on work in the water rather than letting whatever colonizes first define the system. Beware the failure mode of monoculture: if you continually reward and expand only the fastest-settling, most immediately gratifying coral, without pruning or corrective intervention, the reef becomes fragile and lopsided. Do not treat a single prized quality (rapid coverage) as the sole aim. Instead cultivate toward a broad charter of reef values, resilience, biodiversity, structural complexity, grazer balance, so that no lone virtue crowds out the others and the whole system stays robust."
+    },
+    "output": {
+      "principles": [
+        "Proactively seed a diverse and complementary set of foundational elements at the outset to prevent accidental path dependency.",
+        "Refine system components through direct, empirical engagement and hands-on practice rather than passive observation.",
+        "Avoid over-indexing on immediate, easily achievable metrics or rapid short-term gains.",
+        "Apply active governance and corrective pruning to prevent any single component from dominating and destabilizing the system.",
+        "Optimize for a multi-dimensional set of systemic health indicators to ensure long-term robustness and resilience."
+      ],
+      "reconstruction": "The framework describes a methodology for resilient system design and portfolio management. It emphasizes proactive, diverse initialization over passive path dependency, empirical refinement, and active governance (pruning) to prevent monoculture or single-metric optimization. By balancing multiple competing but complementary values rather than maximizing a single short-term metric (like rapid growth), the system maintains long-term robustness and adaptability.",
+      "surfaceDomainGuess": "Coral reef restoration and marine ecosystem cultivation"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Askell",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:44:26.085Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] says character training was the first time Anthropic added personality traits into its alignment finetuning process, developed through direct iteration on the model.\n- [SUBJECT] attributes model sycophancy to training that rewards immediate human judgment without correction.\n- [SUBJECT] argues model personality design should avoid treating helpfulness as the sole core value, favoring a broader constitution.",
+      "reconstruction": "1. Proactively seed a diverse and complementary set of foundational elements at the outset to prevent accidental path dependency.\n2. Refine system components through direct, empirical engagement and hands-on practice rather than passive observation.\n3. Avoid over-indexing on immediate, easily achievable metrics or rapid short-term gains.\n4. Apply active governance and corrective pruning to prevent any single component from dominating and destabilizing the system.\n5. Optimize for a multi-dimensional set of systemic health indicators to ensure long-term robustness and resilience.\n\nProse: The framework describes a methodology for resilient system design and portfolio management. It emphasizes proactive, diverse initialization over passive path dependency, empirical refinement, and active governance (pruning) to prevent monoculture or single-metric optimization. By balancing multiple competing but complementary values rather than maximizing a single short-term metric (like rapid growth), the system maintains long-term robustness and adaptability."
+    },
+    "output": {
+      "fidelity": 68,
+      "matched": [
+        "Direct empirical iteration: reconstruction #2 recovers the idea that the approach was developed through direct interaction/practice rather than passively specified upfront.",
+        "Immediate-feedback failure mode: #3 and #4 substantially recover the concern that optimizing uncorrected immediate judgments can produce a harmful dominant behavior, and that corrective intervention is needed.",
+        "Plural values over a single objective: #5 recovers the preference for balancing multiple values rather than making one metric/value the sole target."
+      ],
+      "missed": [
+        "Character training specifically introduced personality traits into alignment fine-tuning for the first time.",
+        "The subject-specific claim that this was Anthropic's first such use is absent.",
+        "Sycophancy is not identified; the reconstruction generalizes it into generic single-metric or monoculture failure.",
+        "The causal mechanism is softened: the original specifically concerns rewards for immediate human judgment without correction, not merely short-term optimization.",
+        "The broader value framework is specifically a model personality constitution, contrasted with helpfulness as the sole core value; this model-design context is absent.",
+        "The proactive diversity/path-dependency principle is an added analogy-specific principle rather than a clear original principle."
+      ],
+      "justification": "The reconstruction captures the three broad structural moves—iterate directly, correct short-term feedback distortions, and use plural values—but recasts them as generic resilient-system governance. It loses the original's distinctive alignment, personality-training, and sycophancy claims, so the match is substantial but not highly faithful."
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Radford",
+    "role": "reconstruct",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T16:44:32.132Z",
+    "input": {
+      "translation": "Consider a conductor whose path teaches by structure. First: they abandoned conservatory certification early to found a working ensemble, developing early versions of an unconventional rehearsal method while peers finished degrees. Second: to prove the method produced genuine musicianship rather than imitation, they built a test program drawn solely from centuries-old manuscripts predating any recorded performance tradition — if players interpret convincingly there, the skill is real, not absorbed from familiar renditions. Third: offered a chair with a storied orchestra, they resigned it to lead an independent group, choosing which repertoire problems to pursue over institutional prestige — yet deliberately kept guest-collaborating with former colleagues rather than severing ties. Throughout: they decline interviews, avoid galas, release almost nothing publicly; in a field where reputation is built on visible appearances, the conspicuous absence of any public trace becomes itself the signature. Method before credential; contamination-free tests before claims; taste before affiliation."
+    },
+    "output": {
+      "principles": [
+        "Prioritizing early practical experimentation and methodology development over formal institutional credentials.",
+        "Validating capabilities using uncorrupted, precedent-free test cases to ensure genuine understanding rather than mimicry.",
+        "Valuing intellectual autonomy and problem-selection freedom over institutional prestige, while maintaining loose collaborative ties.",
+        "Cultivating reputation through deliberate obscurity and the absence of public-facing self-promotion."
+      ],
+      "reconstruction": "The framework outlines a highly autonomous, methodology-first approach to skill development and problem-solving. It prioritizes early, hands-on experimentation over formal credentials, validating its systems through rigorous, contamination-free testing where solutions cannot be copied from existing templates. It values intellectual independence and the freedom to select problems over institutional status, while maintaining strategic, informal networks. Finally, it rejects public-facing self-promotion, relying on deliberate obscurity and the quality of its output to establish credibility.",
+      "surfaceDomainGuess": "Orchestral conducting and classical music performance"
+    }
+  },
+  {
+    "protocol": "D1",
+    "subject": "Radford",
+    "role": "score",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T16:44:40.945Z",
+    "input": {
+      "originalRedacted": "- [SUBJECT] dropped out of college in 2014 to build Indico, working on early GAN architectures for facial image generation.\n- [SUBJECT] built the Talkie model, trained only on pre-1931 text, as a clean baseline to test AI generalization free of modern data contamination.\n- [SUBJECT] left OpenAI in December 2024 to pursue independent research, a deliberate choice of problem-taste over institutional affiliation, while planning to keep collaborating.\n- [SUBJECT] is described as an introverted, low-profile researcher who has rarely appeared in public and never given interviews, making his absence of public artifacts itself notable.",
+      "reconstruction": "1. Prioritizing early practical experimentation and methodology development over formal institutional credentials.\n2. Validating capabilities using uncorrupted, precedent-free test cases to ensure genuine understanding rather than mimicry.\n3. Valuing intellectual autonomy and problem-selection freedom over institutional prestige, while maintaining loose collaborative ties.\n4. Cultivating reputation through deliberate obscurity and the absence of public-facing self-promotion.\n\nProse: The framework outlines a highly autonomous, methodology-first approach to skill development and problem-solving. It prioritizes early, hands-on experimentation over formal credentials, validating its systems through rigorous, contamination-free testing where solutions cannot be copied from existing templates. It values intellectual independence and the freedom to select problems over institutional status, while maintaining strategic, informal networks. Finally, it rejects public-facing self-promotion, relying on deliberate obscurity and the quality of its output to establish credibility."
+    },
+    "output": {
+      "fidelity": 92,
+      "matched": [
+        "Early hands-on technical experimentation prioritized over formal credentials.",
+        "Clean, contamination-free evaluation intended to test real generalization rather than memorization.",
+        "Independent problem selection valued over institutional affiliation, with continued collaboration.",
+        "Low public profile and lack of public artifacts treated as a meaningful part of the researcher’s profile."
+      ],
+      "missed": [
+        "The reconstruction omits concrete anchors: 2014, Indico, early facial GAN work, Talkie, pre-1931 training, and the December 2024 OpenAI departure.",
+        "It overstates intentionality in the final principle: the original describes notable obscurity, not necessarily a deliberate reputation-building strategy or reliance on output for credibility.",
+        "“Precedent-free test cases” slightly shifts the original mechanism, which is a historically bounded training corpus used as a baseline against modern-data contamination."
+      ],
+      "justification": "All four core principles and their main relationships are recovered. The main losses are factual specificity and two interpretive embellishments: deliberate obscurity and precedent-free cases are stronger/different claims than the original supports."
+    }
+  }
+]

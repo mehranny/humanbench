@@ -1,0 +1,3398 @@
+[
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E1",
+    "score": 5,
+    "justification": "L5, L6: OBSERVED original frontier results (early GAN facial generation, unsupervised sentiment-neuron discovery) \u2014 a personal knowledge layer with specifics.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E2",
+    "score": null,
+    "justification": "No dossier line shows compression artifacts (explainers, minimal reference implementations, coined terms) or a public compression loop.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of daily use of own tools or frontier models in personal workflow.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E4",
+    "score": 4,
+    "justification": "L7: OBSERVED purpose-built pre-1931 clean-baseline model as contamination-free generalization eval \u2014 bespoke feedback machinery, but a single instance without cadence numbers.",
+    "evidence": [
+      7
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E5",
+    "score": 3,
+    "justification": "L8 (THIRD_PARTY) leaving [LAB] for independent research plus L7's minimal clean-baseline choice show sensible direction, but no articulated, repeatedly applied selection principle.",
+    "evidence": [
+      8,
+      7
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E6",
+    "score": 3,
+    "justification": "L9 (STATED, low confidence, caps at 3): papers stand as public work but 'near-zero public presence'; telemetry L13-14 shows moderate code/papers signal.",
+    "evidence": [
+      9,
+      13,
+      14
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E7",
+    "score": null,
+    "justification": "No acknowledged failures, post-mortems, or position reversals anywhere in the dossier \u2014 insufficient evidence, not evidence of absence.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-01",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of self-built automation, agent orchestration, or systems producing output while the subject steps away.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E1",
+    "score": 2,
+    "justification": "Rows 1-2 are stated conceptual framings/analogies only; no artifact demonstrates internal domain structure, and fluent framing without an artifact is an explicit non-example.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E2",
+    "score": 3,
+    "justification": "Row 3 shows one compression framing ('prediction is compression') stated publicly, but a single self-report with no verifiable adoption specifics caps at 3.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E3",
+    "score": 2,
+    "justification": "Row 4 states that using frontier systems builds intuition, but it is general advice with no first-person daily-use specifics, falling short of demonstrated regular use.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E4",
+    "score": null,
+    "justification": "No dossier evidence tagged or bearing on feedback loops, verification habits, or ship cadence.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E5",
+    "score": 4,
+    "justification": "Rows 5-7 show an explicit, repeatedly stated selection principle (2023-2025) plus a checkable structural commitment (single-mission company, no interim products), though receipts are stated rather than observed.",
+    "evidence": [
+      5,
+      6,
+      7
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E6",
+    "score": 3,
+    "justification": "Telemetry shows strong signal in papers (100), talks (80.8), and X (89.6) but none in code/packages/blog and no verifiable counts or individual attribution, so a moderate inspectable trail at best.",
+    "evidence": [
+      16,
+      18,
+      20
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E7",
+    "score": null,
+    "justification": "No acknowledged failures, post-mortems, or position reversals anywhere in the dossier; absence of evidence mandates null, not 1.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-02",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of building or operating automation/delegation loops; nothing in the dossier addresses this element.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E1",
+    "score": null,
+    "justification": "No dossier evidence is tagged or probative for layered domain knowledge; L8's scaling-factor framing is a received framing, insufficient to score.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E2",
+    "score": null,
+    "justification": "No compression-loop evidence; L14's 8M-view thread is reach (audience), not a demonstrated absorb-compress-test artifact, so insufficient.",
+    "evidence": [
+      14
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E3",
+    "score": 5,
+    "justification": "L5 uninstalled-IDE, L2 10-15 daily concurrent sessions, L4 phone-shipped PRs, and L6 OBSERVED 90%+ self-written codebase match the 5-anchor's verifiable primary-workflow specifics.",
+    "evidence": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E4",
+    "score": 5,
+    "justification": "L9 explicit verify-your-output rule, L10 prototypes replacing PRDs, and L7 OBSERVED 200% merge-rate gain show bespoke feedback machinery with ship-cadence numbers.",
+    "evidence": [
+      7,
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E5",
+    "score": 3,
+    "justification": "L12-L13 articulate simplicity principles (finish migrations, ease what the model wants) but are STATED with no artifact receipts of the principle applied over years.",
+    "evidence": [
+      12,
+      13
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E6",
+    "score": 3,
+    "justification": "Only one inspectable public artifact cited (L14 viral thread, THIRD_PARTY view count); telemetry shows breadth but no repo/star/download magnitudes in evidence.",
+    "evidence": [
+      14
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E7",
+    "score": 4,
+    "justification": "L15 quantified 10-20% session-abandonment rate and L16 self-acknowledged reversals match 5-anchor behaviors, but both are STATED without named post-mortem artifacts.",
+    "evidence": [
+      15,
+      16
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-03",
+    "element": "E8",
+    "score": 5,
+    "justification": "L17-L18 self-built loops with counts (20-30 PRs/day, hundreds-thousands overnight agents), L19 system-training review practice, and L20 OBSERVED onboarding drop show operated loop-building.",
+    "evidence": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E1",
+    "score": 4,
+    "justification": "L5, L9, L10: originated character training in alignment finetuning plus original framings (broader-than-helpfulness constitution, well-liked-traveler decomposition) \u2014 a personal frontier layer, but self-reported without hours-level primitives or field-adoption receipts",
+    "evidence": [
+      5,
+      9,
+      10
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E2",
+    "score": 3,
+    "justification": "L8, L15, L17: a real public alignment document used to train the model plus solid papers/talks signal shows explanatory compression in public, but no evidence of minimal-artifact reduction or adoption metrics",
+    "evidence": [
+      8,
+      15,
+      17
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E3",
+    "score": 4,
+    "justification": "L5, L6: iterates character through direct extended live conversations and reportedly talks to the model more than anyone at the lab \u2014 heavy genuine dogfooding, but third-party/stated with no verifiable hour or percentage specifics",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E4",
+    "score": 3,
+    "justification": "L7, L8: diagnoses sycophancy as a reward-signal feedback flaw and keeps the alignment doc as a live iterated artifact, but no bespoke harnesses, evals, or cadence numbers in evidence",
+    "evidence": [
+      7,
+      8
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E5",
+    "score": 4,
+    "justification": "L9, L10: an explicit, repeatedly articulated design principle (broader value set; well-liked-traveler heuristic) applied to shipped model character, though receipts tying principle to a multi-year artifact record are thin",
+    "evidence": [
+      9,
+      10
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E6",
+    "score": 3,
+    "justification": "L8, L15, L17, L19: one confirmed public training document plus moderate-to-strong papers/talks/X telemetry, but no code or packages signal and few directly inspectable individual artifacts",
+    "evidence": [
+      8,
+      15,
+      17,
+      19
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E7",
+    "score": 3,
+    "justification": "L7: openly attributes sycophancy to flaws in their own training approach \u2014 acknowledges failure in own work, but no named abandoned projects or self-initiated post-mortem with specifics",
+    "evidence": [
+      7
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-04",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence of building automated loops or delegation systems; conversational model iteration is E3, not E8",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E1",
+    "score": null,
+    "justification": "L5's tinkering-driven-discovery claim is a STATED generality with no artifact demonstrating domain structure or a frontier layer.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E2",
+    "score": null,
+    "justification": "L7/L17 show high posting volume but nothing on whether output compresses or restates; volume \u2260 compression, insufficient to place on the anchor scale.",
+    "evidence": [
+      7,
+      17
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E3",
+    "score": 3,
+    "justification": "L5: high-confidence first-person claim of daily hands-on model use, but lacks verifiable specifics (hours, dates, output share), so capped at 3.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E4",
+    "score": 2,
+    "justification": "L6: single STATED RL-search-as-feedback framing with no observed loops, harnesses, or cadence \u2014 rhetoric without a demonstrated verification practice.",
+    "evidence": [
+      6
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence about problem selection, simplicity choices, or a selection principle anywhere in the dossier.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E6",
+    "score": 3,
+    "justification": "L7 plus telemetry (code 40.2, x 79.5; all other channels n/a) show a real but narrow inspectable trail \u2014 X-heavy, no papers/blog/packages evidence.",
+    "evidence": [
+      7,
+      12,
+      17
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E7",
+    "score": null,
+    "justification": "No dossier evidence of acknowledged failures, post-mortems, or updates; cannot score absence.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-05",
+    "element": "E8",
+    "score": 2,
+    "justification": "L8's 'think silently' trick is a prompting technique used interactively, not a built-and-operated loop; no orchestration, counts, or cadence evidence.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E1",
+    "score": 3,
+    "justification": "L5: articulates an original 4-skill decomposition of research, but it is STATED with no artifact or verifiable specifics behind it, capping at 3.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E2",
+    "score": null,
+    "justification": "No dossier evidence of compression artifacts or explanatory output; telemetry magnitudes alone do not show reduction or synthesis.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence anywhere in the dossier about tool or frontier-model usage in daily workflow.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence of feedback loops, verification habits, or ship cadence in the dossier.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E5",
+    "score": 3,
+    "justification": "L6: explicit 'simple, general, durable' selection principle is stated, but no artifact receipts showing it repeatedly applied, so the STATED cap of 3 applies.",
+    "evidence": [
+      6
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E6",
+    "score": 3,
+    "justification": "L12-15,17: moderate cohort-normalized public signal across code, papers, talks, and X shows an inspectable trail, but no verifiable magnitude specifics for a 5; L7 is advice, not an artifact.",
+    "evidence": [
+      7,
+      12,
+      13,
+      15,
+      17
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E7",
+    "score": 3,
+    "justification": "L8: public self-admission of over-optimizing for conference acceptances leading to incremental work \u2014 a genuine update, but a thin post-mortem without named projects or quantified specifics.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-07",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence of automation, delegation structures, or self-built loops.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E1",
+    "score": null,
+    "justification": "L5 is only an origin-story anecdote about liking deterministic computers; no artifact or structure demonstrating layered domain knowledge, so evidence is insufficient.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E2",
+    "score": null,
+    "justification": "High talks/X telemetry (L17, L19) shows output volume but zero dossier evidence of any compression artifact or its content, so cannot score.",
+    "evidence": [
+      17,
+      19
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier line addresses use of own tools or frontier models in daily workflow.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E4",
+    "score": 4,
+    "justification": "L6 (physical sim-to-real Atari rig forcing real-world validation) and L7 (10-20% asserts, rejecting hack-compile-crash) are bespoke feedback machinery with checkable specifics, though both STATED rather than OBSERVED.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E5",
+    "score": 3,
+    "justification": "L8-L10 articulate a consistent simplicity/efficiency principle (problem-solving over syntax, explicit asserted bounds, leaving over wasteful spend), but all STATED with no artifact receipts matching the principle, capping at 3.",
+    "evidence": [
+      8,
+      9,
+      10
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E6",
+    "score": 2,
+    "justification": "L14-L16, L18 show no public code, papers, blog, or packages; only talks (L17) and X (L19) signal, so the inspectable-artifact trail is narrow and audience-shaped.",
+    "evidence": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E7",
+    "score": null,
+    "justification": "No acknowledged personal failure or post-mortem anywhere; L10 criticizes the lab's spending rather than owning a failure, which is a rubric non-example, so insufficient evidence.",
+    "evidence": [
+      10
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-06",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence of building or operating automation/delegation loops.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E1",
+    "score": null,
+    "justification": "No dossier evidence of layered domain knowledge or a personal frontier layer; fluent framings (L9, L10) are opinions without knowledge artifacts, so na per rubric.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E2",
+    "score": 3,
+    "justification": "L12: coined a term to distinguish disciplined practice, plus top blog signal (L24), but STATED with no evidence the field adopted the compression or that it reduced rather than restated.",
+    "evidence": [
+      12,
+      24
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E3",
+    "score": 4,
+    "justification": "L1-L3: first-person daily agentic workflow with checkable specifics (200\u21922000 lines/day, voice-mode coding, tested-then-adopted parallel agents), though all STATED so short of a 5.",
+    "evidence": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E4",
+    "score": 3,
+    "justification": "L5, L7, L8: verification-as-deciding-step and always-review-security rules are consistent stated habits, but no bespoke feedback machinery or cadence numbers visible in practice.",
+    "evidence": [
+      5,
+      7,
+      8
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E5",
+    "score": 4,
+    "justification": "L9-L11: an explicit, repeatedly stated selection principle (amplify senior skills, skip fine-tuning, never outsource security review) applied consistently 2024-2026, though receipts are quotes rather than artifacts.",
+    "evidence": [
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E6",
+    "score": 4,
+    "justification": "L12 plus telemetry (code 83.9, blog 100, packages 87.1, talks 67.7) shows sustained multi-channel inspectable output, but no raw star/download/archive counts to anchor a 5.",
+    "evidence": [
+      12,
+      22,
+      24,
+      25,
+      26
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E7",
+    "score": 4,
+    "justification": "L13-L14: self-initiated public listing of named failed coinages and a documented skeptic-to-adopter reversal in his own words; specific but lacks full post-mortems or quantified abandonment for a 5.",
+    "evidence": [
+      13,
+      14
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-08",
+    "element": "E8",
+    "score": 3,
+    "justification": "L2, L14: operates multiple parallel agents competently, but no evidence of self-built harnesses, orchestration counts, or systems producing while he steps away.",
+    "evidence": [
+      2,
+      14
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1 (OBSERVED) shows systematic self-study via DIY-bio study group; L2 is a stated orientation only \u2014 solid established layer, no verifiable personal frontier layer.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E2",
+    "score": 3,
+    "justification": "L3 (OBSERVED) shows regular rough-notes publishing that closes the loop in public, L4 states the compression ethic, but no evidence of minimal-artifact reach or adoption.",
+    "evidence": [
+      3,
+      4
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence tagged or relevant to daily use of own tools or frontier models \u2014 insufficient to score.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E4",
+    "score": 4,
+    "justification": "L5-L7 show an explicit, quantified principle (10-100x cheap proxy feedback) plus purpose-built exercises, but evidence is STATED and lacks observed operational specifics like ship-cadence numbers.",
+    "evidence": [
+      5,
+      6,
+      7
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E5",
+    "score": 4,
+    "justification": "L8 states an explicit selection principle (genuine excitement over nominal importance) and L9 (OBSERVED) shows a durable 'zooming in' framing, but receipts of the principle applied across an artifact record are thin.",
+    "evidence": [
+      8,
+      9
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E6",
+    "score": 3,
+    "justification": "Telemetry shows inspectable public signal across 5 channels (code 60.2, papers 63.6, talks 74.2, x 79.4, blog 24.6), but no evidence rows give verifiable artifact magnitude.",
+    "evidence": [
+      18,
+      19,
+      20,
+      21,
+      23
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E7",
+    "score": null,
+    "justification": "L10 is generic advice against sunk-cost attachment, not an acknowledged failure or post-mortem \u2014 insufficient evidence of actual failure metabolism to score.",
+    "evidence": [
+      10
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-09",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence of building or operating automation/delegation loops \u2014 insufficient to score.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E1",
+    "score": 4,
+    "justification": "L5, L6: project-driven self-teaching (built FRAMEWORK_A to learn convolutions) plus L9's original ~25-op decomposition suggests a personal frontier layer, but all STATED with limited verifiable adoption",
+    "evidence": [
+      5,
+      6,
+      9
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E2",
+    "score": 3,
+    "justification": "L6, L7: built FRAMEWORK_A as an explicit public compression exercise mirroring REPO_A, but no verifiable reach/adoption specifics in evidence to support higher",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E3",
+    "score": 2,
+    "justification": "L15: six months of genuine agent use ended in reversion to manual work, so frontier tooling is demonstrably not part of the current daily workflow",
+    "evidence": [
+      15
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E4",
+    "score": null,
+    "justification": "No dossier evidence tagged or bearing on feedback loops, verification machinery, or ship cadence",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E5",
+    "score": 5,
+    "justification": "L8-L14: explicit, repeatedly stated simplicity principle ('code is a liability', RISC ~25 ops vs ~250) applied across years and matched by the artifact's checkable op-count specifics",
+    "evidence": [
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E6",
+    "score": 4,
+    "justification": "L19-L24: strong multi-channel public signal (code 77.6, talks 100, packages 70.1, x 84.1) shows sustained inspectable output, but no raw magnitude counts to anchor a 5",
+    "evidence": [
+      19,
+      21,
+      22,
+      23,
+      24
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E7",
+    "score": 3,
+    "justification": "L15: self-acknowledged that six months of agent use was abandoned as slower than manual \u2014 a real named update, but a single STATED item without a detailed public post-mortem",
+    "evidence": [
+      15
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-10",
+    "element": "E8",
+    "score": 2,
+    "justification": "L15: operated agent loops within existing harnesses for six months but abandoned them, leaving current output manual with no self-built system in evidence",
+    "evidence": [
+      15
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1-L4: hours-level data-inspection primitive and sound framings, but all STATED with no artifact/numeric specifics, capping at solid command without a verified frontier layer.",
+    "evidence": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E2",
+    "score": 5,
+    "justification": "L5-L8: decades-long minimal-artifact lineage culminating in a 200-line implementation, with OBSERVED evidence (L8) that agents could not reproduce it \u2014 compression demonstrably produced knowledge others lack.",
+    "evidence": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E3",
+    "score": 5,
+    "justification": "L11-L12: 'no hand-typed code since Dec 2025' plus 16 hrs/day agent-direction are checkable date/hour specifics matching the 5-anchor; L10 shows framing born of daily use.",
+    "evidence": [
+      11,
+      12,
+      10
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E4",
+    "score": 3,
+    "justification": "L13: a bespoke pre-modeling verification habit is stated but with no harness, cadence numbers, or checkable specifics \u2014 caps at consistent-but-unquantified feedback practice.",
+    "evidence": [
+      13
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E5",
+    "score": 4,
+    "justification": "L14 states an explicit simple-first/no-unverified-complexity principle and L5-L6, L8 show one durable simplification problem pursued for years, though receipts are mostly STATED rather than OBSERVED.",
+    "evidence": [
+      14,
+      5,
+      6,
+      8
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E6",
+    "score": 4,
+    "justification": "L17 (OBSERVED launch), L19 published essay, L20-L21 decades of courses/essays/repos plus high multi-channel telemetry \u2014 sustained inspectable output, but no star/download magnitude figures in evidence.",
+    "evidence": [
+      17,
+      19,
+      20,
+      21
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E7",
+    "score": 3,
+    "justification": "L22: owns agent failures as his own 'skill issue' \u2014 genuine self-attribution, but a single stated instance with no named abandoned projects or quantified post-mortems.",
+    "evidence": [
+      22
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-11",
+    "element": "E8",
+    "score": 4,
+    "justification": "L23 and L27 show self-built loop debugging and an overnight agent loop that out-optimized 20 years of hand-tuning, but L27 is low-confidence STATED and L24-L25 orchestration-at-scale remains aspirational.",
+    "evidence": [
+      23,
+      26,
+      27,
+      24
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E1",
+    "score": 2,
+    "justification": "L5, L6: stated learning heuristics (just-in-time learning, clone-from-scratch) but no artifact demonstrating domain structure or a frontier layer; STATED without verifiable specifics.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E2",
+    "score": 3,
+    "justification": "L7: articulated compression discipline ('write for yourself 3 months ago') plus blog/talks telemetry (L17, L18), but no named minimal artifact with adoption evidence; STATED cap applies.",
+    "evidence": [
+      7,
+      17,
+      18
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence tagged or bearing on daily tool/model dogfooding.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E4",
+    "score": null,
+    "justification": "No dossier evidence on feedback loops, verification habits, or ship cadence.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence on problem selection principles or simplicity in the artifact record.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E6",
+    "score": 4,
+    "justification": "L8-L9: explicit publish-everything/'learning exhaust' principle sustained 2018-2026, corroborated by strong multi-channel telemetry (code 78.7, blog 66.1, talks 77.2, x 80.4 at L15, L17, L18, L20), though no absolute repo/download counts for a 5.",
+    "evidence": [
+      8,
+      9,
+      15,
+      17,
+      18,
+      20
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E7",
+    "score": 2,
+    "justification": "L10, L11: repeated 8-year mantra embracing public wrongness, but no named failure, reversal, or post-mortem \u2014 matches the vague growth-mindset non-example.",
+    "evidence": [
+      10,
+      11
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-12",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of building or operating automation loops or delegation systems.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E1",
+    "score": null,
+    "justification": "No dossier evidence is tagged or relevant to layered knowledge; cannot cite a line, so na per rubric.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E2",
+    "score": 2,
+    "justification": "L9: 4 posts in three years that summarize tutorials followed \u2014 long-form output that restates others' work with no reduction or synthesis, just above pure reshare.",
+    "evidence": [
+      9
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E3",
+    "score": 3,
+    "justification": "L8: daily Copilot use for boilerplate is genuine frontier-tool use as a supplement to a primary hand workflow; STATED without checkable specifics, capped at 3.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E4",
+    "score": 3,
+    "justification": "L10: relies on workplace CI and writes tests when the ticket requires \u2014 uses environment-provided feedback with no self-built loops, matching the 3 anchor.",
+    "evidence": [
+      10
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E5",
+    "score": null,
+    "justification": "L11: a low-confidence third-party 'solid, picks up tickets fast' says nothing about problem selection or simplicity \u2014 insufficient to score.",
+    "evidence": [
+      11
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E6",
+    "score": 2,
+    "justification": "L7 (with L15/L17/L20 telemetry): 14 mostly-fork/course repos and two 30-star CLIs is a thin but inspectable trail \u2014 below the steady moderate-volume 3 anchor, above CV-only 1.",
+    "evidence": [
+      7,
+      15,
+      17,
+      20
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E7",
+    "score": 3,
+    "justification": "L12: admits deleting a failed side project but explicitly wrote no post-mortem \u2014 acknowledged failure with thin/private processing, the 3 anchor.",
+    "evidence": [
+      12
+    ],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "fable",
+    "subject": "subject-13",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of building or operating loops anywhere in the dossier (Copilot use is E3, not E8); na.",
+    "evidence": [],
+    "modelVersion": "claude-fable-5"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E3",
+    "score": 3,
+    "justification": "L2, L3: STATED adoption of parallel agents and voice-mode coding, but lacking verifiable primary-workflow specifics.",
+    "evidence": [
+      2,
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence in the dossier regarding project portfolio or problem selection principles.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E6",
+    "score": null,
+    "justification": "No inspectable public artifacts or verifiable repository/download metrics are provided in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E7",
+    "score": 5,
+    "justification": "L13, L14: Documented public list of failed coinages and self-initiated position reversal on parallel agents.",
+    "evidence": [
+      13,
+      14
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence in the dossier regarding domain knowledge depth or frontier layers.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E4",
+    "score": 3,
+    "justification": "L5, L7, L8: Stated rules prioritizing manual review and testing, but no evidence of bespoke feedback machinery.",
+    "evidence": [
+      5,
+      7,
+      8
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier regarding loop-building or automation harnesses.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in the dossier regarding compression loops or explanatory artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E3",
+    "score": 3,
+    "justification": "L1: Stated claim of hands-on model use lacks verifiable specifics, capping at 3.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E6",
+    "score": 3,
+    "justification": "L3: Stated claim of prolific Twitter posting to break into the industry lacks verifiable specifics, capping at 3.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E4",
+    "score": 3,
+    "justification": "L2: Stated conceptual framing of prompting as RL-like search lacks verifiable feedback loop details, capping at 3.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E8",
+    "score": 3,
+    "justification": "L4: Stated creation of a prompting trick for model orchestration lacks verifiable loop-building specifics, capping at 3.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of dogfooding or tool usage in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E5",
+    "score": 3,
+    "justification": "L4, L5, L6: Articulates a preference for problem-solving and explicit constraints, but lacks verifiable artifact receipts to support a higher score.",
+    "evidence": [
+      4,
+      5,
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence of public artifacts in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence of failure metabolism in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E1",
+    "score": null,
+    "justification": "L1: Stated love of programming's logical nature is insufficient to evaluate domain knowledge depth.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E4",
+    "score": 5,
+    "justification": "L2, L3: Built a bespoke physical Atari validation rig and maintains a highly disciplined 10-20% assert ratio to ensure fast, reliable feedback.",
+    "evidence": [
+      2,
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence of compression loops in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E3",
+    "score": 5,
+    "justification": "L2, L4, L5, L6: Uninstalled IDE entirely, 90%+ of codebase written by the tool, and ships dozens of PRs daily using 10-15 concurrent sessions.",
+    "evidence": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E5",
+    "score": 3,
+    "justification": "L12, L13: Articulates principles on code quality and simplifying model-preferred tasks, but lacks a documented long-term artifact record of applying a single selection principle.",
+    "evidence": [
+      12,
+      13
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E6",
+    "score": 3,
+    "justification": "L14: Highly-viewed workflow thread and strong multi-channel telemetry, but lacks specific repo/star/download counts in the text.",
+    "evidence": [
+      14
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E7",
+    "score": 5,
+    "justification": "L15, L16: Publicly documents position reversals (CLI popularity, no-classes rule) and quantifies session abandonment rates at 10-20%.",
+    "evidence": [
+      15,
+      16
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate this element.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E4",
+    "score": 3,
+    "justification": "L8, L9, L10, L11: Emphasizes verification and prototype-driven feedback, but the evidence consists of stated claims lacking verifiable implementation specifics.",
+    "evidence": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E8",
+    "score": 5,
+    "justification": "L17, L18, L19: Operates self-built loops with hundreds to thousands of agents running overnight, producing 20-30 PRs PRs daily.",
+    "evidence": [
+      17,
+      18,
+      19
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate this element.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of tool usage or dogfooding in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence of problem selection principles or simplicity preferences in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E6",
+    "score": 3,
+    "justification": "L4, L5: Stated philosophy of publishing public artifacts, supported by telemetry showing active code, blog, and talk channels.",
+    "evidence": [
+      4,
+      5
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E7",
+    "score": 3,
+    "justification": "L6, L7: Stated philosophy of embracing public errors, but lacks specific documented failures or post-mortems.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E1",
+    "score": null,
+    "justification": "L1, L2: Stated learning advice, but insufficient evidence of the subject's own domain-specific knowledge.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence of feedback loops or verification machinery in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of automation, delegation, or loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E2",
+    "score": null,
+    "justification": "L3: Stated advice on compression discipline, but no evidence of the subject's own compression artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E3",
+    "score": 5,
+    "justification": "L12: Has not hand-typed code since December 2025 and directs agents 16 hours a day.",
+    "evidence": [
+      12
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E5",
+    "score": 5,
+    "justification": "L6, L14: Decades-long project of compressing LLMs to their bare essence matched by a simple-to-complex build philosophy.",
+    "evidence": [
+      6,
+      14
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E6",
+    "score": 3,
+    "justification": "L17, L21: Steady public artifact trail of courses, essays, repos, and videos, but lacking specific download or star counts in the dossier.",
+    "evidence": [
+      17,
+      21
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E7",
+    "score": null,
+    "justification": "L22: Insufficient evidence of public failure metabolism or post-mortems.",
+    "evidence": [
+      22
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1: Stated practice of hand-inspecting raw training data for hours, but lacks specific dataset names or verifiable metrics to exceed a 3.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E4",
+    "score": null,
+    "justification": "L13: Insufficient evidence to evaluate feedback velocity or fast feedback loops.",
+    "evidence": [
+      13
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E8",
+    "score": 5,
+    "justification": "L26, L27: Operates his own self-running orchestration system ([PROJECT_B]) overnight and spends 16 hours a day directing agent loops.",
+    "evidence": [
+      26,
+      27
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E2",
+    "score": 5,
+    "justification": "L6, L8: Repeatedly compressed LLMs into a 200-line reference implementation ([REPO_A]), demonstrating that the compression process itself yields unique human value-add.",
+    "evidence": [
+      6,
+      8
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of tool dogfooding or daily workflow in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E5",
+    "score": 3,
+    "justification": "L9: Articulates a 'zooming in' principle of scientific progress, but dossier lacks a detailed artifact record showing its repeated application.",
+    "evidence": [
+      8,
+      9
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E6",
+    "score": 3,
+    "justification": "L3 and telemetry: Steady public artifact trail across multiple channels (papers, talks, blog, code) but lacks specific volume metrics in the text.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E7",
+    "score": null,
+    "justification": "No personal failures or post-mortems are documented in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1: Evidence of systematic study in molecular biology and biohacking through organizing a study group.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E4",
+    "score": 3,
+    "justification": "L6, L7: Stated practice of engineering cheap proxy feedback loops at 10-100x volume, but lacks verifiable specifics.",
+    "evidence": [
+      5,
+      6,
+      7
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of automation, delegation, or loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E2",
+    "score": 3,
+    "justification": "L3, L4: Deliberately publishes rough, unpolished notes to prioritize volume of compression.",
+    "evidence": [
+      3,
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence in the dossier regarding the subject's daily use of their own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E5",
+    "score": 5,
+    "justification": "L5, L7, L9, L10: Explicit selection principle ('code is a liability', RISC philosophy) matched by the minimal implementation of [FRAMEWORK_A] with ~25 core ops.",
+    "evidence": [
+      5,
+      7,
+      9,
+      10
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence in the dossier lines of public artifact metrics, repository stars, or download counts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E7",
+    "score": 3,
+    "justification": "L11: Documented a 6-month experiment running agents on [FRAMEWORK_A] and publicly concluded manual work was faster.",
+    "evidence": [
+      11
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E1",
+    "score": 3,
+    "justification": "L2: Demonstrated systematic study of the established layer by building [FRAMEWORK_A] as a toy project to teach himself convolutions.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence in the dossier regarding the subject's feedback loops or verification machinery.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier of the subject successfully operating automated workflows or parallel-agent loops.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E2",
+    "score": 3,
+    "justification": "L3, L5, L10: Built [FRAMEWORK_A] as a personal compression exercise, reducing the compute model to ~25 core ops to learn convolutions.",
+    "evidence": [
+      3,
+      5,
+      10
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E3",
+    "score": 3,
+    "justification": "L1, L2: Stated and third-party reports of extensive conversational dogfooding of [MODEL_A] to iterate on character, but lacking verifiable specifics.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E5",
+    "score": 3,
+    "justification": "L5, L6: Articulates a 'well-liked traveler' heuristic and broader constitution for personality design, but lacks verifiable artifact receipts.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence of public inspectable artifacts in the dossier text.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence of failure metabolism or public post-mortems in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence of domain-organized knowledge or a personal frontier layer in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E4",
+    "score": 3,
+    "justification": "L3, L4: Confirms the use of '[ALIGNMENT_DOC]' as an iterated feedback artifact, but lacks verifiable specifics of bespoke feedback machinery.",
+    "evidence": [
+      3,
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of loop-building or automation systems in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence of compression loops or minimal-artifact creation in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E3",
+    "score": 3,
+    "justification": "L4: Stated belief in personally using and evaluating frontier systems, but lacks specific daily usage metrics.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E5",
+    "score": 3,
+    "justification": "L5, L6, L7: Articulated selection principle of a single-mission company, but lacks matching artifact record in the dossier.",
+    "evidence": [
+      5,
+      6,
+      7
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate public artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate failure metabolism.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1, L2: Stated analogies and framings of model training and research eras, showing command but lacking verifiable frontier adoption.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate feedback velocity.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate loop-building.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E2",
+    "score": 3,
+    "justification": "L3: Stated framing of next-token prediction as compression, but lacks evidence of regular compression artifacts.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence in the dossier regarding daily tool usage or dogfooding practices.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E5",
+    "score": 3,
+    "justification": "L3, L4, L5: Left a major lab to pursue independent research and built a clean pre-1931 baseline model to test generalization, showing sensible and directional problem selection.",
+    "evidence": [
+      3,
+      4,
+      5
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E6",
+    "score": 3,
+    "justification": "L5: Maintains a near-zero public presence, but has a steady and inspectable body of work including papers and the [PROJECT_A] model.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence in the dossier regarding public failure post-mortems or position updates.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E1",
+    "score": 5,
+    "justification": "L1, L2: Early work on GANs in 2014 and the discovery of the unsupervised sentiment neuron represent a pioneering personal frontier layer adopted by the field.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E4",
+    "score": null,
+    "justification": "No sufficient evidence in the dossier regarding feedback velocity or daily verification loops.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier regarding loop-building or automation systems.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in the dossier regarding public compression loops or minimal-artifact explainers.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of dogfooding in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E5",
+    "score": 3,
+    "justification": "L2: Stated principle of picking simple, general, and durable problems, but lacks verifiable specifics, capping at 3.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E6",
+    "score": null,
+    "justification": "L3: Mentions opinion on advertising work, but contains no evidence of actual inspectable public artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E7",
+    "score": 3,
+    "justification": "L4: Publicly admits to over-optimizing for conference acceptances early on, but lacks detailed post-mortems, capping at 3.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1: Stated framing of research as four learnable skills, but lacks verifiable specifics or evidence of a frontier layer, capping at 3.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence of feedback velocity in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence of compression loops in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E3",
+    "score": 3,
+    "justification": "L2: daily use of Copilot to autocomplete boilerplate as a supplement to work.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E5",
+    "score": null,
+    "justification": "L5: Colleague's description of being solid provides insufficient evidence of problem selection principles or taste.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E6",
+    "score": 3,
+    "justification": "L1: narrow public artifact trail with 14 repositories (mostly forks/exercises) and two original CLI utilities.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E7",
+    "score": 3,
+    "justification": "L6: admits to a failed side project but did not write up a post-mortem.",
+    "evidence": [
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E1",
+    "score": 1,
+    "justification": "L3: blog posts summarizing tutorials suggest surface familiarity and repeating received framings rather than structured domain knowledge.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E4",
+    "score": 3,
+    "justification": "L4: uses existing CI and writes tests only when required by the process.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier regarding automation, delegation, or loop-building.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E2",
+    "score": 1,
+    "justification": "L3: blog posts are summaries of tutorials without reduction or synthesis.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E4",
+    "score": 3,
+    "justification": "L7\u2013L8: identifies a feedback failure mode and iterates a live training document, but provides no concrete bespoke harness or cadence.",
+    "evidence": [
+      3,
+      4
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E5",
+    "score": 3,
+    "justification": "L9\u2013L10: states a coherent, general character-design framework, but lacks repeated artifact-record receipts of an applied selection principle.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E8",
+    "score": null,
+    "justification": "Insufficient dossier evidence of self-built task-production loops or automation systems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E3",
+    "score": 3,
+    "justification": "L5\u2013L6: reports direct model iteration and unusually extensive live use, but lacks specifics showing it is the primary daily workflow.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E7",
+    "score": null,
+    "justification": "Insufficient dossier evidence of acknowledged failures, reversals, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry alone does not establish a sustained, inspectable public artifact trail.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient dossier evidence of public compression artifacts or a completed public compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient dossier evidence of layered or frontier knowledge.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence shows verification machinery, bespoke feedback loops, or feedback cadence.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence shows a repeatedly applied problem-selection principle or corresponding artifact record.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence shows the subject built or operated an automation/delegation loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence addresses first-person daily use of own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E7",
+    "score": 3,
+    "justification": "L10\u2013L11 explicitly embrace repeated public wrongness, but provide no self-initiated, specific post-mortem or documented reversal.",
+    "evidence": [
+      10,
+      11
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E6",
+    "score": 3,
+    "justification": "L8\u2013L9 state a public-artifact philosophy, supported by signals in four public channels at L15 and L17\u2013L20, but artifact magnitude is unspecified.",
+    "evidence": [
+      8,
+      9,
+      15,
+      17,
+      18,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E2",
+    "score": 3,
+    "justification": "L7 states a concise resource-making discipline, and L17\u2013L20 show public output signals, but no specific minimal artifact or adoption is evidenced.",
+    "evidence": [
+      7,
+      17,
+      18,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E1",
+    "score": 1,
+    "justification": "L5\u2013L6: generic learning advice is stated, with no artifact showing domain structure or a personal frontier layer.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence addresses engineered feedback or verification loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E5",
+    "score": 3,
+    "justification": "L9\u2013L11 articulate a durable, single-mission selection principle, but only through stated claims without an artifact record of repeated application.",
+    "evidence": [
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence documents a subject-built automation or review loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E3",
+    "score": null,
+    "justification": "L8 endorses personal evaluation but gives no evidence of regular firsthand tool use.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E7",
+    "score": null,
+    "justification": "No acknowledged failure, reversal, or post-mortem is documented.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E6",
+    "score": 3,
+    "justification": "L16, L18, L20 show public signals across papers, talks, and X, supporting a moderate multi-channel public trail but not prolific inspectable artifact evidence.",
+    "evidence": [
+      16,
+      18,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E2",
+    "score": null,
+    "justification": "L7 states a compression framing but provides no public minimal artifact or tested compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of a personally developed, domain-organized knowledge artifact.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E4",
+    "score": null,
+    "justification": "L6 offers a feedback framing, but not a practiced verification loop or bespoke feedback machinery.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E5",
+    "score": null,
+    "justification": "Insufficient evidence of a repeatedly applied problem-selection or simplification principle.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E8",
+    "score": 2,
+    "justification": "L8 documents a prompting-orchestration technique, but not an operating system or loop that continues producing reviewed output.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E3",
+    "score": 2,
+    "justification": "L5: states firsthand model tinkering drives discoveries, showing genuine use, but gives no daily or primary-workflow specifics.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E7",
+    "score": null,
+    "justification": "Insufficient evidence of acknowledged failures, updates, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E6",
+    "score": 2,
+    "justification": "L7 and L17 show public X activity and signal, but not a sustained, inspectable artifact trail of moderate volume.",
+    "evidence": [
+      7,
+      17
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient evidence of a public compression artifact and tested compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of organized domain knowledge or a personal frontier layer.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E4",
+    "score": 5,
+    "justification": "L6\u2013L7: built a bespoke sim-to-real validation rig and reports asserts comprising 10\u201320% of private code, evidencing explicit, engineered verification loops.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E5",
+    "score": 3,
+    "justification": "L8\u2013L10: repeatedly favors problem-solving and explicit checked constraints and critiques inefficient spending, showing a sensible simplicity-oriented selection preference without an artifact record of a durable applied principle.",
+    "evidence": [
+      8,
+      9,
+      10
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E8",
+    "score": null,
+    "justification": "Insufficient evidence of self-built task-producing automation or review loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E3",
+    "score": null,
+    "justification": "Insufficient evidence of daily use of own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E7",
+    "score": null,
+    "justification": "Insufficient evidence of acknowledged failures, reversals, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry alone does not establish inspectable public artifacts or their magnitude.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient evidence of a public compression artifact or tested compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of layered or frontier domain knowledge.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E4",
+    "score": 4,
+    "justification": "L7: built a deliberately contamination-free baseline to test generalization, a specific bespoke feedback mechanism.",
+    "evidence": [
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E5",
+    "score": 3,
+    "justification": "L8: leaving institutional employment for independent research indicates a deliberate problem-oriented choice, but no repeated selection principle is documented.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence of self-built automation or reviewed task-production loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence about daily use of personal tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E7",
+    "score": null,
+    "justification": "No dossier evidence of acknowledged failures, reversals, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E6",
+    "score": 3,
+    "justification": "L9 and L13\u2013L18: public papers plus signal across four channels support an inspectable but limited public artifact trail.",
+    "evidence": [
+      9,
+      13,
+      14,
+      16,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E2",
+    "score": null,
+    "justification": "No dossier evidence of public minimal-artifact compression and testing loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E1",
+    "score": 4,
+    "justification": "L5\u2013L6: observed early GAN work and an unsupervised internal sentiment neuron demonstrate a specific frontier-level research contribution.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E4",
+    "score": 3,
+    "justification": "L9, L11\u2013L12: consistently treats review, testing, and manual security review as feedback steps, but no bespoke feedback machinery is evidenced.",
+    "evidence": [
+      9,
+      11,
+      12
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E5",
+    "score": 3,
+    "justification": "L13\u2013L15: shows sensible, repeated preferences for expertise, prompt-based approaches, and bounded delegation, without a demonstrated durable selection record.",
+    "evidence": [
+      13,
+      14,
+      15
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E8",
+    "score": 3,
+    "justification": "L6, L18: personally tested and runs multiple coding agents, indicating competent use of automation but not a self-built, continuously operating review loop.",
+    "evidence": [
+      6,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E3",
+    "score": 3,
+    "justification": "L6\u2013L7: personally tested, adopted, and uses coding agents in active work, without evidence they are the primary workflow.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E7",
+    "score": 4,
+    "justification": "L17\u2013L18: self-initiated public acknowledgment of failed coinages and a documented reversal after hands-on testing, though post-mortem detail is limited.",
+    "evidence": [
+      17,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E6",
+    "score": null,
+    "justification": "Insufficient evidence of a sustained, inspectable public artifact trail with verifiable magnitude.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E2",
+    "score": 3,
+    "justification": "L16: publicly coined a term that compresses a working distinction, but no evidence of repeated adoption or new understanding produced by it.",
+    "evidence": [
+      16
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of a structured domain artifact or personal frontier layer.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence of engineered verification or feedback loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E5",
+    "score": 3,
+    "justification": "L6: States a clear simple, general, durable problem-selection principle, but supplies no repeated artifact record or receipts.",
+    "evidence": [
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of a self-built automation, delegation, or review loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of daily use of own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E7",
+    "score": 3,
+    "justification": "L8: Publicly acknowledges a specific early optimization error and its incremental-work consequence, without a fuller self-initiated post-mortem.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry signals public channels (L12\u2013L17) but provides no inspectable artifact trail, magnitude, or sustained output evidence.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E2",
+    "score": null,
+    "justification": "No public compression artifact or tested absorb\u2013compress loop is evidenced.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of layered, domain-organized knowledge or a personal frontier artifact.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E4",
+    "score": null,
+    "justification": "No dossier evidence of verification machinery, bespoke feedback loops, or feedback cadence.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E5",
+    "score": 5,
+    "justification": "L8\u2013L14: repeatedly articulated simplicity principles are matched to a concrete ~25-op, RISC-like framework design.",
+    "evidence": [
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E8",
+    "score": null,
+    "justification": "L15 reports use and rejection of agents, not a self-built, operating task-production loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence of daily primary use of the subject's tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E7",
+    "score": 3,
+    "justification": "L15: the subject publicly reports a six-month agent experiment and a specific reversal that manual work was faster for this codebase.",
+    "evidence": [
+      15
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E6",
+    "score": 3,
+    "justification": "L19, L21\u2013L24: telemetry shows public signal across code, blog, talks, packages, and X, supporting a steady multi-channel artifact trail.",
+    "evidence": [
+      19,
+      21,
+      22,
+      23,
+      24
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E2",
+    "score": 2,
+    "justification": "L6\u2013L7: the framework was a personal compression exercise, but the dossier gives no evidence of a public test or adoption loop.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E1",
+    "score": 2,
+    "justification": "L5\u2013L6: project-based study and a convolution-learning toy framework show active learning, but only by mirroring an existing repo.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E4",
+    "score": 5,
+    "justification": "L11, L13-L14: quantified merge feedback, self-verification, and prototype-first planning demonstrate engineered feedback loops.",
+    "evidence": [
+      11,
+      13,
+      14
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E5",
+    "score": 3,
+    "justification": "L16-L17: specific preferences for clean, completed migrations and simpler model-aligned tasks support sensible selection, but not a repeatedly evidenced durable principle.",
+    "evidence": [
+      16,
+      17
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E8",
+    "score": 5,
+    "justification": "L21-L23: automated build-selection loops, hundreds-to-thousands of overnight agents, and review-fed system training evidence operated orchestration.",
+    "evidence": [
+      21,
+      22,
+      23
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E3",
+    "score": 5,
+    "justification": "L6, L9-L10: daily concurrent use, IDE removal, and quantified tool-produced code show a primary agentic workflow.",
+    "evidence": [
+      6,
+      9,
+      10
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E7",
+    "score": 5,
+    "justification": "L19-L20: quantified session abandonment and public, specific reversals demonstrate routine, documented updating from failure.",
+    "evidence": [
+      19,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E6",
+    "score": 2,
+    "justification": "L18: one high-reach public workflow artifact is evidenced, but the dossier does not establish a sustained inspectable artifact trail.",
+    "evidence": [
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient dossier evidence for a public compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient dossier evidence for layered knowledge.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E4",
+    "score": 3,
+    "justification": "L17: consistent manual inspection before modeling is a genuine verification step, though it is slow and lacks bespoke fast-feedback machinery.",
+    "evidence": [
+      17
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E5",
+    "score": 5,
+    "justification": "L9\u2013L11 and L18: an explicit simple-to-complex, anti-unverified-complexity principle is matched by a long-running 200-line compression record.",
+    "evidence": [
+      9,
+      10,
+      11,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E8",
+    "score": 5,
+    "justification": "L27 and L30\u2013L31: describes refining owned agent instructions/memory and an overnight self-running loop with a stated optimization result.",
+    "evidence": [
+      27,
+      30,
+      31
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E3",
+    "score": 5,
+    "justification": "L15\u2013L16: states a primary agent-directed workflow of roughly 16 hours daily and no hand-typed code since December 2025.",
+    "evidence": [
+      15,
+      16
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E7",
+    "score": 3,
+    "justification": "L26: publicly treats agent execution failures as shortcomings in his own use and updates his approach, without a specific self-initiated post-mortem.",
+    "evidence": [
+      26
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E6",
+    "score": 3,
+    "justification": "L21 and L23\u2013L25: evidence supports a sustained, inspectable trail of courses, essays, and repos, but gives no verifiable magnitude for the top anchor.",
+    "evidence": [
+      21,
+      23,
+      24,
+      25
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E2",
+    "score": 4,
+    "justification": "L10\u2013L12: repeated reduction to a 200-line artifact and observed agent inability to recreate it show strong compression, but no adoption/reach evidence.",
+    "evidence": [
+      10,
+      11,
+      12
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E1",
+    "score": 5,
+    "justification": "L5: states an hours-level personal primitive\u2014hand-inspecting raw training data before modeling\u2014matching the frontier-layer anchor.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E4",
+    "score": 3,
+    "justification": "L9\u2013L11: the subject specifically advocates and describes low-cost proxy-feedback exercises, but the dossier does not verify an operated bespoke feedback system.",
+    "evidence": [
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E5",
+    "score": 3,
+    "justification": "L12\u2013L13: the subject expresses sensible, durable research preferences, but no repeatedly applied selection principle is evidenced in an artifact record.",
+    "evidence": [
+      12,
+      13
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence shows the subject building or operating task-producing automation loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence addresses the subject\u2019s personal daily use of their own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E7",
+    "score": null,
+    "justification": "L14 is general advice about sunk costs, not evidence of the subject publicly acknowledging or updating from their own failure.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry reports channel signal but provides no cited, inspectable public artifacts or sustained artifact magnitude.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E2",
+    "score": 3,
+    "justification": "L7\u2013L8: observed public rough notes and a stated clarity mission support regular public compression, without evidence of novel reduction or adoption.",
+    "evidence": [
+      7,
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E1",
+    "score": 1,
+    "justification": "L5\u2013L6: evidence shows self-study and a general clarity mission, but no artifact demonstrating structured or frontier knowledge.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E4",
+    "score": 3,
+    "justification": "L10: uses workplace CI and ticket-requested tests, with no bespoke feedback loop shown.",
+    "evidence": [
+      10
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E5",
+    "score": null,
+    "justification": "Insufficient evidence of a problem-selection principle or a durable, simplifying artifact record.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E8",
+    "score": null,
+    "justification": "Insufficient evidence of building or operating an automation/delegation loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E3",
+    "score": 3,
+    "justification": "L8: daily Copilot use for boilerplate supports genuine regular use as a supplement.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E7",
+    "score": 3,
+    "justification": "L12: acknowledges deleting an unsuccessful side project, but reports no substantive post-mortem.",
+    "evidence": [
+      12
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E6",
+    "score": 3,
+    "justification": "L7: 14 repositories and two original CLI utilities provide a modest inspectable public artifact trail.",
+    "evidence": [
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E2",
+    "score": 1,
+    "justification": "L9: the four posts summarize followed tutorials, fitting consumption/restatement without compression.",
+    "evidence": [
+      9
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of layered, domain-organized knowledge or a personal frontier layer.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  }
+]

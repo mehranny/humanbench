@@ -1,0 +1,1 @@
+APPROVE — the amendment preserves adversarial verification as the default while recognizing independently auditable, high-confidence primary-source evidence. It improves roster coverage without weakening kill-list exclusions or collapsing into unfiltered scoring.

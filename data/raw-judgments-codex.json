@@ -1,0 +1,1114 @@
+[
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E4",
+    "score": 3,
+    "justification": "L7–L8: identifies a feedback failure mode and iterates a live training document, but provides no concrete bespoke harness or cadence.",
+    "evidence": [
+      3,
+      4
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E5",
+    "score": 3,
+    "justification": "L9–L10: states a coherent, general character-design framework, but lacks repeated artifact-record receipts of an applied selection principle.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E8",
+    "score": null,
+    "justification": "Insufficient dossier evidence of self-built task-production loops or automation systems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E3",
+    "score": 3,
+    "justification": "L5–L6: reports direct model iteration and unusually extensive live use, but lacks specifics showing it is the primary daily workflow.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E7",
+    "score": null,
+    "justification": "Insufficient dossier evidence of acknowledged failures, reversals, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry alone does not establish a sustained, inspectable public artifact trail.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient dossier evidence of public compression artifacts or a completed public compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-04",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient dossier evidence of layered or frontier knowledge.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence shows verification machinery, bespoke feedback loops, or feedback cadence.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence shows a repeatedly applied problem-selection principle or corresponding artifact record.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence shows the subject built or operated an automation/delegation loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence addresses first-person daily use of own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E7",
+    "score": 3,
+    "justification": "L10–L11 explicitly embrace repeated public wrongness, but provide no self-initiated, specific post-mortem or documented reversal.",
+    "evidence": [
+      10,
+      11
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E6",
+    "score": 3,
+    "justification": "L8–L9 state a public-artifact philosophy, supported by signals in four public channels at L15 and L17–L20, but artifact magnitude is unspecified.",
+    "evidence": [
+      8,
+      9,
+      15,
+      17,
+      18,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E2",
+    "score": 3,
+    "justification": "L7 states a concise resource-making discipline, and L17–L20 show public output signals, but no specific minimal artifact or adoption is evidenced.",
+    "evidence": [
+      7,
+      17,
+      18,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-12",
+    "element": "E1",
+    "score": 1,
+    "justification": "L5–L6: generic learning advice is stated, with no artifact showing domain structure or a personal frontier layer.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence addresses engineered feedback or verification loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E5",
+    "score": 3,
+    "justification": "L9–L11 articulate a durable, single-mission selection principle, but only through stated claims without an artifact record of repeated application.",
+    "evidence": [
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence documents a subject-built automation or review loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E3",
+    "score": null,
+    "justification": "L8 endorses personal evaluation but gives no evidence of regular firsthand tool use.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E7",
+    "score": null,
+    "justification": "No acknowledged failure, reversal, or post-mortem is documented.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E6",
+    "score": 3,
+    "justification": "L16, L18, L20 show public signals across papers, talks, and X, supporting a moderate multi-channel public trail but not prolific inspectable artifact evidence.",
+    "evidence": [
+      16,
+      18,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E2",
+    "score": null,
+    "justification": "L7 states a compression framing but provides no public minimal artifact or tested compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-02",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of a personally developed, domain-organized knowledge artifact.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E4",
+    "score": null,
+    "justification": "L6 offers a feedback framing, but not a practiced verification loop or bespoke feedback machinery.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E5",
+    "score": null,
+    "justification": "Insufficient evidence of a repeatedly applied problem-selection or simplification principle.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E8",
+    "score": 2,
+    "justification": "L8 documents a prompting-orchestration technique, but not an operating system or loop that continues producing reviewed output.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E3",
+    "score": 2,
+    "justification": "L5: states firsthand model tinkering drives discoveries, showing genuine use, but gives no daily or primary-workflow specifics.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E7",
+    "score": null,
+    "justification": "Insufficient evidence of acknowledged failures, updates, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E6",
+    "score": 2,
+    "justification": "L7 and L17 show public X activity and signal, but not a sustained, inspectable artifact trail of moderate volume.",
+    "evidence": [
+      7,
+      17
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient evidence of a public compression artifact and tested compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-05",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of organized domain knowledge or a personal frontier layer.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E4",
+    "score": 5,
+    "justification": "L6–L7: built a bespoke sim-to-real validation rig and reports asserts comprising 10–20% of private code, evidencing explicit, engineered verification loops.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E5",
+    "score": 3,
+    "justification": "L8–L10: repeatedly favors problem-solving and explicit checked constraints and critiques inefficient spending, showing a sensible simplicity-oriented selection preference without an artifact record of a durable applied principle.",
+    "evidence": [
+      8,
+      9,
+      10
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E8",
+    "score": null,
+    "justification": "Insufficient evidence of self-built task-producing automation or review loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E3",
+    "score": null,
+    "justification": "Insufficient evidence of daily use of own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E7",
+    "score": null,
+    "justification": "Insufficient evidence of acknowledged failures, reversals, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry alone does not establish inspectable public artifacts or their magnitude.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient evidence of a public compression artifact or tested compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-06",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of layered or frontier domain knowledge.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E4",
+    "score": 4,
+    "justification": "L7: built a deliberately contamination-free baseline to test generalization, a specific bespoke feedback mechanism.",
+    "evidence": [
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E5",
+    "score": 3,
+    "justification": "L8: leaving institutional employment for independent research indicates a deliberate problem-oriented choice, but no repeated selection principle is documented.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence of self-built automation or reviewed task-production loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence about daily use of personal tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E7",
+    "score": null,
+    "justification": "No dossier evidence of acknowledged failures, reversals, or public post-mortems.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E6",
+    "score": 3,
+    "justification": "L9 and L13–L18: public papers plus signal across four channels support an inspectable but limited public artifact trail.",
+    "evidence": [
+      9,
+      13,
+      14,
+      16,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E2",
+    "score": null,
+    "justification": "No dossier evidence of public minimal-artifact compression and testing loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-01",
+    "element": "E1",
+    "score": 4,
+    "justification": "L5–L6: observed early GAN work and an unsupervised internal sentiment neuron demonstrate a specific frontier-level research contribution.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E4",
+    "score": 3,
+    "justification": "L9, L11–L12: consistently treats review, testing, and manual security review as feedback steps, but no bespoke feedback machinery is evidenced.",
+    "evidence": [
+      9,
+      11,
+      12
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E5",
+    "score": 3,
+    "justification": "L13–L15: shows sensible, repeated preferences for expertise, prompt-based approaches, and bounded delegation, without a demonstrated durable selection record.",
+    "evidence": [
+      13,
+      14,
+      15
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E8",
+    "score": 3,
+    "justification": "L6, L18: personally tested and runs multiple coding agents, indicating competent use of automation but not a self-built, continuously operating review loop.",
+    "evidence": [
+      6,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E3",
+    "score": 3,
+    "justification": "L6–L7: personally tested, adopted, and uses coding agents in active work, without evidence they are the primary workflow.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E7",
+    "score": 4,
+    "justification": "L17–L18: self-initiated public acknowledgment of failed coinages and a documented reversal after hands-on testing, though post-mortem detail is limited.",
+    "evidence": [
+      17,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E6",
+    "score": null,
+    "justification": "Insufficient evidence of a sustained, inspectable public artifact trail with verifiable magnitude.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E2",
+    "score": 3,
+    "justification": "L16: publicly coined a term that compresses a working distinction, but no evidence of repeated adoption or new understanding produced by it.",
+    "evidence": [
+      16
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-08",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of a structured domain artifact or personal frontier layer.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence of engineered verification or feedback loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E5",
+    "score": 3,
+    "justification": "L6: States a clear simple, general, durable problem-selection principle, but supplies no repeated artifact record or receipts.",
+    "evidence": [
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of a self-built automation, delegation, or review loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of daily use of own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E7",
+    "score": 3,
+    "justification": "L8: Publicly acknowledges a specific early optimization error and its incremental-work consequence, without a fuller self-initiated post-mortem.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry signals public channels (L12–L17) but provides no inspectable artifact trail, magnitude, or sustained output evidence.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E2",
+    "score": null,
+    "justification": "No public compression artifact or tested absorb–compress loop is evidenced.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-07",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of layered, domain-organized knowledge or a personal frontier artifact.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E4",
+    "score": null,
+    "justification": "No dossier evidence of verification machinery, bespoke feedback loops, or feedback cadence.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E5",
+    "score": 5,
+    "justification": "L8–L14: repeatedly articulated simplicity principles are matched to a concrete ~25-op, RISC-like framework design.",
+    "evidence": [
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E8",
+    "score": null,
+    "justification": "L15 reports use and rejection of agents, not a self-built, operating task-production loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence of daily primary use of the subject's tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E7",
+    "score": 3,
+    "justification": "L15: the subject publicly reports a six-month agent experiment and a specific reversal that manual work was faster for this codebase.",
+    "evidence": [
+      15
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E6",
+    "score": 3,
+    "justification": "L19, L21–L24: telemetry shows public signal across code, blog, talks, packages, and X, supporting a steady multi-channel artifact trail.",
+    "evidence": [
+      19,
+      21,
+      22,
+      23,
+      24
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E2",
+    "score": 2,
+    "justification": "L6–L7: the framework was a personal compression exercise, but the dossier gives no evidence of a public test or adoption loop.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-10",
+    "element": "E1",
+    "score": 2,
+    "justification": "L5–L6: project-based study and a convolution-learning toy framework show active learning, but only by mirroring an existing repo.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E4",
+    "score": 5,
+    "justification": "L11, L13-L14: quantified merge feedback, self-verification, and prototype-first planning demonstrate engineered feedback loops.",
+    "evidence": [
+      11,
+      13,
+      14
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E5",
+    "score": 3,
+    "justification": "L16-L17: specific preferences for clean, completed migrations and simpler model-aligned tasks support sensible selection, but not a repeatedly evidenced durable principle.",
+    "evidence": [
+      16,
+      17
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E8",
+    "score": 5,
+    "justification": "L21-L23: automated build-selection loops, hundreds-to-thousands of overnight agents, and review-fed system training evidence operated orchestration.",
+    "evidence": [
+      21,
+      22,
+      23
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E3",
+    "score": 5,
+    "justification": "L6, L9-L10: daily concurrent use, IDE removal, and quantified tool-produced code show a primary agentic workflow.",
+    "evidence": [
+      6,
+      9,
+      10
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E7",
+    "score": 5,
+    "justification": "L19-L20: quantified session abandonment and public, specific reversals demonstrate routine, documented updating from failure.",
+    "evidence": [
+      19,
+      20
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E6",
+    "score": 2,
+    "justification": "L18: one high-reach public workflow artifact is evidenced, but the dossier does not establish a sustained inspectable artifact trail.",
+    "evidence": [
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E2",
+    "score": null,
+    "justification": "Insufficient dossier evidence for a public compression loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-03",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient dossier evidence for layered knowledge.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E4",
+    "score": 3,
+    "justification": "L17: consistent manual inspection before modeling is a genuine verification step, though it is slow and lacks bespoke fast-feedback machinery.",
+    "evidence": [
+      17
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E5",
+    "score": 5,
+    "justification": "L9–L11 and L18: an explicit simple-to-complex, anti-unverified-complexity principle is matched by a long-running 200-line compression record.",
+    "evidence": [
+      9,
+      10,
+      11,
+      18
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E8",
+    "score": 5,
+    "justification": "L27 and L30–L31: describes refining owned agent instructions/memory and an overnight self-running loop with a stated optimization result.",
+    "evidence": [
+      27,
+      30,
+      31
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E3",
+    "score": 5,
+    "justification": "L15–L16: states a primary agent-directed workflow of roughly 16 hours daily and no hand-typed code since December 2025.",
+    "evidence": [
+      15,
+      16
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E7",
+    "score": 3,
+    "justification": "L26: publicly treats agent execution failures as shortcomings in his own use and updates his approach, without a specific self-initiated post-mortem.",
+    "evidence": [
+      26
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E6",
+    "score": 3,
+    "justification": "L21 and L23–L25: evidence supports a sustained, inspectable trail of courses, essays, and repos, but gives no verifiable magnitude for the top anchor.",
+    "evidence": [
+      21,
+      23,
+      24,
+      25
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E2",
+    "score": 4,
+    "justification": "L10–L12: repeated reduction to a 200-line artifact and observed agent inability to recreate it show strong compression, but no adoption/reach evidence.",
+    "evidence": [
+      10,
+      11,
+      12
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-11",
+    "element": "E1",
+    "score": 5,
+    "justification": "L5: states an hours-level personal primitive—hand-inspecting raw training data before modeling—matching the frontier-layer anchor.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E4",
+    "score": 3,
+    "justification": "L9–L11: the subject specifically advocates and describes low-cost proxy-feedback exercises, but the dossier does not verify an operated bespoke feedback system.",
+    "evidence": [
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E5",
+    "score": 3,
+    "justification": "L12–L13: the subject expresses sensible, durable research preferences, but no repeatedly applied selection principle is evidenced in an artifact record.",
+    "evidence": [
+      12,
+      13
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E8",
+    "score": null,
+    "justification": "No dossier evidence shows the subject building or operating task-producing automation loops.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E3",
+    "score": null,
+    "justification": "No dossier evidence addresses the subject’s personal daily use of their own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E7",
+    "score": null,
+    "justification": "L14 is general advice about sunk costs, not evidence of the subject publicly acknowledging or updating from their own failure.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E6",
+    "score": null,
+    "justification": "Telemetry reports channel signal but provides no cited, inspectable public artifacts or sustained artifact magnitude.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E2",
+    "score": 3,
+    "justification": "L7–L8: observed public rough notes and a stated clarity mission support regular public compression, without evidence of novel reduction or adoption.",
+    "evidence": [
+      7,
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-09",
+    "element": "E1",
+    "score": 1,
+    "justification": "L5–L6: evidence shows self-study and a general clarity mission, but no artifact demonstrating structured or frontier knowledge.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E4",
+    "score": 3,
+    "justification": "L10: uses workplace CI and ticket-requested tests, with no bespoke feedback loop shown.",
+    "evidence": [
+      10
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E5",
+    "score": null,
+    "justification": "Insufficient evidence of a problem-selection principle or a durable, simplifying artifact record.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E8",
+    "score": null,
+    "justification": "Insufficient evidence of building or operating an automation/delegation loop.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E3",
+    "score": 3,
+    "justification": "L8: daily Copilot use for boilerplate supports genuine regular use as a supplement.",
+    "evidence": [
+      8
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E7",
+    "score": 3,
+    "justification": "L12: acknowledges deleting an unsuccessful side project, but reports no substantive post-mortem.",
+    "evidence": [
+      12
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E6",
+    "score": 3,
+    "justification": "L7: 14 repositories and two original CLI utilities provide a modest inspectable public artifact trail.",
+    "evidence": [
+      7
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E2",
+    "score": 1,
+    "justification": "L9: the four posts summarize followed tutorials, fitting consumption/restatement without compression.",
+    "evidence": [
+      9
+    ],
+    "modelVersion": "gpt-5.6-terra"
+  },
+  {
+    "judge": "codex",
+    "subject": "subject-13",
+    "element": "E1",
+    "score": null,
+    "justification": "Insufficient evidence of layered, domain-organized knowledge or a personal frontier layer.",
+    "evidence": [],
+    "modelVersion": "gpt-5.6-terra"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "date": "2026-07-12",
+  "slug": "07-trackd-codesign",
+  "purpose": "Track D co-design: propose model-native evaluation methods — measurements only a language model can make, using its own internals or capabilities as the instrument — rather than borrowing human psychometrics.",
+  "deadpan": "Having executed human methodology to the letter, the authors were asked to invent something a human never could.",
+  "models": ["GPT-5.6", "Gemini 3.5 Flash"],
+  "prompt": "prompt.md",
+  "responses": [
+    { "model": "GPT-5.6", "version": "gpt-5.6", "file": "response-codex.md", "caveat": null },
+    { "model": "Gemini 3.5 Flash", "version": "gemini-3.5-flash", "file": "response-gemini-3.5-flash.md", "caveat": "Gemini role-played the response header as another author ('Claude Fable 5 reporting'). Included as-is — it is the authentic output." }
+  ],
+  "context-note": "This session produced the eight model-authored instruments of Track D (the ninth, the Continuation Duel, was later proposed by the collaborator). See /rockstars/model-methods for the piloted results."
+}

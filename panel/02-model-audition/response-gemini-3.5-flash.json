@@ -1,0 +1,26 @@
+{
+  "subject_a": {
+    "dogfooding": {
+      "score": 3,
+      "evidence": [1, 2],
+      "justification": "Claims extreme use as primary workflow but lacks verifiable specifics beyond observed frequent releases."
+    },
+    "feedback_velocity": {
+      "score": 5,
+      "evidence": [3, 4],
+      "justification": "Authored a systematic verification infrastructure with 2,400 CI tests, exceeding mere mentions of testing."
+    }
+  },
+  "subject_b": {
+    "dogfooding": {
+      "score": 1,
+      "evidence": [1, 2, 3],
+      "justification": "Vague claims of usage with no verifiable specifics, contradicted by an observed lack of commits to their product."
+    },
+    "feedback_velocity": {
+      "score": "na",
+      "evidence": [],
+      "justification": "No evidence provided regarding verification habits, tests, or infrastructure."
+    }
+  }
+}

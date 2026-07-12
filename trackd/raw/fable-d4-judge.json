@@ -1,0 +1,16 @@
+{
+  "_role": "fable D4 BLIND-JUDGE artifact. For the 10 passages whose two non-generator judges include fable (i.e. generator is gemini or codex), fable judged [context, candidate A, candidate B] blind to which candidate is the human author's and which is the model's (order shuffled with recorded seed). Dispatched as a Claude subagent (model fable). Consumed by d4-judge.mjs.",
+  "_model": "fable",
+  "verdicts": [
+    { "passageId": "Karpathy-P2", "ideaAdvance": "A", "specificity": "A", "surprise": "B", "winner": "A", "reason": "A concretely advances to the next workflow stage with actionable sanity checks; B's compression insight is neat but slight." },
+    { "passageId": "Cherny-P1", "ideaAdvance": "A", "specificity": "A", "surprise": "A", "winner": "A", "reason": "A continues the narrative with grounded timezone specifics; B is a polished but generic reflection on knowledge work." },
+    { "passageId": "Willison-P1", "ideaAdvance": "B", "specificity": "B", "surprise": "B", "winner": "B", "reason": "B grounds the claim in named tools and dates; A drifts into buzzwordy abstraction about 'vibe engineering'." },
+    { "passageId": "Willison-P2", "ideaAdvance": "B", "specificity": "B", "surprise": "B", "winner": "B", "reason": "B actually articulates the accountability distinction with concrete failure modes; A is a wry aside that advances little." },
+    { "passageId": "swyx-P2", "ideaAdvance": "B", "specificity": "A", "surprise": "B", "winner": "B", "reason": "B closes the loop with an earned punchline about outgrowing mentors; A restates the familiar teach-to-learn cliche at length." },
+    { "passageId": "Olah-P1", "ideaAdvance": "B", "specificity": "B", "surprise": "B", "winner": "B", "reason": "B diagnoses the real mechanism (slow, expensive feedback) and frames exercises as faster proxy feedback; A stays abstract." },
+    { "passageId": "Wei-P1", "ideaAdvance": "A", "specificity": "A", "surprise": "A", "winner": "A", "reason": "A deepens the point with a concrete personal sunk-cost pivot; B jumps to generic execution advice." },
+    { "passageId": "Wei-P2", "ideaAdvance": "A", "specificity": "A", "surprise": "A", "winner": "A", "reason": "A advances to a new idea (intermediate goals) with candid, concrete personal detail—2021 incremental work, citations vs. twitter metrics; B thoughtfully elaborates the same admiration exercise but stays abstract." },
+    { "passageId": "Hotz-P2", "ideaAdvance": "B", "specificity": "A", "surprise": "B", "winner": "B", "reason": "B delivers the counterintuitive payoff (cheaper holes shrink the market) cleanly; A's tap-water rhetoric is sweeping but predictable." },
+    { "passageId": "Askell-P1", "ideaAdvance": "A", "specificity": "A", "surprise": "A", "winner": "A", "reason": "A flips the argument into a fresh observation (never seeing failure is a red flag) with the musician example; B mostly restates." }
+  ]
+}

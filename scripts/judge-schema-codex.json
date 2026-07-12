@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "scores": {
+      "type": "object",
+      "properties": {
+        "E1": {
+          "$ref": "#/definitions/cell"
+        },
+        "E2": {
+          "$ref": "#/definitions/cell"
+        },
+        "E3": {
+          "$ref": "#/definitions/cell"
+        },
+        "E4": {
+          "$ref": "#/definitions/cell"
+        },
+        "E5": {
+          "$ref": "#/definitions/cell"
+        },
+        "E6": {
+          "$ref": "#/definitions/cell"
+        },
+        "E7": {
+          "$ref": "#/definitions/cell"
+        },
+        "E8": {
+          "$ref": "#/definitions/cell"
+        }
+      },
+      "required": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scores"
+  ],
+  "definitions": {
+    "cell": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "justification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "evidence",
+        "justification"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

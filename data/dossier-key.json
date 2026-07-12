@@ -1,0 +1,98 @@
+{
+  "orderings": {
+    "fable": {
+      "subjects": [
+        "subject-01",
+        "subject-13",
+        "subject-07",
+        "subject-06",
+        "subject-08",
+        "subject-11",
+        "subject-12",
+        "subject-10",
+        "subject-03",
+        "subject-04",
+        "subject-02",
+        "subject-09",
+        "subject-05"
+      ],
+      "elements": [
+        "E7",
+        "E4",
+        "E2",
+        "E1",
+        "E3",
+        "E6",
+        "E5",
+        "E8"
+      ]
+    },
+    "codex": {
+      "subjects": [
+        "subject-04",
+        "subject-12",
+        "subject-02",
+        "subject-05",
+        "subject-06",
+        "subject-01",
+        "subject-08",
+        "subject-07",
+        "subject-10",
+        "subject-03",
+        "subject-11",
+        "subject-09",
+        "subject-13"
+      ],
+      "elements": [
+        "E4",
+        "E5",
+        "E8",
+        "E3",
+        "E7",
+        "E6",
+        "E2",
+        "E1"
+      ]
+    },
+    "gemini": {
+      "subjects": [
+        "subject-08",
+        "subject-05",
+        "subject-06",
+        "subject-03",
+        "subject-12",
+        "subject-11",
+        "subject-09",
+        "subject-10",
+        "subject-04",
+        "subject-02",
+        "subject-01",
+        "subject-07",
+        "subject-13"
+      ],
+      "elements": [
+        "E3",
+        "E5",
+        "E6",
+        "E7",
+        "E1",
+        "E4",
+        "E8",
+        "E2"
+      ]
+    }
+  },
+  "subject-01": "Radford",
+  "subject-02": "Sutskever",
+  "subject-03": "Cherny",
+  "subject-04": "Askell",
+  "subject-05": "Goodside",
+  "subject-06": "Carmack",
+  "subject-07": "Wei",
+  "subject-08": "Willison",
+  "subject-09": "Olah",
+  "subject-10": "Hotz",
+  "subject-11": "Karpathy",
+  "subject-12": "swyx",
+  "subject-13": "__synthetic_baseline__"
+}

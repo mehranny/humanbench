@@ -1,0 +1,30 @@
+{
+  "Karpathy": {
+    "raw": 22791,
+    "provenance": "pypi:micrograd=22791/mo",
+    "capturedAt": "2026-07-11"
+  },
+  "Cherny": {
+    "raw": 11864293,
+    "provenance": "npm:json-schema-to-typescript=11864293/mo",
+    "capturedAt": "2026-07-11"
+  },
+  "Willison": {
+    "raw": 1454826,
+    "provenance": "pypi:datasette=152621/mo, pypi:llm=325519/mo, pypi:sqlite-utils=976686/mo",
+    "capturedAt": "2026-07-11"
+  },
+  "swyx": null,
+  "Olah": null,
+  "Wei": null,
+  "Goodside": null,
+  "Hotz": {
+    "raw": 91055,
+    "provenance": "pypi:tinygrad=91055/mo",
+    "capturedAt": "2026-07-11"
+  },
+  "Carmack": null,
+  "Sutskever": null,
+  "Askell": null,
+  "Radford": null
+}

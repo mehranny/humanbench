@@ -1,0 +1,1608 @@
+{
+  "generatedAt": "2026-07-12",
+  "accessed": "2026-07-11",
+  "counts": {
+    "primary": 61,
+    "api": 5,
+    "corpus": 4,
+    "literature": 10,
+    "total": 80,
+    "inventorySubjects": 12,
+    "inventoryChannels": 78
+  },
+  "references": [
+    {
+      "id": "R1",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "karpathy.ai",
+      "url": "https://karpathy.ai",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E2-02",
+        "karpathy-E6-06"
+      ]
+    },
+    {
+      "id": "R2",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "karpathy.ai",
+      "url": "https://karpathy.ai/",
+      "date": "2024",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E6-03"
+      ]
+    },
+    {
+      "id": "R3",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "karpathy.github.io",
+      "url": "http://karpathy.github.io/2016/09/07/phd/",
+      "date": "2016-09-07",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E2-05"
+      ]
+    },
+    {
+      "id": "R4",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "karpathy.github.io",
+      "url": "https://karpathy.github.io/2019/04/25/recipe/",
+      "date": "2019-04-25",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E1-01",
+        "karpathy-E1-03",
+        "karpathy-E4-01",
+        "karpathy-E5-01"
+      ]
+    },
+    {
+      "id": "R5",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "karpathy.medium.com",
+      "url": "https://karpathy.medium.com/software-2-0-a64152b37c35",
+      "date": "2017-11-11",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E6-05"
+      ]
+    },
+    {
+      "id": "R6",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "note.com",
+      "url": "https://note.com/allay0224/n/n5f228e4b709e?hl=en",
+      "date": "2026-03",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E3-02",
+        "karpathy-E7-01",
+        "karpathy-E8-01",
+        "karpathy-E8-02",
+        "karpathy-E8-03",
+        "karpathy-E8-04"
+      ]
+    },
+    {
+      "id": "R7",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "teslarati.com",
+      "url": "https://www.teslarati.com/andrej-karpathy-tesla-lex-fridman/",
+      "date": "2022-10-30",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E1-04"
+      ]
+    },
+    {
+      "id": "R8",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "world.hey.com",
+      "url": "https://world.hey.com/sandropa/andrej-karpathy-on-the-future-of-education-0212a570",
+      "date": "2026-03-22",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E2-01",
+        "karpathy-E2-03",
+        "karpathy-E2-04",
+        "karpathy-E6-01",
+        "karpathy-E6-02",
+        "karpathy-E6-04"
+      ]
+    },
+    {
+      "id": "R9",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "x.com",
+      "url": "https://x.com/karpathy/status/1930003172246073412",
+      "date": "2025-06-03",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E3-01"
+      ]
+    },
+    {
+      "id": "R10",
+      "type": "primary",
+      "subject": "Karpathy",
+      "label": "youtube.com",
+      "url": "https://www.youtube.com/watch?v=EV7WhVT270Q",
+      "date": "2026-02-19",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "karpathy-E1-02"
+      ]
+    },
+    {
+      "id": "R11",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "howborisusesclaudecode.com",
+      "url": "https://howborisusesclaudecode.com",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E4-03"
+      ]
+    },
+    {
+      "id": "R12",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "infoq.com",
+      "url": "https://www.infoq.com/news/2026/01/claude-code-creator-workflow/",
+      "date": "2026-01-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E3-01",
+        "cherny-E7-01"
+      ]
+    },
+    {
+      "id": "R13",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "karozieminski.substack.com",
+      "url": "https://karozieminski.substack.com/p/boris-cherny-claude-code-workflow",
+      "date": "2026-01-02",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E3-02",
+        "cherny-E8-03"
+      ]
+    },
+    {
+      "id": "R14",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "mejba.me",
+      "url": "https://www.mejba.me/blog/boris-cherny-claude-code-workflow",
+      "date": "2026-01-02",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E6-01"
+      ]
+    },
+    {
+      "id": "R15",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "newsletter.pragmaticengineer.com",
+      "url": "https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny",
+      "date": "2026-03-04",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E4-04",
+        "cherny-E5-01"
+      ]
+    },
+    {
+      "id": "R16",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "podcasts.apple.com",
+      "url": "https://podcasts.apple.com/us/podcast/anthropics-boris-cherny-codings-printing-press-moment/id1750736528?i=1000766203785",
+      "date": "2026-05-05",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E3-04"
+      ]
+    },
+    {
+      "id": "R17",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "podcasts.apple.com",
+      "url": "https://podcasts.apple.com/us/podcast/building-claude-code-with-boris-cherny/id1769051199?i=1000753093675",
+      "date": "2026-03-04",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E3-03"
+      ]
+    },
+    {
+      "id": "R18",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "workos.com",
+      "url": "https://workos.com/blog/boris-cherny-claude-code-acquired-interview-takeaways",
+      "date": "2026-06-02",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E3-05",
+        "cherny-E3-06",
+        "cherny-E4-01",
+        "cherny-E5-03",
+        "cherny-E7-02",
+        "cherny-E8-01",
+        "cherny-E8-04"
+      ]
+    },
+    {
+      "id": "R19",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "youtube.com",
+      "url": "https://www.youtube.com/watch?v=PQU9o_5rHC4",
+      "date": "2026-02-19",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E5-02"
+      ]
+    },
+    {
+      "id": "R20",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "youtube.com",
+      "url": "https://www.youtube.com/watch?v=Z47vatpsGPI",
+      "date": "2026-02-19",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E4-02"
+      ]
+    },
+    {
+      "id": "R21",
+      "type": "primary",
+      "subject": "Cherny",
+      "label": "youtube.com",
+      "url": "https://www.youtube.com/watch?v=Z6IT4gjrcPE",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E8-02"
+      ]
+    },
+    {
+      "id": "R22",
+      "type": "primary",
+      "subject": "Willison",
+      "label": "heavybit.com",
+      "url": "https://www.heavybit.com/library/podcasts/high-leverage/ep-9-the-ai-coding-paradigm-shift-with-simon-willison",
+      "date": "2026-05-06",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "willison-E3-01",
+        "willison-E3-03",
+        "willison-E4-02",
+        "willison-E4-03",
+        "willison-E5-03"
+      ]
+    },
+    {
+      "id": "R23",
+      "type": "primary",
+      "subject": "Willison",
+      "label": "podcasts.apple.com",
+      "url": "https://podcasts.apple.com/us/podcast/ai-tools-for-software-engineers-but-without-the-hype/id1769051199?i=1000670664994&l=ar",
+      "date": "2024-09-11",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "willison-E5-02"
+      ]
+    },
+    {
+      "id": "R24",
+      "type": "primary",
+      "subject": "Willison",
+      "label": "simonwillison.net",
+      "url": "https://simonwillison.net",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "willison-E4-01"
+      ]
+    },
+    {
+      "id": "R25",
+      "type": "primary",
+      "subject": "Willison",
+      "label": "simonwillison.net",
+      "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+      "date": "2025-10-07",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "willison-E3-02",
+        "willison-E5-01",
+        "willison-E6-01",
+        "willison-E7-01",
+        "willison-E7-02"
+      ]
+    },
+    {
+      "id": "R26",
+      "type": "primary",
+      "subject": "Olah",
+      "label": "colah.github.io",
+      "url": "http://colah.github.io/notes/taste/",
+      "date": "2021-01-09",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "olah-E2-01",
+        "olah-E4-01",
+        "olah-E4-03",
+        "olah-E5-01",
+        "olah-E7-01"
+      ]
+    },
+    {
+      "id": "R27",
+      "type": "primary",
+      "subject": "Olah",
+      "label": "colah.github.io",
+      "url": "https://colah.github.io/cv.pdf",
+      "date": "2019-03-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "olah-E2-02"
+      ]
+    },
+    {
+      "id": "R28",
+      "type": "primary",
+      "subject": "Olah",
+      "label": "colah.github.io",
+      "url": "https://colah.github.io/notes/taste",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "olah-E4-02"
+      ]
+    },
+    {
+      "id": "R29",
+      "type": "primary",
+      "subject": "Olah",
+      "label": "distill.pub",
+      "url": "https://distill.pub/2020/circuits/zoom-in/",
+      "date": "2020-03-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "olah-E5-02"
+      ]
+    },
+    {
+      "id": "R30",
+      "type": "primary",
+      "subject": "Olah",
+      "label": "grokipedia.com",
+      "url": "https://grokipedia.com/page/Chris_Olah",
+      "date": "2026-06-18",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "olah-E1-01"
+      ]
+    },
+    {
+      "id": "R31",
+      "type": "primary",
+      "subject": "Wei",
+      "label": "eu.36kr.com",
+      "url": "https://eu.36kr.com/en/p/3383937403485193",
+      "date": "2025-07-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "wei-E4-01"
+      ]
+    },
+    {
+      "id": "R32",
+      "type": "primary",
+      "subject": "Wei",
+      "label": "jasonwei.net",
+      "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "wei-E1-01",
+        "wei-E5-01",
+        "wei-E6-01",
+        "wei-E7-01"
+      ]
+    },
+    {
+      "id": "R33",
+      "type": "primary",
+      "subject": "swyx",
+      "label": "freecodecamp.org",
+      "url": "https://www.freecodecamp.org/news/the-three-paths-ai-could-take-from-here-shawn-wang-swyx-interview-podcast-208/",
+      "date": "2026-02-20",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "swyx-E1-01"
+      ]
+    },
+    {
+      "id": "R34",
+      "type": "primary",
+      "subject": "swyx",
+      "label": "swyx.io",
+      "url": "https://swyx.io",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "swyx-E7-02"
+      ]
+    },
+    {
+      "id": "R35",
+      "type": "primary",
+      "subject": "swyx",
+      "label": "swyx.io",
+      "url": "https://swyx.io/learn-in-public",
+      "date": "2018-06-19",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "swyx-E1-02",
+        "swyx-E2-01",
+        "swyx-E6-01",
+        "swyx-E6-02",
+        "swyx-E7-01"
+      ]
+    },
+    {
+      "id": "R36",
+      "type": "primary",
+      "subject": "Carmack",
+      "label": "dallasinnovates.com",
+      "url": "https://dallasinnovates.com/exclusive-qa-john-carmacks-different-path-to-artificial-general-intelligence/",
+      "date": "2023-02-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "carmack-E5-03"
+      ]
+    },
+    {
+      "id": "R37",
+      "type": "primary",
+      "subject": "Carmack",
+      "label": "dmagazine.com",
+      "url": "https://www.dmagazine.com/business-economy/2025/11/conversation-with-john-carmack-keen-technologies/",
+      "date": "2025-11-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "carmack-E4-01"
+      ]
+    },
+    {
+      "id": "R38",
+      "type": "primary",
+      "subject": "Carmack",
+      "label": "glasp.co",
+      "url": "https://glasp.co/youtube/I845O57ZSy4",
+      "date": "2022-08-04",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "carmack-E1-01"
+      ]
+    },
+    {
+      "id": "R39",
+      "type": "primary",
+      "subject": "Carmack",
+      "label": "groups.google.com",
+      "url": "https://groups.google.com/g/eiffel-users/c/6uLfYUlqyXA",
+      "date": "2022-08-04",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "carmack-E4-02",
+        "carmack-E5-02"
+      ]
+    },
+    {
+      "id": "R40",
+      "type": "primary",
+      "subject": "Carmack",
+      "label": "reddit.com",
+      "url": "https://www.reddit.com/r/cscareerquestions/comments/1b6o79a/john_carmack_agrees_with_jensen_huangs_statement/",
+      "date": "2024-03-04",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "carmack-E5-01"
+      ]
+    },
+    {
+      "id": "R41",
+      "type": "primary",
+      "subject": "Carmack",
+      "label": "startuparchive.org",
+      "url": "https://www.startuparchive.org/p/john-carmack-the-code-for-agi-could-conceivably-be-written-by-one-individual",
+      "date": "2022-08-04",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "carmack-E5-04"
+      ]
+    },
+    {
+      "id": "R42",
+      "type": "primary",
+      "subject": "Carmack",
+      "label": "webpronews.com",
+      "url": "https://www.webpronews.com/john-carmacks-blunt-verdict-on-ai-progress-we-are-not-on-the-brink-of-agi/",
+      "date": "2026-03-14",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "carmack-E7-01"
+      ]
+    },
+    {
+      "id": "R43",
+      "type": "primary",
+      "subject": "Hotz",
+      "label": "antoinebuteau.com",
+      "url": "https://www.antoinebuteau.com/lessons-from-george-hotz/",
+      "date": "2024-06-17",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "hotz-E5-04",
+        "hotz-E5-05",
+        "hotz-E5-06"
+      ]
+    },
+    {
+      "id": "R44",
+      "type": "primary",
+      "subject": "Hotz",
+      "label": "geohot.spicytakes.org",
+      "url": "https://geohot.spicytakes.org/",
+      "date": "2026-07-10",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "hotz-E7-01"
+      ]
+    },
+    {
+      "id": "R45",
+      "type": "primary",
+      "subject": "Hotz",
+      "label": "latent.space",
+      "url": "https://www.latent.space/p/geohot",
+      "date": "2023-08-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "hotz-E5-03"
+      ]
+    },
+    {
+      "id": "R46",
+      "type": "primary",
+      "subject": "Hotz",
+      "label": "lexfridman.com",
+      "url": "https://lexfridman.com/george-hotz-3-transcript/",
+      "date": "2023-06-29",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "hotz-E1-02",
+        "hotz-E5-01",
+        "hotz-E5-02"
+      ]
+    },
+    {
+      "id": "R47",
+      "type": "primary",
+      "subject": "Hotz",
+      "label": "reddit.com",
+      "url": "https://www.reddit.com/r/SelfDrivingCars/comments/1hzbg8n/comma_ai_shuns_big_oems_ces_2025_geohot_interview/",
+      "date": "2025-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "hotz-E1-01"
+      ]
+    },
+    {
+      "id": "R48",
+      "type": "primary",
+      "subject": "Goodside",
+      "label": "cognitiverevolution.ai",
+      "url": "https://www.cognitiverevolution.ai/from-poetry-to-programming-the-evolution-of-prompt-engineering-with-riley-goodside-of-scale-ai/",
+      "date": "2024-01-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "goodside-E6-01"
+      ]
+    },
+    {
+      "id": "R49",
+      "type": "primary",
+      "subject": "Goodside",
+      "label": "interconnects.ai",
+      "url": "https://www.interconnects.ai/p/riley-goodside-on-science-of-prompting",
+      "date": "2024-10-01",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "goodside-E3-01",
+        "goodside-E4-01",
+        "goodside-E8-01"
+      ]
+    },
+    {
+      "id": "R50",
+      "type": "primary",
+      "subject": "Sutskever",
+      "label": "dwarkesh.com",
+      "url": "https://www.dwarkesh.com/p/ilya-sutskever-2",
+      "date": "2025-11-25",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "sutskever-E1-01",
+        "sutskever-E5-03"
+      ]
+    },
+    {
+      "id": "R51",
+      "type": "primary",
+      "subject": "Sutskever",
+      "label": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Ilya_Sutskever",
+      "date": "2024-06-19",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "sutskever-E5-02"
+      ]
+    },
+    {
+      "id": "R52",
+      "type": "primary",
+      "subject": "Sutskever",
+      "label": "etcjournal.com",
+      "url": "https://etcjournal.com/2025/08/09/ilya-sutskever-says-ais-future-impact-will-be-unprecedented/",
+      "date": "2025-06-08",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "sutskever-E3-01"
+      ]
+    },
+    {
+      "id": "R53",
+      "type": "primary",
+      "subject": "Sutskever",
+      "label": "llm-utils.org",
+      "url": "https://llm-utils.org/OpenAI+Interviews/Ilya+Sutskever+interviewed+on+Eye+on+AI+-+Transcript+(Mar+15%2C+2023)",
+      "date": "2023-03-15",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "sutskever-E2-01",
+        "sutskever-E5-01"
+      ]
+    },
+    {
+      "id": "R54",
+      "type": "primary",
+      "subject": "Askell",
+      "label": "dailynous.com",
+      "url": "https://dailynous.com/2025/05/28/philosophers-and-anthropics-claude/",
+      "date": "2025-05-28",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "askell-E3-02",
+        "askell-E5-02"
+      ]
+    },
+    {
+      "id": "R55",
+      "type": "primary",
+      "subject": "Askell",
+      "label": "simonwillison.net",
+      "url": "https://simonwillison.net/tags/amanda-askell/",
+      "date": "2024-08-26",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "askell-E3-01",
+        "askell-E4-02"
+      ]
+    },
+    {
+      "id": "R56",
+      "type": "primary",
+      "subject": "Askell",
+      "label": "youtube.com",
+      "url": "https://www.youtube.com/watch?v=6v15PyTfu4U",
+      "date": "2026-01-23",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "askell-E4-01"
+      ]
+    },
+    {
+      "id": "R57",
+      "type": "primary",
+      "subject": "Askell",
+      "label": "youtube.com",
+      "url": "https://www.youtube.com/watch?v=vBn7vvXvC9E",
+      "date": "2026-01-23",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "askell-E5-01"
+      ]
+    },
+    {
+      "id": "R58",
+      "type": "primary",
+      "subject": "Radford",
+      "label": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Alec_Radford",
+      "date": "2026-06-18",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "radford-E1-01",
+        "radford-E1-02"
+      ]
+    },
+    {
+      "id": "R59",
+      "type": "primary",
+      "subject": "Radford",
+      "label": "followin.io",
+      "url": "https://followin.io/en/feed/15185150",
+      "date": "2024-12-20",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "radford-E6-01"
+      ]
+    },
+    {
+      "id": "R60",
+      "type": "primary",
+      "subject": "Radford",
+      "label": "reddit.com",
+      "url": "https://www.reddit.com/r/accelerate/comments/1sxmjeq/new_research_from_alec_radford_key_openai/",
+      "date": "2026-04-28",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "radford-E4-01"
+      ]
+    },
+    {
+      "id": "R61",
+      "type": "primary",
+      "subject": "Radford",
+      "label": "theinformation.com",
+      "url": "https://www.theinformation.com/briefings/senior-openai-researcher-radford-departs",
+      "date": "2024-12-19",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "radford-E5-01"
+      ]
+    },
+    {
+      "id": "R62",
+      "type": "api",
+      "label": "GitHub REST API",
+      "url": "https://api.github.com/",
+      "captured": "Public repository count, cumulative stars (top 100 repos by push), and account age per subject — the code channel.",
+      "channel": "code",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R63",
+      "type": "api",
+      "label": "OpenAlex API",
+      "url": "https://api.openalex.org/",
+      "captured": "Works and fractional (1/n-authors) citation counts per subject author id — the papers channel.",
+      "channel": "papers",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R64",
+      "type": "api",
+      "label": "PyPI Stats API",
+      "url": "https://pypistats.org/",
+      "captured": "Last-month download counts for each subject's flagship PyPI package — the packages channel (Python).",
+      "channel": "packages",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R65",
+      "type": "api",
+      "label": "npm Registry Downloads API",
+      "url": "https://api.npmjs.org/",
+      "captured": "Last-month download counts for each subject's flagship npm package — the packages channel (JS).",
+      "channel": "packages",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R66",
+      "type": "api",
+      "label": "Return YouTube Dislike API",
+      "url": "https://returnyoutubedislikeapi.com/",
+      "captured": "View and engagement counts used to corroborate the talks channel's lecture/interview view estimates.",
+      "channel": "talks",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R67",
+      "type": "corpus",
+      "label": "Research pass 1 — Elite AI Engineer Work Patterns",
+      "ref": "repo:docs/rockstars/Elite AI Engineer Work Patterns.md",
+      "description": "First research pass: a narrative synthesis of 2023–2026 elite work patterns (agentic orchestration, dogfooding, feedback loops). A raw research input, not a source of record.",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R68",
+      "type": "corpus",
+      "label": "Research pass 2 — Elite AI Builder Patterns & Institutional Scouting Criteria",
+      "ref": "repo:docs/rockstars/compass_artifact_wf-d280032f-f1be-53f2-a9b2-eef36199d08a_text_markdown.md",
+      "description": "Second research pass: hypothesis-tested findings (H1–H6) on builder patterns and how the labs scout. A raw research input.",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R69",
+      "type": "corpus",
+      "label": "Research pass 3 — Literature Review Findings",
+      "ref": "repo:docs/rockstars/deep-research-report (1).md",
+      "description": "Third research pass: the scientific-literature table (Macnamara, Ericsson, Chi, NRC, Simonton, Nichols, et al.) the element definitions draw on. Provenance for the Scientific literature section below.",
+      "accessed": "2026-07-11",
+      "citedBy": []
+    },
+    {
+      "id": "R70",
+      "type": "corpus",
+      "label": "Adversarial merge — The AI Rock Star Index (v1)",
+      "ref": "repo:docs/rockstars/merge.md",
+      "description": "The three passes merged and adversarially verified into the published index. This is the only corpus document claims.json cites directly (repo: refs).",
+      "accessed": "2026-07-11",
+      "citedBy": [
+        "cherny-E4-05",
+        "hotz-E2-01",
+        "hotz-E5-07",
+        "karpathy-E2-06",
+        "karpathy-E3-03",
+        "karpathy-E6-07",
+        "karpathy-E8-05",
+        "olah-E1-02",
+        "radford-E6-02",
+        "sutskever-E1-02",
+        "willison-E3-04",
+        "willison-E4-04"
+      ]
+    },
+    {
+      "id": "R71",
+      "type": "literature",
+      "citation": "Chi, M. T. H., Feltovich, P. J., & Glaser, R. (1982). Categorization and representation of physics problems by experts and novices. Cognitive Science, 5(2), 121–152.",
+      "element": "E1",
+      "note": "Experts perceive domain patterns and chunks novices cannot.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R72",
+      "type": "literature",
+      "citation": "National Research Council. (2000). How People Learn: Brain, Mind, Experience, and School (Expanded ed.). National Academies Press.",
+      "element": "E1/E3",
+      "note": "Expertise is organized around meaningful patterns built from massive domain exposure.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R73",
+      "type": "literature",
+      "citation": "Fiorella, L., & Mayer, R. E. (2013). The relative benefits of learning by teaching and teaching expectancy. Contemporary Educational Psychology, 38(4), 281–288.",
+      "element": "E2",
+      "note": "The teaching effect — producing an explanation is a powerful encoding.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R74",
+      "type": "literature",
+      "citation": "Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.",
+      "element": "E2",
+      "note": "Retrieval practice beats restudy for long-term retention.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R75",
+      "type": "literature",
+      "citation": "Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. Psychological Review, 100(3), 363–406.",
+      "element": "E4",
+      "note": "Practice without feedback does not build skill.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R76",
+      "type": "literature",
+      "citation": "Simonton, D. K. (1997). Creative productivity: A predictive and explanatory model of career trajectories and landmarks. Psychological Review, 104(1), 66–89.",
+      "element": "E5",
+      "note": "Creators cannot forecast which works will land; selection is quasi-blind.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R77",
+      "type": "literature",
+      "citation": "Simonton, D. K. (1996). Creative expertise: A life-span developmental perspective. In K. A. Ericsson (Ed.), The Road to Excellence (pp. 227–253). Erlbaum.",
+      "element": "E6",
+      "note": "The equal-odds rule — quantity yields quality.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R78",
+      "type": "literature",
+      "citation": "Jung, R. E., et al. (2015). Quantity yields quality: The equal-odds rule in creative production. Frontiers in Psychology, 6.",
+      "element": "E6",
+      "note": "Corroborates the equal-odds relationship between output volume and hits.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R79",
+      "type": "literature",
+      "citation": "Nichols, W. R. (2019). The end of programmer productivity myths: within-individual variation in a PSP study of 494 programmers. IEEE Software, 36(1).",
+      "element": "E7/E8",
+      "note": "About half of productivity variance is within-person day-to-day noise; the environment out-produces the individual.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    },
+    {
+      "id": "R80",
+      "type": "literature",
+      "citation": "Macnamara, B. N., Hambrick, D. Z., & Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. Psychological Science, 25(8), 1608–1618.",
+      "element": "PRACTICE",
+      "note": "Deliberate practice explains 26% (games) down to <1% (professions) of performance variance — the source for the PRACTICE figures.",
+      "provenance": "repo:docs/rockstars/deep-research-report (1).md",
+      "accessed": null,
+      "citedBy": []
+    }
+  ],
+  "inventory": [
+    {
+      "subject": "Karpathy",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/karpathy",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/karpathy: 63 repos, 476910 stars (top 100 by push), since 2010"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": "https://openalex.org/A5009290031",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.openalex.org author A5009290031: 26 works, fractional (1/n-authors) citations"
+        },
+        {
+          "channel": "Semantic Scholar (papers)",
+          "url": "https://www.semanticscholar.org/author/2354728",
+          "captured": "2026-07-11",
+          "tier": "cross-index",
+          "note": "Semantic Scholar author page — secondary citation index; totals measured via OpenAlex."
+        },
+        {
+          "channel": "Blog",
+          "url": "https://karpathy.github.io",
+          "captured": "2026-07-11",
+          "tier": "manual count",
+          "note": "github.com/karpathy/karpathy.github.io/tree/master/_posts: 28 files spanning 2011-2026 (microgpt); plus ~10-15 posts on karpathy.medium.com (2018-2020); captured 2026-07-11"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "Sum of top ~20 lecture/talk videos on YouTube @AndrejKarpathy (~1.5M subs per SocialBlade 2026) + Stanford CS231n lectures ('Let's build GPT', 'Intro to LLMs', 'Deep Dive into LLMs', 'State of GPT', Zero to Hero series, 'Let's reproduce GPT-2'); order-of-magnitude estimate from public per-video ranges (hundreds of thousands to multi-million); captured 2026-07-11"
+        },
+        {
+          "channel": "PyPI (packages)",
+          "url": "https://pypi.org/project/micrograd/",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "pypi:micrograd — 22,791 downloads/last month"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/karpathy",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "web search snippet x.com/karpathy follower count 3.3M; matches scout; 2026-07-11"
+        }
+      ]
+    },
+    {
+      "subject": "Cherny",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/bcherny",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/bcherny: 271 repos, 7788 stars (top 100 by push), since 2012"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Blog",
+          "url": "https://borischerny.com",
+          "captured": "2026-07-11",
+          "tier": "manual count",
+          "note": "borischerny.com homepage listing: 17 posts Nov 2012 - Jun 2024; captured 2026-07-11"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "No formal conference talks; cumulative views of ~8 podcast/interview appearances (Lenny's Podcast 'Coding Is Solved', Big Technology, The Lightcone 'Inside Claude Code', etc.); rough order-of-magnitude, low confidence; captured 2026-07-11"
+        },
+        {
+          "channel": "npm (packages)",
+          "url": "https://www.npmjs.com/package/json-schema-to-typescript",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "npm:json-schema-to-typescript — 11,864,293 downloads/last month"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/bcherny",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "web search snippet x.com/bcherny 250.9K; matches scout; 2026-07-11"
+        }
+      ]
+    },
+    {
+      "subject": "Willison",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/simonw",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/simonw: 973 repos, 40582 stars (top 100 by push), since 2008"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Blog",
+          "url": "https://simonwillison.net",
+          "captured": "2026-07-11",
+          "tier": "manual count",
+          "note": "datasette.simonwillison.net/simonwillisonblog table counts: blog_entry 3,315 + blogmark 8,397 + quotation 1,417 + note 145 + beat 3,460 + til 579 = ~17,313 items since 2002; captured 2026-07-11"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "Spot-checked YouTube talk views (PyCon 2024 keynote 3.6K in Aug 2024, DjangoCon 2024, Pragmatic Summit, ~20 talks low-thousands each); order-of-magnitude sum; captured 2026-07-11"
+        },
+        {
+          "channel": "PyPI (packages)",
+          "url": "https://pypi.org/project/datasette/",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "pypi:datasette — 152,621 downloads/last month"
+        },
+        {
+          "channel": "PyPI (packages)",
+          "url": "https://pypi.org/project/llm/",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "pypi:llm — 325,519 downloads/last month"
+        },
+        {
+          "channel": "PyPI (packages)",
+          "url": "https://pypi.org/project/sqlite-utils/",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "pypi:sqlite-utils — 976,686 downloads/last month"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/simonw",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "web search snippet x.com/simonw 189.8K; matches scout; 2026-07-11"
+        }
+      ]
+    },
+    {
+      "subject": "Olah",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/colah",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/colah: 52 repos, 1734 stars (top 100 by push), since 2009"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": "https://openalex.org/A5027253674",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.openalex.org author A5027253674: 11 works, fractional (1/n-authors) citations"
+        },
+        {
+          "channel": "Semantic Scholar (papers)",
+          "url": "https://www.semanticscholar.org/author/2287268442",
+          "captured": "2026-07-11",
+          "tier": "cross-index",
+          "note": "Semantic Scholar author page — secondary citation index; totals measured via OpenAlex."
+        },
+        {
+          "channel": "Blog",
+          "url": "https://colah.github.io",
+          "captured": "2026-07-11",
+          "tier": "manual count",
+          "note": "colah.github.io/archive.html fetched and enumerated: 10 posts listed; captured 2026-07-11. Note: does not include Distill.pub/Transformer Circuits articles, a separate outlet."
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "Order-of-magnitude sum of ~10-15 identifiable Olah talk/interview videos (Lex clip, 80,000 Hours #107 + clips, FAR.AI talk, SlidesLive NeurIPS talk); per-video counts not directly retrievable; magnitude estimate; captured 2026-07-11"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/ch402",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "Web search snippet: 'Chris Olah (@ch402) has 149K followers according to his X profile'; captured 2026-07-11"
+        }
+      ]
+    },
+    {
+      "subject": "Wei",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/jasonwei20",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/jasonwei20: 37 repos, 1777 stars (top 100 by push), since 2017"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": "https://openalex.org/A5078446912",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.openalex.org author A5078446912: 46 works, fractional (1/n-authors) citations"
+        },
+        {
+          "channel": "Semantic Scholar (papers)",
+          "url": "https://www.semanticscholar.org/author/119640649",
+          "captured": "2026-07-11",
+          "tier": "cross-index",
+          "note": "Semantic Scholar author page — secondary citation index; totals measured via OpenAlex."
+        },
+        {
+          "channel": "Blog",
+          "url": "https://www.jasonwei.net",
+          "captured": "2026-07-11",
+          "tier": "manual count",
+          "note": "jasonwei.net/blog fetched and enumerated 11-12 distinct posts; captured 2026-07-11"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "Order-of-magnitude estimate from Stanford CS25 Wei/Chung lecture plus other appearances, anchored against CS25 max episode ~500K views; captured 2026-07-11"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/_jasonwei",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "Web search snippet: 'Jason Wei (@_jasonwei) has 97.9K followers on X'; captured 2026-07-11"
+        }
+      ]
+    },
+    {
+      "subject": "swyx",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/swyxio",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/swyxio: 726 repos, 20625 stars (top 100 by push), since 2014"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Blog",
+          "url": "https://www.swyx.io",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "swyx.io/ideas page header text states '630 essays, snippets, tutorials, podcasts, talks, and notes'; fetched 2026-07-11"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "Order-of-magnitude sum of ~20 top swyx conference talks/podcast appearances (React Summit US 2023 'The Rise of the AI Engineer', AI Engineer Summit/World's Fair keynotes, Latent Space podcast episodes, CascadiaJS closing keynote) found via YouTube/Google search; AI Engineer's own YouTube channel cited ~10M cumulative views across all content, swyx's individual talks a fraction; captured 2026-07-11"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/swyx",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "Web search snippet: 'swyx has 172.9K followers on X' (x.com/swyx); captured 2026-07-11"
+        }
+      ]
+    },
+    {
+      "subject": "Carmack",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Blog",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "Sum of 12 confirmed YouTube viewCounts captured 2026-07-11 via returnyoutubedislikeapi.com: Lex #309 1,834,476 + QuakeCon 2011 keynote 294,026 + QuakeCon 2013 pt.1 93,653 + QuakeCon 2011 Q&A 53,019 + FB Connect 2020 110,698 + Oculus Connect 2014 75,956 + OC3 2016 30,938 + QuakeCon 2012 10,519 + QuakeCon 2013 HD 3,496 + QuakeCon 2006 3,115 + QuakeCon 2002 2,991 + QuakeCon 2009 2,051; floor estimate, order 10^6-10^7"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/ID_AA_Carmack",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "WebSearch 2026-07-11 snippet confirming x.com/ID_AA_Carmack 2.1M followers; matches scout exactly"
+        }
+      ]
+    },
+    {
+      "subject": "Hotz",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/geohot",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/geohot: 102 repos, 23759 stars (top 100 by push), since 2009"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Blog",
+          "url": "https://geohot.github.io",
+          "captured": "2026-07-11",
+          "tier": "manual count",
+          "note": "WebFetch of https://geohot.github.io/blog/ on 2026-07-11: counted ~160 chronologically-listed posts spanning Aug 2020 to Jun 2026"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "Sum of confirmed YouTube viewCounts captured 2026-07-11 via returnyoutubedislikeapi.com: 'george hotz archive' channel total 20,280,753 (playboard.co) + Lex #387 1,648,462 + Lex #132 1,574,937 + SXSW 2019 570,300"
+        },
+        {
+          "channel": "PyPI (packages)",
+          "url": "https://pypi.org/project/tinygrad/",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "pypi:tinygrad — 91,055 downloads/last month"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/realGeorgeHotz",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "WebSearch snippet 2026-07-11 x.com/realGeorgeHotz '303.5K followers'; matches scout 304K"
+        }
+      ]
+    },
+    {
+      "subject": "Goodside",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/goodside",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/goodside: 11 repos, 5 stars (top 100 by push), since 2009"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Blog",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/goodside",
+          "captured": "2026-07-11",
+          "tier": "order-of-magnitude",
+          "note": "Scout cross-check figure (151K) used as anchor 2026-07-10/11; WebSearch snippets inconsistent (97K, 214.5K, one erroneous 7.9M); order-of-magnitude 10^5 confirmed, exact figure low-confidence"
+        }
+      ]
+    },
+    {
+      "subject": "Sutskever",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": "https://openalex.org/A5006446297",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.openalex.org author A5006446297: 101 works, fractional (1/n-authors) citations"
+        },
+        {
+          "channel": "Blog",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "Sum of YouTube viewCounts (returnyoutubedislikeapi.com, 2026-07-11): Dwarkesh 2023 interview 779,297 (dominates; long-form interview not keynote — flagged); NeurIPS 2024 reuploads 15,693+20,061+46,174+1,434+580; 'How the Past Year Changed...' 39,915; 'Silicon valley has more companies than ideas' 18,377; NIPS 2014 seq2seq 510; Dwarkesh 2025 reupload 280; ~11 videos"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/ilyasut",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "mixerno.space + x.com/ilyasut, captured 2026-07-11, ~696.3K followers"
+        }
+      ]
+    },
+    {
+      "subject": "Askell",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": "https://openalex.org/A5030305998",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.openalex.org author A5030305998: 33 works, fractional (1/n-authors) citations"
+        },
+        {
+          "channel": "Blog",
+          "url": "https://askell.io",
+          "captured": "2026-07-11",
+          "tier": "manual count",
+          "note": "Manual count askell.blog archive pages 1-3 (8+8+6), captured 2026-07-11"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "Sum of YouTube viewCounts (returnyoutubedislikeapi.com, 2026-07-11) for podcast/interview appearances (not formal lectures — flagged): 'Anthropic's philosopher answers your questions' 281,742 + 6 others 2,734-33,168 each"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/AmandaAskell",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "WebSearch @AmandaAskell, 2026-07-11, ~104.6K followers (scout 103K)"
+        }
+      ]
+    },
+    {
+      "subject": "Radford",
+      "channels": [
+        {
+          "channel": "GitHub (code)",
+          "url": "https://github.com/Newmu",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.github.com/users/Newmu: 22 repos, 5235 stars (top 100 by push), since 2012"
+        },
+        {
+          "channel": "OpenAlex (papers)",
+          "url": "https://openalex.org/A5051250767",
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "api.openalex.org author A5051250767: 31 works, fractional (1/n-authors) citations"
+        },
+        {
+          "channel": "Semantic Scholar (papers)",
+          "url": "https://www.semanticscholar.org/author/38909097",
+          "captured": "2026-07-11",
+          "tier": "cross-index",
+          "note": "Semantic Scholar author page — secondary citation index; totals measured via OpenAlex."
+        },
+        {
+          "channel": "Blog",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "Talks",
+          "url": null,
+          "captured": "2026-07-11",
+          "tier": "API-exact",
+          "note": "Sum of the only 3 identifiable Radford talk videos (returnyoutubedislikeapi.com, 2026-07-11): Berkeley Deep Unsupervised Learning guest lecture 30,272 + CLIP paper talk 2,504 + 'Learning From Text (2020)' 2,837; very thin coverage, low-confidence"
+        },
+        {
+          "channel": "Packages",
+          "url": null,
+          "captured": null,
+          "tier": null,
+          "note": "no public signal identified"
+        },
+        {
+          "channel": "X",
+          "url": "https://x.com/AlecRad",
+          "captured": "2026-07-11",
+          "tier": "web estimate",
+          "note": "WebSearch @AlecRad, 2026-07-11, ~71K followers, matches scout"
+        }
+      ]
+    }
+  ]
+}

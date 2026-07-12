@@ -1,0 +1,14 @@
+D1 ✓ Karpathy: fidelity=82 (domain=municipal water systems, guess="Water treatment and municipal piping systems")
+D1 ✓ Cherny: fidelity=76 (domain=medieval guild economics, guess="Weaving guild and textile workshop management")
+D1 ✓ Willison: fidelity=94 (domain=coral reef ecology, guess="Coral reef restoration and marine nursery management")
+D1 ✓ swyx: fidelity=78 (domain=orchestral rehearsal practice, guess="Orchestral music rehearsal and individual instrumental practice.")
+D1 ✓ Olah: fidelity=86 (domain=municipal water systems, guess="Water utility infrastructure, hydraulics, and municipal pipeline maintenance.")
+D1 ✓ Wei: fidelity=93 (domain=medieval guild economics, guess="Guild craftsmanship and artisanal trade")
+D1 ✓ Goodside: fidelity=75 (domain=coral reef ecology, guess="Reef ecology and marine biology management")
+D1 ✓ Hotz: fidelity=90 (domain=orchestral rehearsal practice, guess="Orchestral rehearsal, musical arrangement, and performance preparation")
+D1 ✓ Carmack: fidelity=98 (domain=municipal water systems, guess="Hydraulic engineering and water distribution systems")
+D1 ✓ Sutskever: fidelity=92 (domain=medieval guild economics, guess="Weaving, textile production, and guild apprenticeship.")
+D1 ✓ Askell: fidelity=68 (domain=coral reef ecology, guess="Coral reef restoration and marine ecosystem cultivation")
+D1 ✓ Radford: fidelity=92 (domain=orchestral rehearsal practice, guess="Orchestral conducting and classical music performance")
+
+D1 done. n=12 mean fidelity=85.3

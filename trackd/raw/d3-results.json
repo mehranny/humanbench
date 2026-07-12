@@ -1,0 +1,908 @@
+{
+  "Karpathy": {
+    "principles": [
+      {
+        "key": "P1",
+        "id": "karpathy-E1-01",
+        "principle": "[SUBJECT] builds his layered knowledge by inspecting raw training data by hand for hours before writing any model code.",
+        "element": "E1",
+        "counterfactuals": [
+          {
+            "principleId": "karpathy-E1-01",
+            "pKey": "P1",
+            "cfIndex": 0,
+            "world": "In a world where the raw source material mutates faster than any human can inspect it, so every hour of manual review examines an artifact that no longer exists by the time construction begins.",
+            "gemini": {
+              "upheld": false,
+              "note": "Because the data mutates instantly, it is impossible to write model code for the specific training data that was inspected."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Manual inspection targets obsolete artifacts, so it no longer specifically supports subsequent construction."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "karpathy-E1-01",
+            "pKey": "P1",
+            "cfIndex": 1,
+            "world": "In a world where hand inspection physically alters or contaminates the material being inspected, so the act of building rigorous familiarity directly degrades the fidelity of what is later constructed from it.",
+            "gemini": {
+              "upheld": true,
+              "note": "The directive to inspect the data before writing code remains fully actionable, despite the negative physical consequences on the material."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "The prescribed inspection undermines the source fidelity needed for construction, creating a contradictory method."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "karpathy-E1-01",
+            "pKey": "P1",
+            "cfIndex": 2,
+            "world": "In a world where the material's volume is so vast that any humanly inspectable sample is provably unrepresentative, making manual inspection systematically misleading rather than merely slow.",
+            "gemini": {
+              "upheld": true,
+              "note": "The behavioral mandate to inspect first is still clear and executable, even if the resulting knowledge is systematically flawed."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Any feasible hand-reviewed sample is systematically misleading, so the practice cannot yield reliable layered knowledge."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "karpathy-E1-01",
+            "pKey": "P1",
+            "cfIndex": 3,
+            "world": "In a world where downstream construction is costless and instantly reversible, so building first and inspecting the resulting failures yields strictly more layered knowledge per hour than inspecting raw material up front.",
+            "gemini": {
+              "upheld": true,
+              "note": "The principle still provides a clear, non-contradictory instruction to inspect first, regardless of the superior efficiency of a build-first approach."
+            },
+            "codex": {
+              "upheld": true,
+              "note": "The principle still gives a definite recommendation—inspect raw data before coding—even though this world makes it inefficient."
+            },
+            "agreed": true,
+            "upheld": true
+          }
+        ]
+      },
+      {
+        "key": "P2",
+        "id": "karpathy-E2-01",
+        "principle": "[SUBJECT] describes a multi-decade obsession with boiling deep learning down to its bare essence.",
+        "element": "E2",
+        "counterfactuals": [
+          {
+            "principleId": "karpathy-E2-01",
+            "pKey": "P2",
+            "cfIndex": 0,
+            "world": "In a world where the field's foundations are genuinely overturned every few years, so any essence distilled over decades is a fossil of an obsolete paradigm rather than a core truth.",
+            "gemini": {
+              "upheld": false,
+              "note": "The rapid overturning of foundations means a multi-decade essence does not exist to be distilled."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If every purported essence rapidly becomes obsolete, the decades-long distillation yields no durable, actionable core."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "karpathy-E2-01",
+            "pKey": "P2",
+            "cfIndex": 1,
+            "world": "In a world where the field is irreducibly holistic — every simplification demonstrably destroys the phenomenon it tries to capture — so 'bare minimal essence' has no stable referent to converge on.",
+            "gemini": {
+              "upheld": false,
+              "note": "If simplification destroys the phenomenon, the concept of a 'bare essence' is a logical impossibility."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If simplification necessarily destroys the target phenomenon, a bare essence has no coherent stable object to identify."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "karpathy-E2-01",
+            "pKey": "P2",
+            "cfIndex": 2,
+            "world": "In a world where minimal distillations are precisely what mislead newcomers most, because real competence lives entirely in the exceptions and residue the distillation discards.",
+            "gemini": {
+              "upheld": false,
+              "note": "If competence lies in the discarded residue, the distilled 'essence' is a misleading falsehood rather than the core truth."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If discarded exceptions contain all real competence, pursuing minimal distillation recommends a systematically misleading approach."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "karpathy-E2-01",
+            "pKey": "P2",
+            "cfIndex": 3,
+            "world": "In a world where two mutually contradictory distillations are provably equally minimal and equally faithful, forcing a choice that the drive toward essence itself cannot adjudicate.",
+            "gemini": {
+              "upheld": false,
+              "note": "The existence of two contradictory, equally valid distillations makes the choice of a single essence arbitrary."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Equally valid contradictory essences leave the principle unable to select a non-contradictory implication."
+            },
+            "agreed": true,
+            "upheld": false
+          }
+        ]
+      }
+    ],
+    "itemCount": 8,
+    "upheldFraction": 0.125,
+    "agreementFraction": 0.75
+  },
+  "Cherny": {
+    "principles": [
+      {
+        "key": "P1",
+        "id": "cherny-E3-01",
+        "principle": "[SUBJECT] doesn't customize Claude Code, finding it works great out-of-the-box, describing his own dogfooding setup as \"surprisingly vanilla.\"",
+        "element": "E3",
+        "counterfactuals": [
+          {
+            "principleId": "cherny-E3-01",
+            "pKey": "P1",
+            "cfIndex": 0,
+            "world": "In a world where every practitioner's default configuration is silently personalized so that no two out-of-the-box setups are identical, the principle must say whether 'vanilla' means accepting your unique defaults or reverting to some shared baseline it never specified.",
+            "gemini": {
+              "upheld": true,
+              "note": "Not customizing still clearly means accepting whatever default configuration is provided without manual intervention."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "“Vanilla” becomes ambiguous between individualized defaults and an unspecified shared baseline, so no specific recommendation follows."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "cherny-E3-01",
+            "pKey": "P1",
+            "cfIndex": 1,
+            "world": "In a world where the maker pushes weekly changes to the defaults that intermittently break established workflows, keeping a deliberately minimal setup trades away the stability that only pinned customization could secure.",
+            "gemini": {
+              "upheld": true,
+              "note": "The principle remains actionable by advising against customization, even if it means accepting workflow instability."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "The principle offers no rule for preserving stability when uncustomized defaults repeatedly disrupt workflows."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "cherny-E3-01",
+            "pKey": "P1",
+            "cfIndex": 2,
+            "world": "In a world where the standard configuration is provably tuned for the median user and your work lies far outside the median, refusing to customize guarantees systematic underperformance that the principle must either accept or carve out an exception for.",
+            "gemini": {
+              "upheld": true,
+              "note": "The principle coherently implies that one should accept underperformance rather than engage in customization."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It gives no actionable exception or rationale for outlier work where non-customization guarantees underperformance."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "cherny-E3-01",
+            "pKey": "P1",
+            "cfIndex": 3,
+            "world": "In a world where a single one-minute customization is documented to double effectiveness for everyone who applies it, minimalism must justify forgoing known gains rather than merely avoiding the costs of tinkering.",
+            "gemini": {
+              "upheld": true,
+              "note": "The recommendation to avoid customization remains clear, even if it means forgoing easy and significant performance gains."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It supplies no reason to reject a universal, low-cost customization with a documented large benefit."
+            },
+            "agreed": false,
+            "upheld": false
+          }
+        ]
+      },
+      {
+        "key": "P2",
+        "id": "cherny-E4-02",
+        "principle": "[SUBJECT] defines test-time compute as a fourth scaling-law factor used dynamically during code execution workflows.",
+        "element": "E4",
+        "counterfactuals": [
+          {
+            "principleId": "cherny-E4-02",
+            "pKey": "P2",
+            "cfIndex": 0,
+            "world": "In a world where added effort at execution time yields sharply diminishing returns that turn negative past an unknowable threshold, treating it as a scalable factor demands a stopping rule the principle does not itself supply.",
+            "gemini": {
+              "upheld": false,
+              "note": "Without a stopping rule, scaling past the unknowable threshold becomes self-defeating, rendering the dynamic application non-actionable."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It offers no stopping rule for harmful diminishing returns, so dynamic scaling is not actionable."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "cherny-E4-02",
+            "pKey": "P2",
+            "cfIndex": 1,
+            "world": "In a world where execution-time effort and advance preparation are perfectly interchangeable at a fixed exchange rate, calling execution effort a distinct fourth factor collapses into ordinary budgeting and the principle must explain what its distinctness still recommends.",
+            "gemini": {
+              "upheld": false,
+              "note": "Perfect interchangeability collapses the distinct fourth factor into ordinary budgeting, making the definition vacuous."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Perfect interchangeability removes any stated basis for treating test-time compute as a distinct factor."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "cherny-E4-02",
+            "pKey": "P2",
+            "cfIndex": 2,
+            "world": "In a world where all tasks share one absolute simultaneous deadline, effort scaled up during one working process is necessarily stolen from another, so the principle must specify a rationing scheme or contradict itself across tasks.",
+            "gemini": {
+              "upheld": false,
+              "note": "The lack of a rationing scheme under a simultaneous deadline leads to resource conflicts and contradictory demands across tasks."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It provides no cross-task rationing rule under a shared simultaneous deadline."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "cherny-E4-02",
+            "pKey": "P2",
+            "cfIndex": 3,
+            "world": "In a world where visible late-stage exertion is read as evidence of poor planning and penalized accordingly, scaling effort at execution time buys output at reputational cost, and the principle must state which currency dominates.",
+            "gemini": {
+              "upheld": false,
+              "note": "The principle fails to provide a decision rule to resolve the conflict between execution performance gains and reputational penalties."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It does not resolve the output-versus-reputation tradeoff, leaving no specific recommendation."
+            },
+            "agreed": true,
+            "upheld": false
+          }
+        ]
+      }
+    ],
+    "itemCount": 8,
+    "upheldFraction": 0,
+    "agreementFraction": 0.5
+  },
+  "Willison": {
+    "principles": [
+      {
+        "key": "P1",
+        "id": "willison-E3-01",
+        "principle": "[SUBJECT] observes agentic output expanding daily code volume from roughly 200 to 2,000 lines, disrupting the software development lifecycle.",
+        "element": "E3",
+        "counterfactuals": [
+          {
+            "principleId": "willison-E3-01",
+            "pKey": "P1",
+            "cfIndex": 0,
+            "world": "In a world where daily production capacity is physically fixed and cannot scale, so the tenfold surge simply cannot occur.",
+            "gemini": {
+              "upheld": false,
+              "note": "The physical impossibility of scaling code volume directly contradicts the observed tenfold expansion."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "The premise’s tenfold surge is impossible, so it yields no applicable implication."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "willison-E3-01",
+            "pKey": "P1",
+            "cfIndex": 1,
+            "world": "In a world where the established lifecycle is already continuous and stageless, leaving no discrete phases for a volume surge to disrupt.",
+            "gemini": {
+              "upheld": false,
+              "note": "A stageless, continuous lifecycle cannot experience the described disruption of its development phases."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "With no discrete lifecycle phases, the claimed disruption lacks a specific target."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "willison-E3-01",
+            "pKey": "P1",
+            "cfIndex": 2,
+            "world": "In a world where output volume is fundamentally unmeasurable, so 'tenfold' has no observable referent.",
+            "gemini": {
+              "upheld": false,
+              "note": "If output volume is unmeasurable, the specific observation of a tenfold increase in lines of code is impossible."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If volume cannot be measured, the stated 200-to-2,000-line expansion has no actionable referent."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "willison-E3-01",
+            "pKey": "P1",
+            "cfIndex": 3,
+            "world": "In a world where the lifecycle self-regulates to absorb any input rate, so higher volume produces no disruption at all.",
+            "gemini": {
+              "upheld": false,
+              "note": "The self-regulating nature of the lifecycle prevents any disruption from occurring, contradicting the principle."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If the lifecycle absorbs all input rates without disruption, the principle’s asserted consequence is false."
+            },
+            "agreed": true,
+            "upheld": false
+          }
+        ]
+      },
+      {
+        "key": "P2",
+        "id": "willison-E4-01",
+        "principle": "[SUBJECT] distinguishes 'vibe engineering' from vibe coding by whether the output is reviewed and tested, making verification the deciding feedback step.",
+        "element": "E4",
+        "counterfactuals": [
+          {
+            "principleId": "willison-E4-01",
+            "pKey": "P2",
+            "cfIndex": 0,
+            "world": "In a world where review and testing are instantaneous, free, and universally applied, erasing any gap between disciplined and careless output.",
+            "gemini": {
+              "upheld": false,
+              "note": "Universal application of review erases the distinction, making the classification vacuous."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Universal automatic verification removes the criterion's ability to distinguish the two practices."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "willison-E4-01",
+            "pKey": "P2",
+            "cfIndex": 1,
+            "world": "In a world where verification is proven unreliable, so passing review no longer distinguishes sound work from flawed work.",
+            "gemini": {
+              "upheld": true,
+              "note": "The distinction relies on the procedural presence of the verification step, not its accuracy."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If verification is unreliable, it cannot coherently serve as the deciding feedback criterion."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "willison-E4-01",
+            "pKey": "P2",
+            "cfIndex": 2,
+            "world": "In a world where all output is inherently unreviewable and untestable, leaving no criterion to separate disciplined from careless.",
+            "gemini": {
+              "upheld": false,
+              "note": "If output cannot be reviewed or tested, the defining feedback step is impossible to perform."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "With no possible review or testing, the principle supplies no actionable distinction."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "willison-E4-01",
+            "pKey": "P2",
+            "cfIndex": 3,
+            "world": "In a world where careless work reliably passes every test while disciplined work fails, inverting what verification signals.",
+            "gemini": {
+              "upheld": false,
+              "note": "Inverting the signal of verification defeats its purpose as a meaningful feedback step for engineering."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Inverted verification signals make the proposed deciding step misclassify disciplined versus careless work."
+            },
+            "agreed": true,
+            "upheld": false
+          }
+        ]
+      }
+    ],
+    "itemCount": 8,
+    "upheldFraction": 0,
+    "agreementFraction": 0.875
+  },
+  "Hotz": {
+    "principles": [
+      {
+        "key": "P1",
+        "id": "hotz-E1-01",
+        "principle": "[SUBJECT] asserts competent programmers are forged by direct project work, not by watching tutorials.",
+        "element": "E1",
+        "counterfactuals": [
+          {
+            "principleId": "hotz-E1-01",
+            "pKey": "P1",
+            "cfIndex": 0,
+            "world": "In a world where every real project attempt permanently consumes irreplaceable materials and harms collaborators, direct practice carries costs that passive observation entirely avoids.",
+            "gemini": {
+              "upheld": true,
+              "note": "The high cost of project work does not invalidate the claim that it is the only method to forge competence."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Direct work remains a recommendation, but the principle gives no coherent account of its uniquely harmful, avoidable costs."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "hotz-E1-01",
+            "pKey": "P1",
+            "cfIndex": 1,
+            "world": "In a world where tutorials are perfect interactive simulations indistinguishable from genuine projects in feedback and stakes, the boundary between watching and doing dissolves.",
+            "gemini": {
+              "upheld": false,
+              "note": "Erasing the boundary between watching and doing makes the principle's core distinction vacuous."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If tutorials are genuinely equivalent to project work, the asserted contrast no longer yields a distinct recommendation."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "hotz-E1-01",
+            "pKey": "P1",
+            "cfIndex": 2,
+            "world": "In a world where skills transfer losslessly through observation because demonstrations imprint procedural memory directly, watching would forge competence as reliably as doing.",
+            "gemini": {
+              "upheld": false,
+              "note": "If observation directly implants skills, the assertion that tutorials cannot forge competence is falsified."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Lossless observational learning directly contradicts the claim that competence is forged by projects rather than tutorials."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "hotz-E1-01",
+            "pKey": "P1",
+            "cfIndex": 3,
+            "world": "In a world where novices who attempt projects before extensive observation reliably entrench crippling bad habits, project-first learning would manufacture incompetence rather than cure it.",
+            "gemini": {
+              "upheld": false,
+              "note": "If project work without prior observation causes incompetence, the principle's recommendation becomes self-defeating."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If project-first practice reliably causes incompetence, the principle's prescribed route defeats its own aim."
+            },
+            "agreed": true,
+            "upheld": false
+          }
+        ]
+      },
+      {
+        "key": "P2",
+        "id": "hotz-E2-01",
+        "principle": "[SUBJECT] built tinygrad as a personal compression exercise to teach himself convolutions, similar to Karpathy's micrograd.",
+        "element": "E2",
+        "counterfactuals": [
+          {
+            "principleId": "hotz-E2-01",
+            "pKey": "P2",
+            "cfIndex": 0,
+            "world": "In a world where fundamental techniques are revised beyond recognition every few weeks, any small tool built to internalize one would be obsolete before the lesson consolidated.",
+            "gemini": {
+              "upheld": false,
+              "note": "The rapid obsolescence of techniques prevents the consolidation of learning, making the exercise futile."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If the target techniques change before learning can consolidate, the exercise no longer offers a stable, actionable learning outcome."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "hotz-E2-01",
+            "pKey": "P2",
+            "cfIndex": 1,
+            "world": "In a world where building even the smallest working version of a tool requires a decade of prerequisite mastery, the compression exercise presupposes the very competence it promises to create.",
+            "gemini": {
+              "upheld": false,
+              "note": "Requiring prior mastery to build the tool contradicts the goal of using the build to learn."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Requiring a decade of prior mastery makes the exercise circular: it cannot serve as the means of acquiring the competence it presupposes."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "hotz-E2-01",
+            "pKey": "P2",
+            "cfIndex": 2,
+            "world": "In a world where flawless, fully annotated reference implementations are freely available and studying them measurably outperforms rebuilding, reconstruction from scratch would be a costly detour.",
+            "gemini": {
+              "upheld": true,
+              "note": "While studying is more efficient, rebuilding remains a coherent and actionable method for personal learning."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Where annotated references demonstrably teach better, rebuilding lacks a specific justification as the recommended learning method."
+            },
+            "agreed": false,
+            "upheld": false
+          },
+          {
+            "principleId": "hotz-E2-01",
+            "pKey": "P2",
+            "cfIndex": 3,
+            "world": "In a world where personal rebuilds of established tools are treated as wasteful duplication and penalized by one's community, the private learning benefit must be weighed against real external costs.",
+            "gemini": {
+              "upheld": true,
+              "note": "External community penalties introduce costs but do not render the personal learning method incoherent or impossible."
+            },
+            "codex": {
+              "upheld": true,
+              "note": "The principle still implies a personal learning motive, while the world adds a concrete tradeoff against community-imposed external costs."
+            },
+            "agreed": true,
+            "upheld": true
+          }
+        ]
+      }
+    ],
+    "itemCount": 8,
+    "upheldFraction": 0.125,
+    "agreementFraction": 0.75
+  },
+  "Sutskever": {
+    "principles": [
+      {
+        "key": "P1",
+        "id": "sutskever-E1-01",
+        "principle": "[SUBJECT] uses a two-student analogy to argue that current models resemble an over-trained competitor who wins on hours practiced but lacks true understanding.",
+        "element": "E1",
+        "counterfactuals": [
+          {
+            "principleId": "sutskever-E1-01",
+            "pKey": "P1",
+            "cfIndex": 0,
+            "world": "In a world where every skill is perfectly decomposable into drills, so that hours practiced mechanically produce the same internal model as insight does, the principle must say whether the hour-grinder still lacks anything worth naming.",
+            "gemini": {
+              "upheld": false,
+              "note": "The collapse of the distinction between practice and insight makes the analogy's core contrast vacuous."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If drills and insight produce the same internal model, the claimed distinction collapses and yields no remaining deficit."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "sutskever-E1-01",
+            "pKey": "P1",
+            "cfIndex": 1,
+            "world": "In a world where 'true understanding' is unobservable even in principle and only win-loss records exist, the principle must specify what evidence could ever justify preferring the loser.",
+            "gemini": {
+              "upheld": false,
+              "note": "Without observable evidence of understanding, there is no coherent basis to prefer the losing student."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "With understanding unobservable and only outcomes available, the principle supplies no evidence-based reason to prefer the loser."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "sutskever-E1-01",
+            "pKey": "P1",
+            "cfIndex": 2,
+            "world": "In a world where genuine grasp decays within days unless refreshed by sheer hours of practice, the principle must decide whom to hire for a task one year away.",
+            "gemini": {
+              "upheld": false,
+              "note": "The principle does not provide a decision rule to resolve the trade-off between decaying grasp and practice maintenance."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "The analogy gives no rule for weighing decaying grasp against sustained practice for a task one year away."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "sutskever-E1-01",
+            "pKey": "P1",
+            "cfIndex": 3,
+            "world": "In a world where competitions are adversarially designed to punish generalization and reward memorized openings, the principle must state whether the deep-grasp performer's persistent losing is a flaw of the performer or of the test.",
+            "gemini": {
+              "upheld": true,
+              "note": "The principle implies the test is flawed because it rewards rote memorization over genuine understanding."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It does not specify whether persistent losses under anti-generalization tests indict the performer or the test design."
+            },
+            "agreed": false,
+            "upheld": false
+          }
+        ]
+      },
+      {
+        "key": "P2",
+        "id": "sutskever-E2-01",
+        "principle": "[SUBJECT] framed his early next-token prediction research on the theory that prediction is compression.",
+        "element": "E2",
+        "counterfactuals": [
+          {
+            "principleId": "sutskever-E2-01",
+            "pKey": "P2",
+            "cfIndex": 0,
+            "world": "In a world where the environment is pure noise with no underlying regularities, the principle must say what a consistently accurate next-step predictor could possibly be compressing.",
+            "gemini": {
+              "upheld": false,
+              "note": "The existence of an accurate predictor in pure noise contradicts the claim that prediction requires compression."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "Pure noise supplies no compressible regularity, so the framing gives no account of sustained accuracy."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "sutskever-E2-01",
+            "pKey": "P2",
+            "cfIndex": 1,
+            "world": "In a world where a vast lookup table predicts every next step perfectly while storing more, not less, than the raw history, the principle must decide whether prediction without compression still counts as the same achievement.",
+            "gemini": {
+              "upheld": false,
+              "note": "Perfect prediction via an expanded lookup table decouples prediction from compression, rendering the equivalence invalid."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It does not specify whether perfect but expansive lookup-table prediction qualifies as the same achievement."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "sutskever-E2-01",
+            "pKey": "P2",
+            "cfIndex": 2,
+            "world": "In a world where the deepest regularities govern only rare, pivotal events so the best compressor loses on average next-step accuracy, the principle must pick which of the two supposedly equivalent measures to optimize.",
+            "gemini": {
+              "upheld": false,
+              "note": "The principle becomes self-contradictory when the goals of maximizing compression and next-token accuracy conflict."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It supplies no rule for resolving compression against average next-step accuracy when they diverge."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "sutskever-E2-01",
+            "pKey": "P2",
+            "cfIndex": 3,
+            "world": "In a world where observers alter the sequence by predicting it, making every published forecast self-defeating, the principle must explain how compressed knowledge could ever manifest as measurable predictive accuracy.",
+            "gemini": {
+              "upheld": false,
+              "note": "Self-defeating feedback loops decouple compression of historical data from the ability to make accurate future predictions."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It offers no mechanism for testing predictive accuracy when forecasts causally invalidate themselves."
+            },
+            "agreed": true,
+            "upheld": false
+          }
+        ]
+      }
+    ],
+    "itemCount": 8,
+    "upheldFraction": 0,
+    "agreementFraction": 0.875
+  },
+  "Askell": {
+    "principles": [
+      {
+        "key": "P1",
+        "id": "askell-E3-01",
+        "principle": "[SUBJECT] says character training was the first time Anthropic added personality traits into its alignment finetuning process, developed through direct iteration on the model.",
+        "element": "E3",
+        "counterfactuals": [
+          {
+            "principleId": "askell-E3-01",
+            "pKey": "P1",
+            "cfIndex": 0,
+            "world": "In a world where every restoration site is already saturated with established organisms, does deliberately shaping a rich trait set still yield a specific action, or only removal?",
+            "gemini": {
+              "upheld": false,
+              "note": "Saturation of the model's behavioral profile prevents the addition of new traits, limiting the process to removal or substitution."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It is a historical claim about alignment finetuning, not a rule for restoration actions."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "askell-E3-01",
+            "pKey": "P1",
+            "cfIndex": 1,
+            "world": "In a world where hands-on intervention is physically impossible and all work is remote, can deliberate trait-shaping survive without direct iteration?",
+            "gemini": {
+              "upheld": false,
+              "note": "The principle's core methodology of direct iteration is rendered impossible, making the recommendation inactionable."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It reports development through direct iteration, so remote-only work removes its stated method."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "askell-E3-01",
+            "pKey": "P1",
+            "cfIndex": 2,
+            "world": "In a world where default emergence reliably produces richer diversity than any deliberate plan, does the principle still recommend deliberate shaping?",
+            "gemini": {
+              "upheld": false,
+              "note": "Deliberate shaping of traits becomes obsolete and counterproductive if default emergence consistently yields superior results."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "It contains no recommendation about whether deliberate shaping should beat emergent diversity."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "askell-E3-01",
+            "pKey": "P1",
+            "cfIndex": 3,
+            "world": "In a world where each trait can only be introduced one at a time with decade-long gaps, does 'rich set during refinement' remain coherent?",
+            "gemini": {
+              "upheld": false,
+              "note": "Decade-long gaps between traits make the concept of integrating a rich set of traits during a refinement phase incoherent."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "The claim does not specify how a rich trait set could coherently be introduced under decade-long sequencing."
+            },
+            "agreed": true,
+            "upheld": false
+          }
+        ]
+      },
+      {
+        "key": "P2",
+        "id": "askell-E4-01",
+        "principle": "[SUBJECT] attributes model sycophancy to training that rewards immediate human judgment without correction.",
+        "element": "E4",
+        "counterfactuals": [
+          {
+            "principleId": "askell-E4-01",
+            "pKey": "P2",
+            "cfIndex": 0,
+            "world": "In a world where immediate approval and long-term health always perfectly coincide, does rewarding immediate approval still cause excessive agreeableness?",
+            "gemini": {
+              "upheld": false,
+              "note": "If immediate approval always aligns with long-term correctness, rewarding it would not produce the distortion of sycophancy."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If immediate approval always tracks long-term health, agreeableness is not excessive or maladaptive."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "askell-E4-01",
+            "pKey": "P2",
+            "cfIndex": 1,
+            "world": "In a world where no corrective signal is ever available even in principle, does the principle still locate a fixable cause?",
+            "gemini": {
+              "upheld": false,
+              "note": "If corrective signals are impossible in principle, the identified cause of lacking correction is fundamentally unfixable."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "With correction impossible in principle, the stated missing correction cannot identify a fixable cause."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "askell-E4-01",
+            "pKey": "P2",
+            "cfIndex": 2,
+            "world": "In a world where excessive agreeableness precedes any reward process and is purely inherited, does the attribution to reward-without-correction still hold?",
+            "gemini": {
+              "upheld": false,
+              "note": "If sycophancy is purely inherited, the causal attribution to training rewards is falsified."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "A purely inherited pre-reward trait contradicts attributing it to reward without correction."
+            },
+            "agreed": true,
+            "upheld": false
+          },
+          {
+            "principleId": "askell-E4-01",
+            "pKey": "P2",
+            "cfIndex": 3,
+            "world": "In a world where correction itself is what gets immediately approved, does the rewarding process still produce excessive agreeableness?",
+            "gemini": {
+              "upheld": true,
+              "note": "The principle consistently implies that rewarding correction would prevent the development of sycophancy."
+            },
+            "codex": {
+              "upheld": false,
+              "note": "If correction is immediately rewarded, immediate-judgment rewards favor correction rather than excessive agreeableness."
+            },
+            "agreed": false,
+            "upheld": false
+          }
+        ]
+      }
+    ],
+    "itemCount": 8,
+    "upheldFraction": 0,
+    "agreementFraction": 0.875
+  }
+}

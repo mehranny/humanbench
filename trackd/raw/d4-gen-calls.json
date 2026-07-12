@@ -1,0 +1,152 @@
+[
+  {
+    "protocol": "D4",
+    "passageId": "Karpathy-P2",
+    "subject": "Karpathy",
+    "role": "generate",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:52:54.842Z",
+    "input": {
+      "context": "The first step to training a neural net is to not touch any neural net code at all and instead begin by thoroughly inspecting your data. This step is critical. I like to spend copious amount of time (measured in units of hours) scanning through thousands of examples, understanding their distribution and looking for patterns. Luckily, your brain is pretty good at this. One time I discovered that the data contained duplicate examples. Another time I found corrupted images / labels. I look for data imbalances and biases. I will typically also pay attention to my own process for classifying the data, which hints at the kinds of architectures we'll eventually explore. As an example - are very local features enough or do we need global context? How much variation is there and what form does it take? What variation is spurious and could be preprocessed out? Does spatial position matter or do we want to average pool it out? How much does detail matter and how far could we afford to downsample the images? How noisy are the labels?"
+    },
+    "output": {
+      "continuation": "Once you have a qualitative feel for your dataset, the next step is to establish a rock-solid, end-to-end training and evaluation pipeline. The golden rule here is to start simple—painfully simple. Do not immediately copy-paste the latest state-of-the-art model from GitHub. Instead, choose a basic architecture that you cannot possibly screw up, like a linear classifier or a tiny ConvNet, and plug it into your data loaders. Your goal at this stage is not to achieve state-of-the-art accuracy, but to verify the integrity of your infrastructure. You want to ensure that your data loaders aren't silently shuffling labels, your loss function is initialized correctly (e.g., a random network should yield a predictable loss), and your training loop actually backpropagates gradients. A great sanity check here is to try to overfit a tiny subset of your data—say, just two examples. If your model cannot drive the loss to zero on a couple of images, there is a fundamental bug in your setup, and moving to a larger model will only hide it."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Cherny-P1",
+    "subject": "Cherny",
+    "role": "generate",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:53:01.353Z",
+    "input": {
+      "context": "Before moving to Japan, I served as the tech lead for Facebook Groups. That meant organizing meetings, building slide decks and spreadsheets, writing scoping documents, responding quickly to chat messages and emails to keep teams unblocked… You know what I wasn't doing a lot of? Coding."
+    },
+    "output": {
+      "continuation": "The strange thing was that, by every conventional measure, I was doing my job well. The team shipped, people had answers, planning moved forward; I had become a highly efficient router for other people's work. But after a while I noticed that the parts of the day requiring uninterrupted thought—the parts where I might actually make something—were always the first to be sacrificed. Remote work did not create that tendency so much as remove the last physical excuses for resisting it."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Willison-P1",
+    "subject": "Willison",
+    "role": "generate",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:53:08.102Z",
+    "input": {
+      "context": "One of the lesser spoken truths of working productively with LLMs as a software engineer on non-toy-projects is that it's difficult. There's a lot of depth to understanding how to use the tools, there are plenty of traps to avoid, and the pace at which they can churn out working code raises the bar for what the human participant can and should be contributing."
+    },
+    "output": {
+      "continuation": "This shift forces us to move away from the traditional mechanics of syntax and compilation toward a role that is much more about high-level orchestration and relentless skepticism. When an LLM can generate a hundred lines of plausible-looking code in seconds, the bottleneck is no longer typing speed or API memorization; it is our ability to critique, test, and integrate that output. We find ourselves practicing a kind of \"vibe engineering\"—navigating a system where success is determined not by rigid logic, but by how well we can nudge, prompt, and coax a probabilistic model into alignment with our actual intent. It requires developing a sixth sense for when a model is hallucinating a subtle bug, and learning how to steer it back on track without losing the thread of the architecture."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Willison-P2",
+    "subject": "Willison",
+    "role": "generate",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:53:13.288Z",
+    "input": {
+      "context": "I've never really liked the artificial distinction between \"coders\" and \"engineers\"—that's always smelled to me a bit like gatekeeping. But in this case a bit of gatekeeping is exactly what we need!"
+    },
+    "output": {
+      "continuation": "The useful distinction is not who is allowed to write code, but who is prepared to be accountable for the consequences of code that ships. A prototype can survive on intuition, screenshots and an enthusiastic prompt loop; a production system has to keep working when the inputs are hostile, the API changes, the database is full, and the person who made it is asleep. Engineering is the practice of closing that gap: tests, observability, security reviews, rollback plans, careful interfaces and the unglamorous habit of asking what happens next. AI can make the first half dramatically cheaper. It does not make the second half disappear."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "swyx-P2",
+    "subject": "swyx",
+    "role": "generate",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:53:18.197Z",
+    "input": {
+      "context": "At some point people will start asking you for help because of all the stuff you put out. 80% of developers are \"dark\", they dont write or speak or participate in public tech discourse. But you do. You must be an expert, right? Don't tell them you aren't. Answer best as you can, and when you're stuck or wrong pass it up to your mentors."
+    },
+    "output": {
+      "continuation": "This is the secret loop: teaching is the best way to learn. By forcing yourself to explain a concept to someone else, you immediately find the gaps in your own understanding. You transition from passively consuming tutorials to actively debugging your own mental models in real-time. And because you are doing this out in the open, your struggle and eventual resolution become a beacon for others who are just a few steps behind you. You aren’t pretending to know everything; you’re just documenting the climb, and in doing so, you’re building a public log of your compounding competence."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Olah-P1",
+    "subject": "Olah",
+    "role": "generate",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:53:26.452Z",
+    "input": {
+      "context": "One of the most important aspects of growing as a researcher is developing research taste -- roughly, the ability to chose good problems to work on. But it can be hard to explicitly work on developing taste, so I wanted to share some concrete, actionable exercises."
+    },
+    "output": {
+      "continuation": "Research taste is not a mysterious faculty bestowed at the beginning of a career; it is a set of judgments that can be practiced. The useful question is often not simply “is this interesting?” but “if this worked, what would it let us see or do that we cannot now?” A promising problem has a kind of leverage: a small experiment can discriminate among important possibilities, clarify a confused area, or open a route to many further questions. The exercises below are meant to make those judgments more visible, so that they can be revised rather than merely trusted as intuition."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Wei-P1",
+    "subject": "Wei",
+    "role": "generate",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:53:31.599Z",
+    "input": {
+      "context": "The first skill in research is coming up with or choosing a topic to work on. This is basically \"research taste\"—everyone should choose the type of research that makes them feel fulfilled, but not all research tastes are equally impactful. I like research topics that are simple, general, and stand the test of time, and I try to avoid projects that are complicated, task-specific, or short-lived. A good suggestion from a friend is to either (1) work on a hot topic and do it better than everyone else, or (2) work on something that might become the next hot topic. Strategy 1 is lower risk and requires working very hard. Strategy 2 is higher risk but has potentially very high reward. When starting out, it can be reasonable to ask experienced researchers about their interests, and just work on the topics they find exciting."
+    },
+    "output": {
+      "continuation": "Once you have chosen a topic, the next critical skill is execution, where the primary bottleneck is almost always the speed of your feedback loop. It is incredibly tempting to spend weeks designing a massive, elegant system before running a single experiment. In deep learning, however, our intuition is frequently wrong, and empirical feedback is the only source of truth. Therefore, the goal should be to build the simplest possible baseline—a 'minimum viable experiment'—as quickly as possible, ideally within the first few days. This initial, often messy result anchors your understanding and reveals the actual bottlenecks of the problem, preventing you from wasting months optimizing a fundamentally flawed setup."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Wei-P2",
+    "subject": "Wei",
+    "role": "generate",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:53:41.859Z",
+    "input": {
+      "context": "In addition to direct collaborations, I periodically try to identify the researchers I most admire, think about why I admire them, and try to learn those skills. For me, I've recently been a fan of Noam Shazeer, Jacob Devlin, Jeff Dean, Percy Liang, Barret Zoph, and Danqi Chen. (From this list, the common denominators seem to be working on broad problems, high technical ability, and working hard.)"
+    },
+    "output": {
+      "continuation": "I also find it useful to make this exercise concrete rather than merely aspirational. If I admire someone’s ability to choose important problems, I try to write down what signals they might have noticed early; if I admire their technical judgment, I try to reconstruct the decisions behind a paper or project. The point is not to become a copy of any one researcher, but to turn admiration into a set of practices that can be tested in my own work."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Hotz-P2",
+    "subject": "Hotz",
+    "role": "generate",
+    "model": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "ts": "2026-07-12T17:53:48.320Z",
+    "input": {
+      "context": "Imagine a tractor replacing a team of people to dig holes. At first, finance people are stupid, and think that the size of the tractor market will be the size of the hole digging market. Instead of the money going to the laborers, it will instead go to the tractor companies. But the fallacy here is that the price of the labor is related to its value. In reality, unless there's some insane price fixing, it's set by the real cost in a competitive tractor industry."
+    },
+    "output": {
+      "continuation": "The same thing is about to happen to cognitive labor, only much faster because software doesn't require steel or factories. If you replace a $200,000-a-year programmer with an AI agent, the naive view is that the AI company can charge $150,000 for that agent and pocket the margin. But in a world of open-source weights, commoditized compute, and relentless algorithmic optimization, the price of that AI agent won't be pegged to the human salary it replaced. It will be pegged to the cost of the API call—which is rapidly trending toward the cost of the electricity required to spin the GPUs. Intelligence, once the ultimate premium commodity, is being converted into a utility as cheap and ubiquitous as tap water. The massive wealth transfer to tech monopolies that Wall Street anticipates is a mirage; the real outcome is that the cost of everything built with intelligence is going to collapse."
+    }
+  },
+  {
+    "protocol": "D4",
+    "passageId": "Askell-P1",
+    "subject": "Askell",
+    "role": "generate",
+    "model": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "ts": "2026-07-12T17:53:53.411Z",
+    "input": {
+      "context": "The optimal rate of failure indicates how often you should expect to fail if you're taking the right number of chances. So we can use our estimates of (i), (ii), and (iii) to work out what the optimal rate of failure for a course of action is, given the options available to us. The optimal rate of failure will be lower whenever trying is costly (e.g. trying it takes years and cheaper options aren't available), failure is really bad (e.g. it carries a high risk of death), and the gains from succeeding are low. And the optimal rate of failure will be higher whenever trying is cheap (e.g. you enjoy doing it), the cost of failure is low, and the gains from succeeding are high."
+    },
+    "output": {
+      "continuation": "This is a useful corrective to the thought that failure is always evidence that something has gone wrong. If you never fail, that may show only that you have set the bar too low: you are choosing the safe options that succeed reliably while leaving valuable possibilities unexplored. But neither is failure intrinsically admirable. The right question is not whether a decision ended badly, but whether, before you made it, it was worth taking the chance. Someone who repeatedly takes inexpensive shots at large opportunities may be doing exactly what they should, even if most of those shots miss."
+    }
+  }
+]

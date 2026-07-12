@@ -1,0 +1,13 @@
+{
+  "date": "2026-07-11",
+  "slug": "05-presentation-roast",
+  "purpose": "Hostile presentation roast of the v1 page: eight most-damaging visual criticisms, each with a concrete v2 fix. No praise section.",
+  "deadpan": "The authors were asked to attack their own paper as if they wanted it to fail on X.",
+  "models": ["GPT-5.6 Codex", "gemini-3.5-flash"],
+  "prompt": "prompt.md",
+  "responses": [
+    { "model": "GPT-5.6 Codex", "version": "gpt-5.6-codex", "file": "response-codex.md", "caveat": null },
+    { "model": "gemini-3.5-flash", "version": "gemini-3.5-flash", "file": "response-gemini-3.5-flash.md", "caveat": null }
+  ],
+  "context-note": "The brief was sent with seven v1 screenshots (hero, benchmark suite, findings, system cards, methodology, limitations, expanded card). The screenshots are not archived here; the prompt describes them."
+}

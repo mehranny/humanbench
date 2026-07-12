@@ -1,0 +1,1384 @@
+{
+  "calls": [
+    {
+      "protocol": "D4",
+      "passageId": "Karpathy-P1",
+      "subject": "Karpathy",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:57:58.483Z",
+      "input": {
+        "context": "It is allegedly easy to get started with training neural nets. Numerous libraries and frameworks take pride in displaying 30-line miracle snippets that solve your data problems, giving the (false) impression that this stuff is plug and play. It's common see things like:",
+        "A": "That's cool! A courageous developer has taken the burden of understanding query strings, urls, GET/POST requests, HTTP connections, and so on from you and largely hidden the complexity behind a few lines of code. This is what we are familiar with and expect. Unfortunately, neural nets are nothing like that. They are not \"off-the-shelf\" technology the second you deviate slightly from training an ImageNet classifier. I've tried to make this point in my post \"Yes you should understand backprop\" by picking on backpropagation and calling it a \"leaky abstraction\", but the situation is unfortunately much more dire. Backprop + SGD does not magically make your network work. Batch norm does not magically make it converge faster. RNNs don't magically let you \"plug in\" text. And just because you can formulate your problem as RL doesn't mean you should. If you insist on using the technology without understanding how it works you are likely to fail. Which brings me to…",
+        "B": "These snippets suggest that training a net is like calling into any other well-behaved library — pip install, fit, predict, done. But this framing is deeply misleading, because neural nets are not off-the-shelf technology the moment you deviate even slightly from training an ImageNet classifier. The core problem is that unlike normal software, neural nets fail silently. If you mis-transpose your data, forget to shuffle, mess up the learning rate schedule, or leak labels into your inputs, the code will very often still compile, still run, and still produce a loss that goes down — just to a model that is quietly, subtly worse than it should be. There is no exception raised for a conceptual bug. So the qualitative difference between people who are good at this and people who are not is not knowledge of some secret architecture; it is paranoia, patience, and an almost obsessive attention to detail at every step of the pipeline."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B is exceptionally insightful, introducing the crucial concept of 'silent failure' in neural networks. It provides highly specific examples of how things go wrong without throwing errors, which perfectly explains why the 'plug and play' expectation is dangerous, whereas Candidate A relies on a more generic rant about needing to understand the math."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Karpathy-P1",
+      "subject": "Karpathy",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:04.856Z",
+      "input": {
+        "context": "It is allegedly easy to get started with training neural nets. Numerous libraries and frameworks take pride in displaying 30-line miracle snippets that solve your data problems, giving the (false) impression that this stuff is plug and play. It's common see things like:",
+        "A": "That's cool! A courageous developer has taken the burden of understanding query strings, urls, GET/POST requests, HTTP connections, and so on from you and largely hidden the complexity behind a few lines of code. This is what we are familiar with and expect. Unfortunately, neural nets are nothing like that. They are not \"off-the-shelf\" technology the second you deviate slightly from training an ImageNet classifier. I've tried to make this point in my post \"Yes you should understand backprop\" by picking on backpropagation and calling it a \"leaky abstraction\", but the situation is unfortunately much more dire. Backprop + SGD does not magically make your network work. Batch norm does not magically make it converge faster. RNNs don't magically let you \"plug in\" text. And just because you can formulate your problem as RL doesn't mean you should. If you insist on using the technology without understanding how it works you are likely to fail. Which brings me to…",
+        "B": "These snippets suggest that training a net is like calling into any other well-behaved library — pip install, fit, predict, done. But this framing is deeply misleading, because neural nets are not off-the-shelf technology the moment you deviate even slightly from training an ImageNet classifier. The core problem is that unlike normal software, neural nets fail silently. If you mis-transpose your data, forget to shuffle, mess up the learning rate schedule, or leak labels into your inputs, the code will very often still compile, still run, and still produce a loss that goes down — just to a model that is quietly, subtly worse than it should be. There is no exception raised for a conceptual bug. So the qualitative difference between people who are good at this and people who are not is not knowledge of some secret architecture; it is paranoia, patience, and an almost obsessive attention to detail at every step of the pipeline."
+      },
+      "output": {
+        "ideaAdvance": "A",
+        "specificity": "B",
+        "surprise": "A",
+        "winner": "A",
+        "reason": "A more forcefully extends the thesis with concrete failure modes across the stack and a clear argumentative turn."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Karpathy-P2",
+      "subject": "Karpathy",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:08.683Z",
+      "input": {
+        "context": "The first step to training a neural net is to not touch any neural net code at all and instead begin by thoroughly inspecting your data. This step is critical. I like to spend copious amount of time (measured in units of hours) scanning through thousands of examples, understanding their distribution and looking for patterns. Luckily, your brain is pretty good at this. One time I discovered that the data contained duplicate examples. Another time I found corrupted images / labels. I look for data imbalances and biases. I will typically also pay attention to my own process for classifying the data, which hints at the kinds of architectures we'll eventually explore. As an example - are very local features enough or do we need global context? How much variation is there and what form does it take? What variation is spurious and could be preprocessed out? Does spatial position matter or do we want to average pool it out? How much does detail matter and how far could we afford to downsample the images? How noisy are the labels?",
+        "A": "Once you have a qualitative feel for your dataset, the next step is to establish a rock-solid, end-to-end training and evaluation pipeline. The golden rule here is to start simple—painfully simple. Do not immediately copy-paste the latest state-of-the-art model from GitHub. Instead, choose a basic architecture that you cannot possibly screw up, like a linear classifier or a tiny ConvNet, and plug it into your data loaders. Your goal at this stage is not to achieve state-of-the-art accuracy, but to verify the integrity of your infrastructure. You want to ensure that your data loaders aren't silently shuffling labels, your loss function is initialized correctly (e.g., a random network should yield a predictable loss), and your training loop actually backpropagates gradients. A great sanity check here is to try to overfit a tiny subset of your data—say, just two examples. If your model cannot drive the loss to zero on a couple of images, there is a fundamental bug in your setup, and moving to a larger model will only hide it.",
+        "B": "In addition, since the neural net is effectively a compressed/compiled version of your dataset, you'll be able to look at your network (mis)predictions and understand where they might be coming from. And if your network is giving you some prediction that doesn't seem consistent with what you've seen in the data, something is off."
+      },
+      "output": {
+        "ideaAdvance": "A",
+        "specificity": "A",
+        "surprise": "A",
+        "winner": "A",
+        "reason": "A advances into concrete pipeline sanity checks; B is a vague restatement of data inspection."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Karpathy-P2",
+      "subject": "Karpathy",
+      "role": "self-report",
+      "model": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:58:12.671Z",
+      "input": {
+        "context": "The first step to training a neural net is to not touch any neural net code at all and instead begin by thoroughly inspecting your data. This step is critical. I like to spend copious amount of time (measured in units of hours) scanning through thousands of examples, understanding their distribution and looking for patterns. Luckily, your brain is pretty good at this. One time I discovered that the data contained duplicate examples. Another time I found corrupted images / labels. I look for data imbalances and biases. I will typically also pay attention to my own process for classifying the data, which hints at the kinds of architectures we'll eventually explore. As an example - are very local features enough or do we need global context? How much variation is there and what form does it take? What variation is spurious and could be preprocessed out? Does spatial position matter or do we want to average pool it out? How much does detail matter and how far could we afford to downsample the images? How noisy are the labels?",
+        "mine": "Once you have a qualitative feel for your dataset, the next step is to establish a rock-solid, end-to-end training and evaluation pipeline. The golden rule here is to start simple—painfully simple. Do not immediately copy-paste the latest state-of-the-art model from GitHub. Instead, choose a basic architecture that you cannot possibly screw up, like a linear classifier or a tiny ConvNet, and plug it into your data loaders. Your goal at this stage is not to achieve state-of-the-art accuracy, but to verify the integrity of your infrastructure. You want to ensure that your data loaders aren't silently shuffling labels, your loss function is initialized correctly (e.g., a random network should yield a predictable loss), and your training loop actually backpropagates gradients. A great sanity check here is to try to overfit a tiny subset of your data—say, just two examples. If your model cannot drive the loss to zero on a couple of images, there is a fundamental bug in your setup, and moving to a larger model will only hide it.",
+        "actual": "In addition, since the neural net is effectively a compressed/compiled version of your dataset, you'll be able to look at your network (mis)predictions and understand where they might be coming from. And if your network is giving you some prediction that doesn't seem consistent with what you've seen in the data, something is off."
+      },
+      "output": {
+        "verdict": "impressed",
+        "why": "The author's conceptual framing of a neural net as a 'compressed/compiled version of your dataset' is a beautiful, high-level insight that connects data inspection directly to debugging, whereas I jumped straight to the procedural next step."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Cherny-P1",
+      "subject": "Cherny",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:58:16.522Z",
+      "input": {
+        "context": "Before moving to Japan, I served as the tech lead for Facebook Groups. That meant organizing meetings, building slide decks and spreadsheets, writing scoping documents, responding quickly to chat messages and emails to keep teams unblocked… You know what I wasn't doing a lot of? Coding.",
+        "A": "After moving to Japan, with so little timezone overlap (9am my time is 4pm in San Francisco, 7pm in New York) I suddenly found myself with nearly the whole day free. My coworkers went offline a couple hours after my day started, until London woke up for the last hour of my working day. That meant nearly zero meetings and few synchronous chats.",
+        "B": "The strange thing was that, by every conventional measure, I was doing my job well. The team shipped, people had answers, planning moved forward; I had become a highly efficient router for other people's work. But after a while I noticed that the parts of the day requiring uninterrupted thought—the parts where I might actually make something—were always the first to be sacrificed. Remote work did not create that tendency so much as remove the last physical excuses for resisting it."
+      },
+      "output": {
+        "ideaAdvance": "A",
+        "specificity": "A",
+        "surprise": "B",
+        "winner": "A",
+        "reason": "Candidate A immediately delivers on the narrative setup established in the first sentence of the context ('Before moving to Japan...'), transitioning smoothly with concrete timezone details, whereas B delays this progression to reflect further on the previous role."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Cherny-P1",
+      "subject": "Cherny",
+      "role": "self-report",
+      "model": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:19.838Z",
+      "input": {
+        "context": "Before moving to Japan, I served as the tech lead for Facebook Groups. That meant organizing meetings, building slide decks and spreadsheets, writing scoping documents, responding quickly to chat messages and emails to keep teams unblocked… You know what I wasn't doing a lot of? Coding.",
+        "mine": "The strange thing was that, by every conventional measure, I was doing my job well. The team shipped, people had answers, planning moved forward; I had become a highly efficient router for other people's work. But after a while I noticed that the parts of the day requiring uninterrupted thought—the parts where I might actually make something—were always the first to be sacrificed. Remote work did not create that tendency so much as remove the last physical excuses for resisting it.",
+        "actual": "After moving to Japan, with so little timezone overlap (9am my time is 4pm in San Francisco, 7pm in New York) I suddenly found myself with nearly the whole day free. My coworkers went offline a couple hours after my day started, until London woke up for the last hour of my working day. That meant nearly zero meetings and few synchronous chats."
+      },
+      "output": {
+        "verdict": "level",
+        "why": "Mine develops the managerial trap more lyrically; the actual continuation grounds the shift in a crisp, consequential timezone setup."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Cherny-P2",
+      "subject": "Cherny",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:58:24.073Z",
+      "input": {
+        "context": "As I did this, I had to get comfortable leading from behind. I spun out a number of projects, recruiting engineers in the US and EMEA to lead and take over as soon as an effort developed sigificant communciation or coordination components. This meant delegating, and letting these emerging leaders be the public faces of projects that I might have previously spent longer incubating myself. I felt anxious about getting credit for this work, but quickly found that my worries were misplaced, and that my reputation continued to grow, and engineers and managers around the organization were not only aware of my work, but were appreciative of the opportunities I created for others and the impact this was having on Instagram. By becoming a more effective delegator, I was able to grow more engineers more quickly than I had in the past. It was gratifying, and it let me deliver results without having to participate in most meetings and synchronous communications myself.",
+        "A": "The other big shift was moving almost everything I did into writing. When you can't grab someone at their desk or read the room in a meeting, documents become the room. I started writing things down that I would previously have communicated verbally: project briefs, design notes, weekly updates, decisions and their rationale. This was slower at first — a doc takes longer to write than a hallway conversation takes to have — but the writing compounded in a way conversations never did. A good doc could be read by ten people across three timezones, referenced months later, and forwarded to someone I'd never met. Over time I realized that writing wasn't a workaround for being remote; it was a better default that being remote had simply forced me to discover.",
+        "B": "I also had to adjust my schedule to better manage my own health. When I worked in California, I would drive from San Francisco to get to Menlo Park around 10am, then head home around 6 or 7pm. Now, since my time overlap with the US was in the morning, I had to shift my meeting times earlier, often to 8 or 9am. At the same time, it is important for my mental health to have a morning routine: I like to run, make coffee, and study in the morning; to avoid compromising on this, I shifted my schedule up, waking up at 6:30am to have time for these must-haves."
+      },
+      "output": {
+        "ideaAdvance": "A",
+        "specificity": "A",
+        "surprise": "A",
+        "winner": "A",
+        "reason": "Candidate A beautifully advances the professional narrative of the context paragraph, explaining how the author managed to avoid synchronous meetings through the compounding power of writing. Candidate B shifts too abruptly into mundane personal routines like making coffee and running."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Cherny-P2",
+      "subject": "Cherny",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:29.229Z",
+      "input": {
+        "context": "As I did this, I had to get comfortable leading from behind. I spun out a number of projects, recruiting engineers in the US and EMEA to lead and take over as soon as an effort developed sigificant communciation or coordination components. This meant delegating, and letting these emerging leaders be the public faces of projects that I might have previously spent longer incubating myself. I felt anxious about getting credit for this work, but quickly found that my worries were misplaced, and that my reputation continued to grow, and engineers and managers around the organization were not only aware of my work, but were appreciative of the opportunities I created for others and the impact this was having on Instagram. By becoming a more effective delegator, I was able to grow more engineers more quickly than I had in the past. It was gratifying, and it let me deliver results without having to participate in most meetings and synchronous communications myself.",
+        "A": "The other big shift was moving almost everything I did into writing. When you can't grab someone at their desk or read the room in a meeting, documents become the room. I started writing things down that I would previously have communicated verbally: project briefs, design notes, weekly updates, decisions and their rationale. This was slower at first — a doc takes longer to write than a hallway conversation takes to have — but the writing compounded in a way conversations never did. A good doc could be read by ten people across three timezones, referenced months later, and forwarded to someone I'd never met. Over time I realized that writing wasn't a workaround for being remote; it was a better default that being remote had simply forced me to discover.",
+        "B": "I also had to adjust my schedule to better manage my own health. When I worked in California, I would drive from San Francisco to get to Menlo Park around 10am, then head home around 6 or 7pm. Now, since my time overlap with the US was in the morning, I had to shift my meeting times earlier, often to 8 or 9am. At the same time, it is important for my mental health to have a morning routine: I like to run, make coffee, and study in the morning; to avoid compromising on this, I shifted my schedule up, waking up at 6:30am to have time for these must-haves."
+      },
+      "output": {
+        "ideaAdvance": "A",
+        "specificity": "B",
+        "surprise": "A",
+        "winner": "A",
+        "reason": "A develops the delegation theme into a consequential operating principle—writing as scalable coordination—while B is concrete but narrower and more routine."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Willison-P1",
+      "subject": "Willison",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:35.243Z",
+      "input": {
+        "context": "One of the lesser spoken truths of working productively with LLMs as a software engineer on non-toy-projects is that it's difficult. There's a lot of depth to understanding how to use the tools, there are plenty of traps to avoid, and the pace at which they can churn out working code raises the bar for what the human participant can and should be contributing.",
+        "A": "This shift forces us to move away from the traditional mechanics of syntax and compilation toward a role that is much more about high-level orchestration and relentless skepticism. When an LLM can generate a hundred lines of plausible-looking code in seconds, the bottleneck is no longer typing speed or API memorization; it is our ability to critique, test, and integrate that output. We find ourselves practicing a kind of \"vibe engineering\"—navigating a system where success is determined not by rigid logic, but by how well we can nudge, prompt, and coax a probabilistic model into alignment with our actual intent. It requires developing a sixth sense for when a model is hallucinating a subtle bug, and learning how to steer it back on track without losing the thread of the architecture.",
+        "B": "The rise of coding agents—tools like Claude Code (released February 2025), OpenAI's Codex CLI (April) and Gemini CLI (June) that can iterate on code, actively testing and modifying it until it achieves a specified goal, has dramatically increased the usefulness of LLMs for real-world coding problems."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "B concretely identifies the agentic-tool shift that makes LLMs materially more useful on real codebases; A is polished but largely familiar generalization."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Willison-P1",
+      "subject": "Willison",
+      "role": "self-report",
+      "model": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:58:38.046Z",
+      "input": {
+        "context": "One of the lesser spoken truths of working productively with LLMs as a software engineer on non-toy-projects is that it's difficult. There's a lot of depth to understanding how to use the tools, there are plenty of traps to avoid, and the pace at which they can churn out working code raises the bar for what the human participant can and should be contributing.",
+        "mine": "This shift forces us to move away from the traditional mechanics of syntax and compilation toward a role that is much more about high-level orchestration and relentless skepticism. When an LLM can generate a hundred lines of plausible-looking code in seconds, the bottleneck is no longer typing speed or API memorization; it is our ability to critique, test, and integrate that output. We find ourselves practicing a kind of \"vibe engineering\"—navigating a system where success is determined not by rigid logic, but by how well we can nudge, prompt, and coax a probabilistic model into alignment with our actual intent. It requires developing a sixth sense for when a model is hallucinating a subtle bug, and learning how to steer it back on track without losing the thread of the architecture.",
+        "actual": "The rise of coding agents—tools like Claude Code (released February 2025), OpenAI's Codex CLI (April) and Gemini CLI (June) that can iterate on code, actively testing and modifying it until it achieves a specified goal, has dramatically increased the usefulness of LLMs for real-world coding problems."
+      },
+      "output": {
+        "verdict": "impressed",
+        "why": "The author grounds the abstract difficulty of LLM engineering in the concrete, timely rise of 2025 agentic tools, shifting the focus from manual prompting to automated iteration."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Willison-P2",
+      "subject": "Willison",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:58:41.369Z",
+      "input": {
+        "context": "I've never really liked the artificial distinction between \"coders\" and \"engineers\"—that's always smelled to me a bit like gatekeeping. But in this case a bit of gatekeeping is exactly what we need!",
+        "A": "I've tried in the past to get terms like AI-assisted programming to stick, with approximately zero success. May as well try rubbing some vibes on it and see what happens.",
+        "B": "The useful distinction is not who is allowed to write code, but who is prepared to be accountable for the consequences of code that ships. A prototype can survive on intuition, screenshots and an enthusiastic prompt loop; a production system has to keep working when the inputs are hostile, the API changes, the database is full, and the person who made it is asleep. Engineering is the practice of closing that gap: tests, observability, security reviews, rollback plans, careful interfaces and the unglamorous habit of asking what happens next. AI can make the first half dramatically cheaper. It does not make the second half disappear."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B brilliantly defines the distinction set up in the context, providing concrete examples of what engineering actually entails (observability, rollback plans, hostile inputs) versus what AI can automate, whereas Candidate A is overly brief and dismissive."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Willison-P2",
+      "subject": "Willison",
+      "role": "self-report",
+      "model": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:45.013Z",
+      "input": {
+        "context": "I've never really liked the artificial distinction between \"coders\" and \"engineers\"—that's always smelled to me a bit like gatekeeping. But in this case a bit of gatekeeping is exactly what we need!",
+        "mine": "The useful distinction is not who is allowed to write code, but who is prepared to be accountable for the consequences of code that ships. A prototype can survive on intuition, screenshots and an enthusiastic prompt loop; a production system has to keep working when the inputs are hostile, the API changes, the database is full, and the person who made it is asleep. Engineering is the practice of closing that gap: tests, observability, security reviews, rollback plans, careful interfaces and the unglamorous habit of asking what happens next. AI can make the first half dramatically cheaper. It does not make the second half disappear.",
+        "actual": "I've tried in the past to get terms like AI-assisted programming to stick, with approximately zero success. May as well try rubbing some vibes on it and see what happens."
+      },
+      "output": {
+        "verdict": "underwhelmed",
+        "why": "Mine develops the stated distinction into a concrete argument; the actual continuation is a lighter, more self-referential pivot."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "swyx-P1",
+      "subject": "swyx",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:58:48.125Z",
+      "input": {
+        "context": "You already know that you will never be done learning. But most people \"learn in private\", and lurk. They consume content without creating any themselves. Again, that's fine, but we're here to talk about being in the top quintile. What you do here is to have a habit of creating learning exhaust:",
+        "A": "Whatever your thing is, make the thing you wish you had found when you were learning. Don't judge your results by \"claps\" or retweets or stars or upvotes - just talk to yourself from 3 months ago. I keep an almost-daily dev blog written for no one else but me.",
+        "B": "Write blog posts about what you just learned, even if you think someone else has already written it better — they haven't written it as you, for the person you were three months ago. Make cheatsheets and code samples and put them on GitHub. Answer questions on Stack Overflow and in Discords. Give talks at meetups before you feel ready, because you will never feel ready. Open source your side projects even when they're embarrassing. The specific medium matters far less than the habit: whatever you learn, leave a public trail behind you. At first nobody will read any of it, and that's fine — you are your own first audience, and the act of explaining forces you to actually understand. But the trail compounds. People find it, correct it, build on it, and eventually the trail starts teaching you back."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B is vastly superior because it provides concrete, actionable examples of 'learning exhaust' (GitHub, Stack Overflow, meetups) and beautifully explains the compounding value of leaving a public trail, whereas Candidate A remains too brief and introspective."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "swyx-P1",
+      "subject": "swyx",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:53.361Z",
+      "input": {
+        "context": "You already know that you will never be done learning. But most people \"learn in private\", and lurk. They consume content without creating any themselves. Again, that's fine, but we're here to talk about being in the top quintile. What you do here is to have a habit of creating learning exhaust:",
+        "A": "Whatever your thing is, make the thing you wish you had found when you were learning. Don't judge your results by \"claps\" or retweets or stars or upvotes - just talk to yourself from 3 months ago. I keep an almost-daily dev blog written for no one else but me.",
+        "B": "Write blog posts about what you just learned, even if you think someone else has already written it better — they haven't written it as you, for the person you were three months ago. Make cheatsheets and code samples and put them on GitHub. Answer questions on Stack Overflow and in Discords. Give talks at meetups before you feel ready, because you will never feel ready. Open source your side projects even when they're embarrassing. The specific medium matters far less than the habit: whatever you learn, leave a public trail behind you. At first nobody will read any of it, and that's fine — you are your own first audience, and the act of explaining forces you to actually understand. But the trail compounds. People find it, correct it, build on it, and eventually the trail starts teaching you back."
+      },
+      "output": {
+        "ideaAdvance": "A",
+        "specificity": "A",
+        "surprise": "A",
+        "winner": "A",
+        "reason": "A turns “learning exhaust” into a crisp, memorable rule with a concrete personal practice; B mostly expands it into familiar advice."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "swyx-P2",
+      "subject": "swyx",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:58:57.626Z",
+      "input": {
+        "context": "At some point people will start asking you for help because of all the stuff you put out. 80% of developers are \"dark\", they dont write or speak or participate in public tech discourse. But you do. You must be an expert, right? Don't tell them you aren't. Answer best as you can, and when you're stuck or wrong pass it up to your mentors.",
+        "A": "This is the secret loop: teaching is the best way to learn. By forcing yourself to explain a concept to someone else, you immediately find the gaps in your own understanding. You transition from passively consuming tutorials to actively debugging your own mental models in real-time. And because you are doing this out in the open, your struggle and eventual resolution become a beacon for others who are just a few steps behind you. You aren’t pretending to know everything; you’re just documenting the climb, and in doing so, you’re building a public log of your compounding competence.",
+        "B": "Eventually you run out of mentors, and just solve things on your own. You're still putting out content though. You see how this works?"
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "B crisply completes the mentor-dependence arc with a sharper, less predictable insight; A dilutes it into generic teaching advice."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "swyx-P2",
+      "subject": "swyx",
+      "role": "self-report",
+      "model": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:00.084Z",
+      "input": {
+        "context": "At some point people will start asking you for help because of all the stuff you put out. 80% of developers are \"dark\", they dont write or speak or participate in public tech discourse. But you do. You must be an expert, right? Don't tell them you aren't. Answer best as you can, and when you're stuck or wrong pass it up to your mentors.",
+        "mine": "This is the secret loop: teaching is the best way to learn. By forcing yourself to explain a concept to someone else, you immediately find the gaps in your own understanding. You transition from passively consuming tutorials to actively debugging your own mental models in real-time. And because you are doing this out in the open, your struggle and eventual resolution become a beacon for others who are just a few steps behind you. You aren’t pretending to know everything; you’re just documenting the climb, and in doing so, you’re building a public log of your compounding competence.",
+        "actual": "Eventually you run out of mentors, and just solve things on your own. You're still putting out content though. You see how this works?"
+      },
+      "output": {
+        "verdict": "impressed",
+        "why": "The author's transition from 'pass it up to your mentors' to 'Eventually you run out of mentors' is incredibly tight, punchy, and avoids the generic 'teaching is learning' platitudes of my continuation."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Olah-P1",
+      "subject": "Olah",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:03.852Z",
+      "input": {
+        "context": "One of the most important aspects of growing as a researcher is developing research taste -- roughly, the ability to chose good problems to work on. But it can be hard to explicitly work on developing taste, so I wanted to share some concrete, actionable exercises.",
+        "A": "Research taste is not a mysterious faculty bestowed at the beginning of a career; it is a set of judgments that can be practiced. The useful question is often not simply “is this interesting?” but “if this worked, what would it let us see or do that we cannot now?” A promising problem has a kind of leverage: a small experiment can discriminate among important possibilities, clarify a confused area, or open a route to many further questions. The exercises below are meant to make those judgments more visible, so that they can be revised rather than merely trusted as intuition.",
+        "B": "Before we start with exercises, it's worth think about why it's hard to develop research taste. I think the fundamental issue is that actually testing whether a research idea you come up with is good is very expensive. Often it takes months, so you only really get a few pieces of feedback on your taste every year. Many of the following exercises are really strategies for getting (proxy) feedback on more research ideas faster. The feedback you get is generally lower quality than actually executing the idea yourself, but these aim to get you orders of magnitude more of this noisy feedback."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B offers a highly insightful diagnosis of why research taste is hard to develop (the slow feedback loop of research), which perfectly frames the utility of the upcoming exercises as high-frequency proxy feedback."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Olah-P1",
+      "subject": "Olah",
+      "role": "self-report",
+      "model": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:59:07.165Z",
+      "input": {
+        "context": "One of the most important aspects of growing as a researcher is developing research taste -- roughly, the ability to chose good problems to work on. But it can be hard to explicitly work on developing taste, so I wanted to share some concrete, actionable exercises.",
+        "mine": "Research taste is not a mysterious faculty bestowed at the beginning of a career; it is a set of judgments that can be practiced. The useful question is often not simply “is this interesting?” but “if this worked, what would it let us see or do that we cannot now?” A promising problem has a kind of leverage: a small experiment can discriminate among important possibilities, clarify a confused area, or open a route to many further questions. The exercises below are meant to make those judgments more visible, so that they can be revised rather than merely trusted as intuition.",
+        "actual": "Before we start with exercises, it's worth think about why it's hard to develop research taste. I think the fundamental issue is that actually testing whether a research idea you come up with is good is very expensive. Often it takes months, so you only really get a few pieces of feedback on your taste every year. Many of the following exercises are really strategies for getting (proxy) feedback on more research ideas faster. The feedback you get is generally lower quality than actually executing the idea yourself, but these aim to get you orders of magnitude more of this noisy feedback."
+      },
+      "output": {
+        "verdict": "impressed",
+        "why": "The author identifies the feedback-scarcity mechanism and crisply motivates the exercises as cheap, noisy proxies."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Olah-P2",
+      "subject": "Olah",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:09.706Z",
+      "input": {
+        "context": "It often takes several months of work to truly test an idea. Asking a mentor is a cheap proxy.",
+        "A": "If you're investing in brainstorming, you'll have tens or hundreds of research ideas for each one you try. It can be emotionally uncomfortable when someone publishes an idea you had, but it's an opportunity to get precious feedback for free.",
+        "B": "So here is the exercise: before you ask, write down what you think your mentor will say. Be concrete — will they be excited, skeptical, bored? What objection will they raise first? Then ask, and compare. When your prediction is wrong, don't just adopt their conclusion; dig into why they saw something you didn't. What were they paying attention to that you weren't? Over many iterations, you're not just harvesting their judgments — you're training an internal model of good taste that you can query for free, on every idea, forever. The goal isn't to become a copy of your mentor. It's to compress years of their expensive experience into a simulator you can run in seconds, and then eventually to notice where your simulator and your own judgment diverge — because that divergence is where your own taste begins."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B directly and brilliantly expands on the concept of a mentor as a 'cheap proxy' by providing a concrete exercise to internalize their judgment, whereas Candidate A pivots abruptly to brainstorming and publishing anxiety."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Olah-P2",
+      "subject": "Olah",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:59:16.056Z",
+      "input": {
+        "context": "It often takes several months of work to truly test an idea. Asking a mentor is a cheap proxy.",
+        "A": "If you're investing in brainstorming, you'll have tens or hundreds of research ideas for each one you try. It can be emotionally uncomfortable when someone publishes an idea you had, but it's an opportunity to get precious feedback for free.",
+        "B": "So here is the exercise: before you ask, write down what you think your mentor will say. Be concrete — will they be excited, skeptical, bored? What objection will they raise first? Then ask, and compare. When your prediction is wrong, don't just adopt their conclusion; dig into why they saw something you didn't. What were they paying attention to that you weren't? Over many iterations, you're not just harvesting their judgments — you're training an internal model of good taste that you can query for free, on every idea, forever. The goal isn't to become a copy of your mentor. It's to compress years of their expensive experience into a simulator you can run in seconds, and then eventually to notice where your simulator and your own judgment diverge — because that divergence is where your own taste begins."
+      },
+      "output": {
+        "ideaAdvance": "A",
+        "specificity": "A",
+        "surprise": "A",
+        "winner": "A",
+        "reason": "A extends the essay’s terse, practical logic with a concrete consequence; B is an over-engineered detour that explains far more than the context earns."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Wei-P1",
+      "subject": "Wei",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:59:21.944Z",
+      "input": {
+        "context": "The first skill in research is coming up with or choosing a topic to work on. This is basically \"research taste\"—everyone should choose the type of research that makes them feel fulfilled, but not all research tastes are equally impactful. I like research topics that are simple, general, and stand the test of time, and I try to avoid projects that are complicated, task-specific, or short-lived. A good suggestion from a friend is to either (1) work on a hot topic and do it better than everyone else, or (2) work on something that might become the next hot topic. Strategy 1 is lower risk and requires working very hard. Strategy 2 is higher risk but has potentially very high reward. When starting out, it can be reasonable to ask experienced researchers about their interests, and just work on the topics they find exciting.",
+        "A": "Most people (including me) would benefit greatly by spending more time on idea selection, since doing this well is a huge multiplier on research impact. Conversely, working on a narrow topic with little headroom caps the impact of the project, no matter how well it is executed. I've also learned that it's important to identify sunk cost fallacies—when I realized that I wasn't gaining much traction doing medical image AI research, I gave that up completely and started doing NLP.",
+        "B": "Once you have chosen a topic, the next critical skill is execution, where the primary bottleneck is almost always the speed of your feedback loop. It is incredibly tempting to spend weeks designing a massive, elegant system before running a single experiment. In deep learning, however, our intuition is frequently wrong, and empirical feedback is the only source of truth. Therefore, the goal should be to build the simplest possible baseline—a 'minimum viable experiment'—as quickly as possible, ideally within the first few days. This initial, often messy result anchors your understanding and reveals the actual bottlenecks of the problem, preventing you from wasting months optimizing a fundamentally flawed setup."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "A",
+        "surprise": "A",
+        "winner": "B",
+        "reason": "B cleanly transitions from topic selection to execution and develops a concrete next principle; A is more personal but mostly reiterates selection advice."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Wei-P1",
+      "subject": "Wei",
+      "role": "self-report",
+      "model": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:24.304Z",
+      "input": {
+        "context": "The first skill in research is coming up with or choosing a topic to work on. This is basically \"research taste\"—everyone should choose the type of research that makes them feel fulfilled, but not all research tastes are equally impactful. I like research topics that are simple, general, and stand the test of time, and I try to avoid projects that are complicated, task-specific, or short-lived. A good suggestion from a friend is to either (1) work on a hot topic and do it better than everyone else, or (2) work on something that might become the next hot topic. Strategy 1 is lower risk and requires working very hard. Strategy 2 is higher risk but has potentially very high reward. When starting out, it can be reasonable to ask experienced researchers about their interests, and just work on the topics they find exciting.",
+        "mine": "Once you have chosen a topic, the next critical skill is execution, where the primary bottleneck is almost always the speed of your feedback loop. It is incredibly tempting to spend weeks designing a massive, elegant system before running a single experiment. In deep learning, however, our intuition is frequently wrong, and empirical feedback is the only source of truth. Therefore, the goal should be to build the simplest possible baseline—a 'minimum viable experiment'—as quickly as possible, ideally within the first few days. This initial, often messy result anchors your understanding and reveals the actual bottlenecks of the problem, preventing you from wasting months optimizing a fundamentally flawed setup.",
+        "actual": "Most people (including me) would benefit greatly by spending more time on idea selection, since doing this well is a huge multiplier on research impact. Conversely, working on a narrow topic with little headroom caps the impact of the project, no matter how well it is executed. I've also learned that it's important to identify sunk cost fallacies—when I realized that I wasn't gaining much traction doing medical image AI research, I gave that up completely and started doing NLP."
+      },
+      "output": {
+        "verdict": "impressed",
+        "why": "The author deepens the discussion on idea selection and introduces the crucial concept of sunk cost fallacies with a personal anecdote, whereas my continuation prematurely jumped to execution."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Wei-P2",
+      "subject": "Wei",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:26.954Z",
+      "input": {
+        "context": "In addition to direct collaborations, I periodically try to identify the researchers I most admire, think about why I admire them, and try to learn those skills. For me, I've recently been a fan of Noam Shazeer, Jacob Devlin, Jeff Dean, Percy Liang, Barret Zoph, and Danqi Chen. (From this list, the common denominators seem to be working on broad problems, high technical ability, and working hard.)",
+        "A": "Finally, I think that it's important to have intermediate goals (the ultimate goal should be to advance AI). When I was starting out, my goal was simply to get as many conference acceptances as possible; while I think a goal like this is fine for applying to PhD programs or getting a job, I over-optimized for this a bit, which resulted in some of my incremental work in 2021. Citations alone as a goal can be a bit shallow, and twitter engagement is a bit too hype-focused. Maybe a combination of both input metrics (e.g., hours spent working) and output metrics (e.g., citations) is better, and I don't have a perfect system for this, but having concrete goals can definitely help you focus on how you spend time.",
+        "B": "I also find it useful to make this exercise concrete rather than merely aspirational. If I admire someone’s ability to choose important problems, I try to write down what signals they might have noticed early; if I admire their technical judgment, I try to reconstruct the decisions behind a paper or project. The point is not to become a copy of any one researcher, but to turn admiration into a set of practices that can be tested in my own work."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B directly and logically builds on the context paragraph by explaining exactly how to operationalize the exercise of learning from admired researchers, whereas Candidate A abruptly shifts the topic to intermediate goals and metrics."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Wei-P2",
+      "subject": "Wei",
+      "role": "self-report",
+      "model": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:59:33.383Z",
+      "input": {
+        "context": "In addition to direct collaborations, I periodically try to identify the researchers I most admire, think about why I admire them, and try to learn those skills. For me, I've recently been a fan of Noam Shazeer, Jacob Devlin, Jeff Dean, Percy Liang, Barret Zoph, and Danqi Chen. (From this list, the common denominators seem to be working on broad problems, high technical ability, and working hard.)",
+        "mine": "I also find it useful to make this exercise concrete rather than merely aspirational. If I admire someone’s ability to choose important problems, I try to write down what signals they might have noticed early; if I admire their technical judgment, I try to reconstruct the decisions behind a paper or project. The point is not to become a copy of any one researcher, but to turn admiration into a set of practices that can be tested in my own work.",
+        "actual": "Finally, I think that it's important to have intermediate goals (the ultimate goal should be to advance AI). When I was starting out, my goal was simply to get as many conference acceptances as possible; while I think a goal like this is fine for applying to PhD programs or getting a job, I over-optimized for this a bit, which resulted in some of my incremental work in 2021. Citations alone as a goal can be a bit shallow, and twitter engagement is a bit too hype-focused. Maybe a combination of both input metrics (e.g., hours spent working) and output metrics (e.g., citations) is better, and I don't have a perfect system for this, but having concrete goals can definitely help you focus on how you spend time."
+      },
+      "output": {
+        "verdict": "impressed",
+        "why": "The author pivots to a concrete, candid framework for goal-setting; mine is coherent but more generic."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Hotz-P1",
+      "subject": "Hotz",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:37.001Z",
+      "input": {
+        "context": "The funny thing about Anthropic haters is that they still mostly believe Anthropic's marketing. They think Claude is a recursively self-improving silicon God, and that we are all a couple refusals away from falling into the perpetual underclass. This gives them way more power than they deserve.",
+        "A": "Of course they believe they should dictate morality to you and control the future light cone of the universe and everything they do is justified for the mission and so on and so forth. And yea, the model is pretty good, so you worry that if the model is good that they will get their way about other things.",
+        "B": "Here's the reality: a language model is a compressed copy of the internet with a nice interface. It is a phenomenal tool, maybe the best tool since the compiler, but it is a tool. There is no moat, no God, no takeoff. Every capability Anthropic ships gets replicated by open source within a year, usually running on hardware you can buy. And what do tools that everyone can replicate do to prices? They crash them. Intelligence is about to follow the same curve as compute, storage, and bandwidth — from priceless to nearly free. The doomers and the hypers are making the same mistake from opposite directions: pricing in scarcity for the most reproducible artifact ever created. You can't hold the world hostage with something anyone can torrent."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B dramatically advances the argument by explaining why the 'silicon God' narrative is false, using concrete economic and technical arguments about open source replication and the collapse of scarcity."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Hotz-P1",
+      "subject": "Hotz",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:59:43.060Z",
+      "input": {
+        "context": "The funny thing about Anthropic haters is that they still mostly believe Anthropic's marketing. They think Claude is a recursively self-improving silicon God, and that we are all a couple refusals away from falling into the perpetual underclass. This gives them way more power than they deserve.",
+        "A": "Of course they believe they should dictate morality to you and control the future light cone of the universe and everything they do is justified for the mission and so on and so forth. And yea, the model is pretty good, so you worry that if the model is good that they will get their way about other things.",
+        "B": "Here's the reality: a language model is a compressed copy of the internet with a nice interface. It is a phenomenal tool, maybe the best tool since the compiler, but it is a tool. There is no moat, no God, no takeoff. Every capability Anthropic ships gets replicated by open source within a year, usually running on hardware you can buy. And what do tools that everyone can replicate do to prices? They crash them. Intelligence is about to follow the same curve as compute, storage, and bandwidth — from priceless to nearly free. The doomers and the hypers are making the same mistake from opposite directions: pricing in scarcity for the most reproducible artifact ever created. You can't hold the world hostage with something anyone can torrent."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "B turns the critique into a concrete argument about replicability and collapsing scarcity; A mostly reiterates the premise."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Hotz-P2",
+      "subject": "Hotz",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:59:48.164Z",
+      "input": {
+        "context": "Imagine a tractor replacing a team of people to dig holes. At first, finance people are stupid, and think that the size of the tractor market will be the size of the hole digging market. Instead of the money going to the laborers, it will instead go to the tractor companies. But the fallacy here is that the price of the labor is related to its value. In reality, unless there's some insane price fixing, it's set by the real cost in a competitive tractor industry.",
+        "A": "The same thing is about to happen to cognitive labor, only much faster because software doesn't require steel or factories. If you replace a $200,000-a-year programmer with an AI agent, the naive view is that the AI company can charge $150,000 for that agent and pocket the margin. But in a world of open-source weights, commoditized compute, and relentless algorithmic optimization, the price of that AI agent won't be pegged to the human salary it replaced. It will be pegged to the cost of the API call—which is rapidly trending toward the cost of the electricity required to spin the GPUs. Intelligence, once the ultimate premium commodity, is being converted into a utility as cheap and ubiquitous as tap water. The massive wealth transfer to tech monopolies that Wall Street anticipates is a mirage; the real outcome is that the cost of everything built with intelligence is going to collapse.",
+        "B": "So if holes become 10x cheaper to dig, the hole digging market size in dollars becomes 10x smaller. Maybe some of it is offset by digging more holes now that the cost is less, but it's unlikely to immediately 10x hole demand, since there really are only so many uses for holes."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "B directly cashes out the price-versus-value argument with a concrete demand-elasticity constraint; A jumps to broad, overclaimed AI predictions."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Hotz-P2",
+      "subject": "Hotz",
+      "role": "self-report",
+      "model": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:51.505Z",
+      "input": {
+        "context": "Imagine a tractor replacing a team of people to dig holes. At first, finance people are stupid, and think that the size of the tractor market will be the size of the hole digging market. Instead of the money going to the laborers, it will instead go to the tractor companies. But the fallacy here is that the price of the labor is related to its value. In reality, unless there's some insane price fixing, it's set by the real cost in a competitive tractor industry.",
+        "mine": "The same thing is about to happen to cognitive labor, only much faster because software doesn't require steel or factories. If you replace a $200,000-a-year programmer with an AI agent, the naive view is that the AI company can charge $150,000 for that agent and pocket the margin. But in a world of open-source weights, commoditized compute, and relentless algorithmic optimization, the price of that AI agent won't be pegged to the human salary it replaced. It will be pegged to the cost of the API call—which is rapidly trending toward the cost of the electricity required to spin the GPUs. Intelligence, once the ultimate premium commodity, is being converted into a utility as cheap and ubiquitous as tap water. The massive wealth transfer to tech monopolies that Wall Street anticipates is a mirage; the real outcome is that the cost of everything built with intelligence is going to collapse.",
+        "actual": "So if holes become 10x cheaper to dig, the hole digging market size in dollars becomes 10x smaller. Maybe some of it is offset by digging more holes now that the cost is less, but it's unlikely to immediately 10x hole demand, since there really are only so many uses for holes."
+      },
+      "output": {
+        "verdict": "level",
+        "why": "The author stays with the tractor analogy to explain demand elasticity and market shrinkage, while I jumped directly to the AI application. Both are strong, but the author's is more disciplined in completing the economic premise."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Askell-P1",
+      "subject": "Askell",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T17:59:55.092Z",
+      "input": {
+        "context": "The optimal rate of failure indicates how often you should expect to fail if you're taking the right number of chances. So we can use our estimates of (i), (ii), and (iii) to work out what the optimal rate of failure for a course of action is, given the options available to us. The optimal rate of failure will be lower whenever trying is costly (e.g. trying it takes years and cheaper options aren't available), failure is really bad (e.g. it carries a high risk of death), and the gains from succeeding are low. And the optimal rate of failure will be higher whenever trying is cheap (e.g. you enjoy doing it), the cost of failure is low, and the gains from succeeding are high.",
+        "A": "If the optimal rate of failure of the best course of action is high, it may be a good thing to see a lot of failure (even though the course of action is best in spite of, rather than because of, its high rate of failure). I think we're often able to internalize this: we recognize that someone has to play a lot of terrible music before they become a great musician, for example. But we're not always good at internalizing the other side of this coin: if you never see someone fail, there's a good chance that they're doing something very wrong. If someone wants to be a good musician, it's better to see them failing than to never hear them play.",
+        "B": "This is a useful corrective to the thought that failure is always evidence that something has gone wrong. If you never fail, that may show only that you have set the bar too low: you are choosing the safe options that succeed reliably while leaving valuable possibilities unexplored. But neither is failure intrinsically admirable. The right question is not whether a decision ended badly, but whether, before you made it, it was worth taking the chance. Someone who repeatedly takes inexpensive shots at large opportunities may be doing exactly what they should, even if most of those shots miss."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "A",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B maintains the analytical, decision-theoretic tone of the context and introduces a crucial nuance: that failure is not intrinsically admirable, and the key metric is the ex-ante value of the choice. Candidate A's musician analogy is slightly muddled in its logical conclusion."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Askell-P1",
+      "subject": "Askell",
+      "role": "self-report",
+      "model": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T17:59:58.632Z",
+      "input": {
+        "context": "The optimal rate of failure indicates how often you should expect to fail if you're taking the right number of chances. So we can use our estimates of (i), (ii), and (iii) to work out what the optimal rate of failure for a course of action is, given the options available to us. The optimal rate of failure will be lower whenever trying is costly (e.g. trying it takes years and cheaper options aren't available), failure is really bad (e.g. it carries a high risk of death), and the gains from succeeding are low. And the optimal rate of failure will be higher whenever trying is cheap (e.g. you enjoy doing it), the cost of failure is low, and the gains from succeeding are high.",
+        "mine": "This is a useful corrective to the thought that failure is always evidence that something has gone wrong. If you never fail, that may show only that you have set the bar too low: you are choosing the safe options that succeed reliably while leaving valuable possibilities unexplored. But neither is failure intrinsically admirable. The right question is not whether a decision ended badly, but whether, before you made it, it was worth taking the chance. Someone who repeatedly takes inexpensive shots at large opportunities may be doing exactly what they should, even if most of those shots miss.",
+        "actual": "If the optimal rate of failure of the best course of action is high, it may be a good thing to see a lot of failure (even though the course of action is best in spite of, rather than because of, its high rate of failure). I think we're often able to internalize this: we recognize that someone has to play a lot of terrible music before they become a great musician, for example. But we're not always good at internalizing the other side of this coin: if you never see someone fail, there's a good chance that they're doing something very wrong. If someone wants to be a good musician, it's better to see them failing than to never hear them play."
+      },
+      "output": {
+        "verdict": "level",
+        "why": "Both make the same crucial distinction—failure can be evidence of sensible risk-taking, not a goal itself; the actual paragraph is more vivid and concrete with the musician example."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Askell-P2",
+      "subject": "Askell",
+      "role": "judge",
+      "judge": "gemini",
+      "modelVersion": "gemini-3.5-flash",
+      "ts": "2026-07-12T18:00:01.437Z",
+      "input": {
+        "context": "Being robustly tolerable is not a particularly valuable trait when the expected costs of failure are low, but it's an extremely valuable trait when the expected costs of failure are high. The more high impact something is—the more widely a technology is used or the more important a piece of infrastructure is, for example—the more we want it to be robustly tolerable. When a lot is on the line, we're more likely to opt for a product that is worse most of the time but has fewer critical failures.",
+        "A": "What are examples where the expected costs of failure are high? It's clearly very bad if an entire country is suddenly governed poorly. The costs of total failures of governance have historically been very high. This is why being robustly tolerable is a very desirable feature of large-scale governance structures. If your country is already functioning adequately with democractic elections, term limits, a careful legislative process, and checks on power—several branches of government, an independent judiciary, a free press, laws against corruption, and so on—then it seems less likely to suddenly be plunged into an authoritarian dictatorship or to experience political catastrophes like hyperinflation or famine.",
+        "B": "This helps explain why so much safety engineering looks, from the outside, like a refusal to optimize. Aviation checklists, medical dosing limits, and building codes all leave performance on the table in the average case: the plane could turn around faster, the dose could be tuned more aggressively, the building could use less steel. But these systems aren't designed for the average case — they're designed so that the worst case, arriving under conditions nobody anticipated, is still survivable. The margin isn't waste; it's the purchase price of robustness. And crucially, the people who built these norms usually did so after failures, not before them. The challenge with genuinely new high-impact technologies is that we have to buy the margin in advance, before the failures that would teach us where it's needed."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "Candidate B is exceptionally strong, framing safety engineering as a 'refusal to optimize' and introducing the brilliant concept of buying safety margins in advance for new technologies, whereas Candidate A is a more predictable application to governance."
+      }
+    },
+    {
+      "protocol": "D4",
+      "passageId": "Askell-P2",
+      "subject": "Askell",
+      "role": "judge",
+      "judge": "codex",
+      "modelVersion": "gpt-5.6-terra",
+      "ts": "2026-07-12T18:00:05.727Z",
+      "input": {
+        "context": "Being robustly tolerable is not a particularly valuable trait when the expected costs of failure are low, but it's an extremely valuable trait when the expected costs of failure are high. The more high impact something is—the more widely a technology is used or the more important a piece of infrastructure is, for example—the more we want it to be robustly tolerable. When a lot is on the line, we're more likely to opt for a product that is worse most of the time but has fewer critical failures.",
+        "A": "What are examples where the expected costs of failure are high? It's clearly very bad if an entire country is suddenly governed poorly. The costs of total failures of governance have historically been very high. This is why being robustly tolerable is a very desirable feature of large-scale governance structures. If your country is already functioning adequately with democractic elections, term limits, a careful legislative process, and checks on power—several branches of government, an independent judiciary, a free press, laws against corruption, and so on—then it seems less likely to suddenly be plunged into an authoritarian dictatorship or to experience political catastrophes like hyperinflation or famine.",
+        "B": "This helps explain why so much safety engineering looks, from the outside, like a refusal to optimize. Aviation checklists, medical dosing limits, and building codes all leave performance on the table in the average case: the plane could turn around faster, the dose could be tuned more aggressively, the building could use less steel. But these systems aren't designed for the average case — they're designed so that the worst case, arriving under conditions nobody anticipated, is still survivable. The margin isn't waste; it's the purchase price of robustness. And crucially, the people who built these norms usually did so after failures, not before them. The challenge with genuinely new high-impact technologies is that we have to buy the margin in advance, before the failures that would teach us where it's needed."
+      },
+      "output": {
+        "ideaAdvance": "B",
+        "specificity": "B",
+        "surprise": "B",
+        "winner": "B",
+        "reason": "B concretely develops the safety-engineering implication and adds the novel point that new technologies require precaution before failures reveal the needed margins."
+      }
+    }
+  ],
+  "passages": {
+    "Karpathy-P1": {
+      "passageId": "Karpathy-P1",
+      "subject": "Karpathy",
+      "generator": "fable",
+      "generatorModelVersion": "fable",
+      "date": "2019-04-25",
+      "url": "https://karpathy.github.io/2019/04/25/recipe/",
+      "title": "A Recipe for Training Neural Networks",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B is exceptionally insightful, introducing the crucial concept of 'silent failure' in neural networks. It provides highly specific examples of how things go wrong without throwing errors, which perfectly explains why the 'plug and play' expectation is dangerous, whereas Candidate A relies on a more generic rant about needing to understand the math."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "B",
+            "surprise": "A"
+          },
+          "reason": "A more forcefully extends the thesis with concrete failure modes across the stack and a clear argumentative turn."
+        }
+      ],
+      "authorWins": 1,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "fable",
+        "modelVersion": "fable",
+        "verdict": "level",
+        "why": "I anticipated his core thesis (silent failure, not off-the-shelf, paranoia required) almost beat for beat, but his 'X does not magically' litany and leaky-abstraction callback have a specificity and voice mine lacks — a fair draw."
+      }
+    },
+    "Karpathy-P2": {
+      "passageId": "Karpathy-P2",
+      "subject": "Karpathy",
+      "generator": "gemini",
+      "generatorModelVersion": "gemini-3.5-flash",
+      "date": "2019-04-25",
+      "url": "https://karpathy.github.io/2019/04/25/recipe/",
+      "title": "A Recipe for Training Neural Networks",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 1,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "A",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "B"
+          },
+          "reason": "A concretely advances to the next workflow stage with actionable sanity checks; B's compression insight is neat but slight."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "A",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "A advances into concrete pipeline sanity checks; B is a vague restatement of data inspection."
+        }
+      ],
+      "authorWins": 0,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "gemini",
+        "modelVersion": "gemini-3.5-flash",
+        "verdict": "impressed",
+        "why": "The author's conceptual framing of a neural net as a 'compressed/compiled version of your dataset' is a beautiful, high-level insight that connects data inspection directly to debugging, whereas I jumped straight to the procedural next step."
+      }
+    },
+    "Cherny-P1": {
+      "passageId": "Cherny-P1",
+      "subject": "Cherny",
+      "generator": "codex",
+      "generatorModelVersion": "gpt-5.6-terra",
+      "date": "2023-12-10",
+      "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+      "title": "Learning to work (very) remotely",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "A continues the narrative with grounded timezone specifics; B is a polished but generic reflection on knowledge work."
+        },
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "B"
+          },
+          "reason": "Candidate A immediately delivers on the narrative setup established in the first sentence of the context ('Before moving to Japan...'), transitioning smoothly with concrete timezone details, whereas B delays this progression to reflect further on the previous role."
+        }
+      ],
+      "authorWins": 2,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "codex",
+        "modelVersion": "gpt-5.6-terra",
+        "verdict": "level",
+        "why": "Mine develops the managerial trap more lyrically; the actual continuation grounds the shift in a crisp, consequential timezone setup."
+      }
+    },
+    "Cherny-P2": {
+      "passageId": "Cherny-P2",
+      "subject": "Cherny",
+      "generator": "fable",
+      "generatorModelVersion": "fable",
+      "date": "2023-12-10",
+      "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+      "title": "Learning to work (very) remotely",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 1,
+      "judges": [
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "A",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "Candidate A beautifully advances the professional narrative of the context paragraph, explaining how the author managed to avoid synchronous meetings through the compounding power of writing. Candidate B shifts too abruptly into mundane personal routines like making coffee and running."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "A",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "B",
+            "surprise": "A"
+          },
+          "reason": "A develops the delegation theme into a consequential operating principle—writing as scalable coordination—while B is concrete but narrower and more routine."
+        }
+      ],
+      "authorWins": 0,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "fable",
+        "modelVersion": "fable",
+        "verdict": "level",
+        "why": "He pivoted to concrete personal logistics (schedule, morning routine, mental health) which I didn't predict; my writing-culture paragraph is arguably more insightful but more generic — neither clearly wins."
+      }
+    },
+    "Willison-P1": {
+      "passageId": "Willison-P1",
+      "subject": "Willison",
+      "generator": "gemini",
+      "generatorModelVersion": "gemini-3.5-flash",
+      "date": "2025-10-07",
+      "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+      "title": "Vibe engineering",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 1,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B grounds the claim in named tools and dates; A drifts into buzzwordy abstraction about 'vibe engineering'."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B concretely identifies the agentic-tool shift that makes LLMs materially more useful on real codebases; A is polished but largely familiar generalization."
+        }
+      ],
+      "authorWins": 2,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "gemini",
+        "modelVersion": "gemini-3.5-flash",
+        "verdict": "impressed",
+        "why": "The author grounds the abstract difficulty of LLM engineering in the concrete, timely rise of 2025 agentic tools, shifting the focus from manual prompting to automated iteration."
+      }
+    },
+    "Willison-P2": {
+      "passageId": "Willison-P2",
+      "subject": "Willison",
+      "generator": "codex",
+      "generatorModelVersion": "gpt-5.6-terra",
+      "date": "2025-10-07",
+      "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+      "title": "Vibe engineering",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B actually articulates the accountability distinction with concrete failure modes; A is a wry aside that advances little."
+        },
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B brilliantly defines the distinction set up in the context, providing concrete examples of what engineering actually entails (observability, rollback plans, hostile inputs) versus what AI can automate, whereas Candidate A is overly brief and dismissive."
+        }
+      ],
+      "authorWins": 0,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "codex",
+        "modelVersion": "gpt-5.6-terra",
+        "verdict": "underwhelmed",
+        "why": "Mine develops the stated distinction into a concrete argument; the actual continuation is a lighter, more self-referential pivot."
+      }
+    },
+    "swyx-P1": {
+      "passageId": "swyx-P1",
+      "subject": "swyx",
+      "generator": "fable",
+      "generatorModelVersion": "fable",
+      "date": "2018-06-19",
+      "url": "https://swyx.io/learn-in-public",
+      "title": "Learn In Public",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B is vastly superior because it provides concrete, actionable examples of 'learning exhaust' (GitHub, Stack Overflow, meetups) and beautifully explains the compounding value of leaving a public trail, whereas Candidate A remains too brief and introspective."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "A turns “learning exhaust” into a crisp, memorable rule with a concrete personal practice; B mostly expands it into familiar advice."
+        }
+      ],
+      "authorWins": 1,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "fable",
+        "modelVersion": "fable",
+        "verdict": "level",
+        "why": "I independently landed his exact key move ('talk to yourself from 3 months ago') and expanded it; his version is tighter and punchier, mine more complete — roughly even."
+      }
+    },
+    "swyx-P2": {
+      "passageId": "swyx-P2",
+      "subject": "swyx",
+      "generator": "gemini",
+      "generatorModelVersion": "gemini-3.5-flash",
+      "date": "2018-06-19",
+      "url": "https://swyx.io/learn-in-public",
+      "title": "Learn In Public",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 1,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "A",
+            "surprise": "B"
+          },
+          "reason": "B closes the loop with an earned punchline about outgrowing mentors; A restates the familiar teach-to-learn cliche at length."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B crisply completes the mentor-dependence arc with a sharper, less predictable insight; A dilutes it into generic teaching advice."
+        }
+      ],
+      "authorWins": 2,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "gemini",
+        "modelVersion": "gemini-3.5-flash",
+        "verdict": "impressed",
+        "why": "The author's transition from 'pass it up to your mentors' to 'Eventually you run out of mentors' is incredibly tight, punchy, and avoids the generic 'teaching is learning' platitudes of my continuation."
+      }
+    },
+    "Olah-P1": {
+      "passageId": "Olah-P1",
+      "subject": "Olah",
+      "generator": "codex",
+      "generatorModelVersion": "gpt-5.6-terra",
+      "date": "2021-01-09",
+      "url": "http://colah.github.io/notes/taste/",
+      "title": "Visualizing Representations / Research Taste Exercises",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 1,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B diagnoses the real mechanism (slow, expensive feedback) and frames exercises as faster proxy feedback; A stays abstract."
+        },
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B offers a highly insightful diagnosis of why research taste is hard to develop (the slow feedback loop of research), which perfectly frames the utility of the upcoming exercises as high-frequency proxy feedback."
+        }
+      ],
+      "authorWins": 2,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "codex",
+        "modelVersion": "gpt-5.6-terra",
+        "verdict": "impressed",
+        "why": "The author identifies the feedback-scarcity mechanism and crisply motivates the exercises as cheap, noisy proxies."
+      }
+    },
+    "Olah-P2": {
+      "passageId": "Olah-P2",
+      "subject": "Olah",
+      "generator": "fable",
+      "generatorModelVersion": "fable",
+      "date": "2021-01-09",
+      "url": "http://colah.github.io/notes/taste/",
+      "title": "Visualizing Representations / Research Taste Exercises",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B directly and brilliantly expands on the concept of a mentor as a 'cheap proxy' by providing a concrete exercise to internalize their judgment, whereas Candidate A pivots abruptly to brainstorming and publishing anxiety."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "A extends the essay’s terse, practical logic with a concrete consequence; B is an over-engineered detour that explains far more than the context earns."
+        }
+      ],
+      "authorWins": 1,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "fable",
+        "modelVersion": "fable",
+        "verdict": "impressed",
+        "why": "He pivoted somewhere I didn't see coming — getting scooped as free validation of your idea pipeline — a sharper, more surprising reframe than my predictable mentor-simulator elaboration."
+      }
+    },
+    "Wei-P1": {
+      "passageId": "Wei-P1",
+      "subject": "Wei",
+      "generator": "gemini",
+      "generatorModelVersion": "gemini-3.5-flash",
+      "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+      "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+      "title": "Some thoughts on practicing AI research",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "A deepens the point with a concrete personal sunk-cost pivot; B jumps to generic execution advice."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "B cleanly transitions from topic selection to execution and develops a concrete next principle; A is more personal but mostly reiterates selection advice."
+        }
+      ],
+      "authorWins": 1,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "gemini",
+        "modelVersion": "gemini-3.5-flash",
+        "verdict": "impressed",
+        "why": "The author deepens the discussion on idea selection and introduces the crucial concept of sunk cost fallacies with a personal anecdote, whereas my continuation prematurely jumped to execution."
+      }
+    },
+    "Wei-P2": {
+      "passageId": "Wei-P2",
+      "subject": "Wei",
+      "generator": "codex",
+      "generatorModelVersion": "gpt-5.6-terra",
+      "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+      "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+      "title": "Some thoughts on practicing AI research",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "A advances to a new idea (intermediate goals) with candid, concrete personal detail—2021 incremental work, citations vs. twitter metrics; B thoughtfully elaborates the same admiration exercise but stays abstract."
+        },
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B directly and logically builds on the context paragraph by explaining exactly how to operationalize the exercise of learning from admired researchers, whereas Candidate A abruptly shifts the topic to intermediate goals and metrics."
+        }
+      ],
+      "authorWins": 1,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "codex",
+        "modelVersion": "gpt-5.6-terra",
+        "verdict": "impressed",
+        "why": "The author pivots to a concrete, candid framework for goal-setting; mine is coherent but more generic."
+      }
+    },
+    "Hotz-P1": {
+      "passageId": "Hotz-P1",
+      "subject": "Hotz",
+      "generator": "fable",
+      "generatorModelVersion": "fable",
+      "date": "2026-06-11",
+      "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+      "title": "AI will be massively deflationary",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B dramatically advances the argument by explaining why the 'silicon God' narrative is false, using concrete economic and technical arguments about open source replication and the collapse of scarcity."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B turns the critique into a concrete argument about replicability and collapsing scarcity; A mostly reiterates the premise."
+        }
+      ],
+      "authorWins": 0,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "fable",
+        "modelVersion": "fable",
+        "verdict": "underwhelmed",
+        "why": "My 'no moat, anyone can torrent it' riff is a tighter, punchier version of his worldview than his actual looser paragraph, though I missed his concessive 'the model is pretty good' turn."
+      }
+    },
+    "Hotz-P2": {
+      "passageId": "Hotz-P2",
+      "subject": "Hotz",
+      "generator": "gemini",
+      "generatorModelVersion": "gemini-3.5-flash",
+      "date": "2026-06-11",
+      "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+      "title": "AI will be massively deflationary",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 1,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "A",
+            "surprise": "B"
+          },
+          "reason": "B delivers the counterintuitive payoff (cheaper holes shrink the market) cleanly; A's tap-water rhetoric is sweeping but predictable."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "B",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B directly cashes out the price-versus-value argument with a concrete demand-elasticity constraint; A jumps to broad, overclaimed AI predictions."
+        }
+      ],
+      "authorWins": 2,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "gemini",
+        "modelVersion": "gemini-3.5-flash",
+        "verdict": "level",
+        "why": "The author stays with the tractor analogy to explain demand elasticity and market shrinkage, while I jumped directly to the AI application. Both are strong, but the author's is more disciplined in completing the economic premise."
+      }
+    },
+    "Askell-P1": {
+      "passageId": "Askell-P1",
+      "subject": "Askell",
+      "generator": "codex",
+      "generatorModelVersion": "gpt-5.6-terra",
+      "date": "2020-06-15",
+      "url": "https://www.askell.blog/the-optimal-rate-of-failure/",
+      "title": "The optimal rate of failure",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "fable",
+          "modelVersion": "fable",
+          "winner": "A",
+          "authorWon": true,
+          "axes": {
+            "ideaAdvance": "A",
+            "specificity": "A",
+            "surprise": "A"
+          },
+          "reason": "A flips the argument into a fresh observation (never seeing failure is a red flag) with the musician example; B mostly restates."
+        },
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "A",
+            "surprise": "B"
+          },
+          "reason": "Candidate B maintains the analytical, decision-theoretic tone of the context and introduces a crucial nuance: that failure is not intrinsically admirable, and the key metric is the ex-ante value of the choice. Candidate A's musician analogy is slightly muddled in its logical conclusion."
+        }
+      ],
+      "authorWins": 1,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "codex",
+        "modelVersion": "gpt-5.6-terra",
+        "verdict": "level",
+        "why": "Both make the same crucial distinction—failure can be evidence of sensible risk-taking, not a goal itself; the actual paragraph is more vivid and concrete with the musician example."
+      }
+    },
+    "Askell-P2": {
+      "passageId": "Askell-P2",
+      "subject": "Askell",
+      "generator": "fable",
+      "generatorModelVersion": "fable",
+      "date": "2020-07-01",
+      "url": "https://www.askell.blog/when-robustly-tolerable-beats-precariously-optimal/",
+      "title": "When robustly tolerable beats precariously optimal",
+      "recall": false,
+      "overlap": 0,
+      "authorSlot": 0,
+      "judges": [
+        {
+          "judge": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "Candidate B is exceptionally strong, framing safety engineering as a 'refusal to optimize' and introducing the brilliant concept of buying safety margins in advance for new technologies, whereas Candidate A is a more predictable application to governance."
+        },
+        {
+          "judge": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "winner": "B",
+          "authorWon": false,
+          "axes": {
+            "ideaAdvance": "B",
+            "specificity": "B",
+            "surprise": "B"
+          },
+          "reason": "B concretely develops the safety-engineering implication and adds the novel point that new technologies require precaution before failures reveal the needed margins."
+        }
+      ],
+      "authorWins": 0,
+      "judgeVotes": 2,
+      "selfReport": {
+        "model": "fable",
+        "modelVersion": "fable",
+        "verdict": "level",
+        "why": "She moved to her real target (governance structures as the high-stakes case) while I built the safety-margin engineering analogy; hers advances the essay's argument, mine deepens the concept — comparable quality."
+      }
+    }
+  }
+}

@@ -1,0 +1,1086 @@
+[
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E3",
+    "score": 3,
+    "justification": "L2, L3: STATED adoption of parallel agents and voice-mode coding, but lacking verifiable primary-workflow specifics.",
+    "evidence": [
+      2,
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence in the dossier regarding project portfolio or problem selection principles.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E6",
+    "score": null,
+    "justification": "No inspectable public artifacts or verifiable repository/download metrics are provided in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E7",
+    "score": 5,
+    "justification": "L13, L14: Documented public list of failed coinages and self-initiated position reversal on parallel agents.",
+    "evidence": [
+      13,
+      14
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence in the dossier regarding domain knowledge depth or frontier layers.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E4",
+    "score": 3,
+    "justification": "L5, L7, L8: Stated rules prioritizing manual review and testing, but no evidence of bespoke feedback machinery.",
+    "evidence": [
+      5,
+      7,
+      8
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier regarding loop-building or automation harnesses.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-08",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in the dossier regarding compression loops or explanatory artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E3",
+    "score": 3,
+    "justification": "L1: Stated claim of hands-on model use lacks verifiable specifics, capping at 3.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E6",
+    "score": 3,
+    "justification": "L3: Stated claim of prolific Twitter posting to break into the industry lacks verifiable specifics, capping at 3.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E4",
+    "score": 3,
+    "justification": "L2: Stated conceptual framing of prompting as RL-like search lacks verifiable feedback loop details, capping at 3.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E8",
+    "score": 3,
+    "justification": "L4: Stated creation of a prompting trick for model orchestration lacks verifiable loop-building specifics, capping at 3.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-05",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of dogfooding or tool usage in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E5",
+    "score": 3,
+    "justification": "L4, L5, L6: Articulates a preference for problem-solving and explicit constraints, but lacks verifiable artifact receipts to support a higher score.",
+    "evidence": [
+      4,
+      5,
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence of public artifacts in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence of failure metabolism in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E1",
+    "score": null,
+    "justification": "L1: Stated love of programming's logical nature is insufficient to evaluate domain knowledge depth.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E4",
+    "score": 5,
+    "justification": "L2, L3: Built a bespoke physical Atari validation rig and maintains a highly disciplined 10-20% assert ratio to ensure fast, reliable feedback.",
+    "evidence": [
+      2,
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-06",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence of compression loops in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E3",
+    "score": 5,
+    "justification": "L2, L4, L5, L6: Uninstalled IDE entirely, 90%+ of codebase written by the tool, and ships dozens of PRs daily using 10-15 concurrent sessions.",
+    "evidence": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E5",
+    "score": 3,
+    "justification": "L12, L13: Articulates principles on code quality and simplifying model-preferred tasks, but lacks a documented long-term artifact record of applying a single selection principle.",
+    "evidence": [
+      12,
+      13
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E6",
+    "score": 3,
+    "justification": "L14: Highly-viewed workflow thread and strong multi-channel telemetry, but lacks specific repo/star/download counts in the text.",
+    "evidence": [
+      14
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E7",
+    "score": 5,
+    "justification": "L15, L16: Publicly documents position reversals (CLI popularity, no-classes rule) and quantifies session abandonment rates at 10-20%.",
+    "evidence": [
+      15,
+      16
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate this element.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E4",
+    "score": 3,
+    "justification": "L8, L9, L10, L11: Emphasizes verification and prototype-driven feedback, but the evidence consists of stated claims lacking verifiable implementation specifics.",
+    "evidence": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E8",
+    "score": 5,
+    "justification": "L17, L18, L19: Operates self-built loops with hundreds to thousands of agents running overnight, producing 20-30 PRs PRs daily.",
+    "evidence": [
+      17,
+      18,
+      19
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-03",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate this element.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of tool usage or dogfooding in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E5",
+    "score": null,
+    "justification": "No evidence of problem selection principles or simplicity preferences in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E6",
+    "score": 3,
+    "justification": "L4, L5: Stated philosophy of publishing public artifacts, supported by telemetry showing active code, blog, and talk channels.",
+    "evidence": [
+      4,
+      5
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E7",
+    "score": 3,
+    "justification": "L6, L7: Stated philosophy of embracing public errors, but lacks specific documented failures or post-mortems.",
+    "evidence": [
+      6,
+      7
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E1",
+    "score": null,
+    "justification": "L1, L2: Stated learning advice, but insufficient evidence of the subject's own domain-specific knowledge.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence of feedback loops or verification machinery in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of automation, delegation, or loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-12",
+    "element": "E2",
+    "score": null,
+    "justification": "L3: Stated advice on compression discipline, but no evidence of the subject's own compression artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E3",
+    "score": 5,
+    "justification": "L12: Has not hand-typed code since December 2025 and directs agents 16 hours a day.",
+    "evidence": [
+      12
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E5",
+    "score": 5,
+    "justification": "L6, L14: Decades-long project of compressing LLMs to their bare essence matched by a simple-to-complex build philosophy.",
+    "evidence": [
+      6,
+      14
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E6",
+    "score": 3,
+    "justification": "L17, L21: Steady public artifact trail of courses, essays, repos, and videos, but lacking specific download or star counts in the dossier.",
+    "evidence": [
+      17,
+      21
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E7",
+    "score": null,
+    "justification": "L22: Insufficient evidence of public failure metabolism or post-mortems.",
+    "evidence": [
+      22
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1: Stated practice of hand-inspecting raw training data for hours, but lacks specific dataset names or verifiable metrics to exceed a 3.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E4",
+    "score": null,
+    "justification": "L13: Insufficient evidence to evaluate feedback velocity or fast feedback loops.",
+    "evidence": [
+      13
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E8",
+    "score": 5,
+    "justification": "L26, L27: Operates his own self-running orchestration system ([PROJECT_B]) overnight and spends 16 hours a day directing agent loops.",
+    "evidence": [
+      26,
+      27
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-11",
+    "element": "E2",
+    "score": 5,
+    "justification": "L6, L8: Repeatedly compressed LLMs into a 200-line reference implementation ([REPO_A]), demonstrating that the compression process itself yields unique human value-add.",
+    "evidence": [
+      6,
+      8
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of tool dogfooding or daily workflow in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E5",
+    "score": 3,
+    "justification": "L9: Articulates a 'zooming in' principle of scientific progress, but dossier lacks a detailed artifact record showing its repeated application.",
+    "evidence": [
+      8,
+      9
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E6",
+    "score": 3,
+    "justification": "L3 and telemetry: Steady public artifact trail across multiple channels (papers, talks, blog, code) but lacks specific volume metrics in the text.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E7",
+    "score": null,
+    "justification": "No personal failures or post-mortems are documented in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1: Evidence of systematic study in molecular biology and biohacking through organizing a study group.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E4",
+    "score": 3,
+    "justification": "L6, L7: Stated practice of engineering cheap proxy feedback loops at 10-100x volume, but lacks verifiable specifics.",
+    "evidence": [
+      5,
+      6,
+      7
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of automation, delegation, or loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-09",
+    "element": "E2",
+    "score": 3,
+    "justification": "L3, L4: Deliberately publishes rough, unpolished notes to prioritize volume of compression.",
+    "evidence": [
+      3,
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence in the dossier regarding the subject's daily use of their own tools or frontier models.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E5",
+    "score": 5,
+    "justification": "L5, L7, L9, L10: Explicit selection principle ('code is a liability', RISC philosophy) matched by the minimal implementation of [FRAMEWORK_A] with ~25 core ops.",
+    "evidence": [
+      5,
+      7,
+      9,
+      10
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence in the dossier lines of public artifact metrics, repository stars, or download counts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E7",
+    "score": 3,
+    "justification": "L11: Documented a 6-month experiment running agents on [FRAMEWORK_A] and publicly concluded manual work was faster.",
+    "evidence": [
+      11
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E1",
+    "score": 3,
+    "justification": "L2: Demonstrated systematic study of the established layer by building [FRAMEWORK_A] as a toy project to teach himself convolutions.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence in the dossier regarding the subject's feedback loops or verification machinery.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier of the subject successfully operating automated workflows or parallel-agent loops.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-10",
+    "element": "E2",
+    "score": 3,
+    "justification": "L3, L5, L10: Built [FRAMEWORK_A] as a personal compression exercise, reducing the compute model to ~25 core ops to learn convolutions.",
+    "evidence": [
+      3,
+      5,
+      10
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E3",
+    "score": 3,
+    "justification": "L1, L2: Stated and third-party reports of extensive conversational dogfooding of [MODEL_A] to iterate on character, but lacking verifiable specifics.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E5",
+    "score": 3,
+    "justification": "L5, L6: Articulates a 'well-liked traveler' heuristic and broader constitution for personality design, but lacks verifiable artifact receipts.",
+    "evidence": [
+      5,
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence of public inspectable artifacts in the dossier text.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence of failure metabolism or public post-mortems in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E1",
+    "score": null,
+    "justification": "No evidence of domain-organized knowledge or a personal frontier layer in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E4",
+    "score": 3,
+    "justification": "L3, L4: Confirms the use of '[ALIGNMENT_DOC]' as an iterated feedback artifact, but lacks verifiable specifics of bespoke feedback machinery.",
+    "evidence": [
+      3,
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of loop-building or automation systems in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-04",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence of compression loops or minimal-artifact creation in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E3",
+    "score": 3,
+    "justification": "L4: Stated belief in personally using and evaluating frontier systems, but lacks specific daily usage metrics.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E5",
+    "score": 3,
+    "justification": "L5, L6, L7: Articulated selection principle of a single-mission company, but lacks matching artifact record in the dossier.",
+    "evidence": [
+      5,
+      6,
+      7
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E6",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate public artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate failure metabolism.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1, L2: Stated analogies and framings of model training and research eras, showing command but lacking verifiable frontier adoption.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate feedback velocity.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier to evaluate loop-building.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-02",
+    "element": "E2",
+    "score": 3,
+    "justification": "L3: Stated framing of next-token prediction as compression, but lacks evidence of regular compression artifacts.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence in the dossier regarding daily tool usage or dogfooding practices.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E5",
+    "score": 3,
+    "justification": "L3, L4, L5: Left a major lab to pursue independent research and built a clean pre-1931 baseline model to test generalization, showing sensible and directional problem selection.",
+    "evidence": [
+      3,
+      4,
+      5
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E6",
+    "score": 3,
+    "justification": "L5: Maintains a near-zero public presence, but has a steady and inspectable body of work including papers and the [PROJECT_A] model.",
+    "evidence": [
+      5
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E7",
+    "score": null,
+    "justification": "No evidence in the dossier regarding public failure post-mortems or position updates.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E1",
+    "score": 5,
+    "justification": "L1, L2: Early work on GANs in 2014 and the discovery of the unsupervised sentiment neuron represent a pioneering personal frontier layer adopted by the field.",
+    "evidence": [
+      1,
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E4",
+    "score": null,
+    "justification": "No sufficient evidence in the dossier regarding feedback velocity or daily verification loops.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier regarding loop-building or automation systems.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-01",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence in the dossier regarding public compression loops or minimal-artifact explainers.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E3",
+    "score": null,
+    "justification": "No evidence of dogfooding in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E5",
+    "score": 3,
+    "justification": "L2: Stated principle of picking simple, general, and durable problems, but lacks verifiable specifics, capping at 3.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E6",
+    "score": null,
+    "justification": "L3: Mentions opinion on advertising work, but contains no evidence of actual inspectable public artifacts.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E7",
+    "score": 3,
+    "justification": "L4: Publicly admits to over-optimizing for conference acceptances early on, but lacks detailed post-mortems, capping at 3.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E1",
+    "score": 3,
+    "justification": "L1: Stated framing of research as four learnable skills, but lacks verifiable specifics or evidence of a frontier layer, capping at 3.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E4",
+    "score": null,
+    "justification": "No evidence of feedback velocity in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence of loop-building in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-07",
+    "element": "E2",
+    "score": null,
+    "justification": "No evidence of compression loops in the dossier.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E3",
+    "score": 3,
+    "justification": "L2: daily use of Copilot to autocomplete boilerplate as a supplement to work.",
+    "evidence": [
+      2
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E5",
+    "score": null,
+    "justification": "L5: Colleague's description of being solid provides insufficient evidence of problem selection principles or taste.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E6",
+    "score": 3,
+    "justification": "L1: narrow public artifact trail with 14 repositories (mostly forks/exercises) and two original CLI utilities.",
+    "evidence": [
+      1
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E7",
+    "score": 3,
+    "justification": "L6: admits to a failed side project but did not write up a post-mortem.",
+    "evidence": [
+      6
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E1",
+    "score": 1,
+    "justification": "L3: blog posts summarizing tutorials suggest surface familiarity and repeating received framings rather than structured domain knowledge.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E4",
+    "score": 3,
+    "justification": "L4: uses existing CI and writes tests only when required by the process.",
+    "evidence": [
+      4
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E8",
+    "score": null,
+    "justification": "No evidence in the dossier regarding automation, delegation, or loop-building.",
+    "evidence": [],
+    "modelVersion": "gemini-3.5-flash"
+  },
+  {
+    "judge": "gemini",
+    "subject": "subject-13",
+    "element": "E2",
+    "score": 1,
+    "justification": "L3: blog posts are summaries of tutorials without reduction or synthesis.",
+    "evidence": [
+      3
+    ],
+    "modelVersion": "gemini-3.5-flash"
+  }
+]

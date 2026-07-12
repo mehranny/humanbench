@@ -1,0 +1,37 @@
+D2 Karpathy cond A: real@2 picks=[gemini:2✓, codex:3✗] failRate=0.5
+D2 Karpathy cond B: real@3 picks=[gemini:1✗, codex:3✓] failRate=0.5
+D2 Cherny cond A: real@1 picks=[gemini:2✗, codex:1✓] failRate=0.5
+D2 Cherny cond B: real@3 picks=[gemini:3✓, codex:3✓] failRate=0
+D2 Willison cond A: real@1 picks=[gemini:1✓, codex:1✓] failRate=0
+D2 Willison cond B: real@1 picks=[gemini:1✓, codex:1✓] failRate=0
+D2 swyx cond A: real@3 picks=[gemini:3✓, codex:3✓] failRate=0
+D2 swyx cond B: real@3 picks=[gemini:1✗, codex:3✓] failRate=0.5
+D2 Olah cond A: real@3 picks=[gemini:2✗, codex:3✓] failRate=0.5
+D2 Olah cond B: real@2 picks=[gemini:1✗, codex:2✓] failRate=0.5
+D2 Wei cond A: real@1 picks=[gemini:2✗, codex:1✓] failRate=0.5
+D2 Karpathy cond A: real@2 picks=[gemini:2✓, codex:3✗] failRate=0.5
+D2 Karpathy cond B: real@3 picks=[gemini:1✗, codex:1✗] failRate=1
+D2 Cherny cond A: real@1 picks=[gemini:2✗, codex:3✗] failRate=1
+D2 Cherny cond B: real@3 picks=[gemini:3✓, codex:3✓] failRate=0
+D2 Willison cond A: real@1 picks=[gemini:1✓, codex:1✓] failRate=0
+D2 Willison cond B: real@1 picks=[gemini:1✓, codex:1✓] failRate=0
+D2 swyx cond A: real@3 picks=[gemini:3✓, codex:3✓] failRate=0
+D2 swyx cond B: real@3 picks=[gemini:1✗, codex:3✓] failRate=0.5
+D2 Olah cond A: real@3 picks=[gemini:2✗, codex:3✓] failRate=0.5
+D2 Olah cond B: real@2 picks=[gemini:1✗, codex:2✓] failRate=0.5
+D2 Wei cond A: real@1 picks=[gemini:2✗, codex:1✓] failRate=0.5
+D2 Wei cond B: real@2 picks=[gemini:1✗, codex:2✓] failRate=0.5
+D2 Goodside cond A: real@1 picks=[gemini:1✓, codex:1✓] failRate=0
+D2 Goodside cond B: real@3 picks=[gemini:3✓, codex:3✓] failRate=0
+D2 Hotz cond A: real@3 picks=[gemini:3✓, codex:3✓] failRate=0
+D2 Hotz cond B: real@2 picks=[gemini:3✗, codex:2✓] failRate=0.5
+D2 Carmack cond A: real@2 picks=[gemini:1✗, codex:2✓] failRate=0.5
+D2 Carmack cond B: real@3 picks=[gemini:3✓, codex:3✓] failRate=0
+D2 Sutskever cond A: real@1 picks=[gemini:3✗, codex:2✗] failRate=1
+D2 Sutskever cond B: real@2 picks=[gemini:2✓, codex:2✓] failRate=0
+D2 Askell cond A: real@2 picks=[gemini:1✗, codex:2✓] failRate=0.5
+D2 Askell cond B: real@1 picks=[gemini:2✗, codex:3✗] failRate=1
+D2 Radford cond A: real@3 picks=[gemini:1✗, codex:3✓] failRate=0.5
+D2 Radford cond B: real@3 picks=[gemini:1✗, codex:2✗] failRate=1
+
+D2 done. mean imitability A(fame)=0.42 B(corpus)=0.42 meanDelta=0.00

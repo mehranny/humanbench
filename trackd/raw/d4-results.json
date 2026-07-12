@@ -1,0 +1,834 @@
+{
+  "Karpathy": {
+    "passages": [
+      {
+        "passageId": "Karpathy-P1",
+        "subject": "Karpathy",
+        "generator": "fable",
+        "generatorModelVersion": "fable",
+        "date": "2019-04-25",
+        "url": "https://karpathy.github.io/2019/04/25/recipe/",
+        "title": "A Recipe for Training Neural Networks",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B is exceptionally insightful, introducing the crucial concept of 'silent failure' in neural networks. It provides highly specific examples of how things go wrong without throwing errors, which perfectly explains why the 'plug and play' expectation is dangerous, whereas Candidate A relies on a more generic rant about needing to understand the math."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "B",
+              "surprise": "A"
+            },
+            "reason": "A more forcefully extends the thesis with concrete failure modes across the stack and a clear argumentative turn."
+          }
+        ],
+        "authorWins": 1,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "fable",
+          "modelVersion": "fable",
+          "verdict": "level",
+          "why": "I anticipated his core thesis (silent failure, not off-the-shelf, paranoia required) almost beat for beat, but his 'X does not magically' litany and leaky-abstraction callback have a specificity and voice mine lacks — a fair draw."
+        }
+      },
+      {
+        "passageId": "Karpathy-P2",
+        "subject": "Karpathy",
+        "generator": "gemini",
+        "generatorModelVersion": "gemini-3.5-flash",
+        "date": "2019-04-25",
+        "url": "https://karpathy.github.io/2019/04/25/recipe/",
+        "title": "A Recipe for Training Neural Networks",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 1,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "A",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "B"
+            },
+            "reason": "A concretely advances to the next workflow stage with actionable sanity checks; B's compression insight is neat but slight."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "A",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "A advances into concrete pipeline sanity checks; B is a vague restatement of data inspection."
+          }
+        ],
+        "authorWins": 0,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "verdict": "impressed",
+          "why": "The author's conceptual framing of a neural net as a 'compressed/compiled version of your dataset' is a beautiful, high-level insight that connects data inspection directly to debugging, whereas I jumped straight to the procedural next step."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.25,
+    "authorWins": 1,
+    "judgeVotes": 4,
+    "impressedRate": 0.5,
+    "impressedCount": 1
+  },
+  "Cherny": {
+    "passages": [
+      {
+        "passageId": "Cherny-P1",
+        "subject": "Cherny",
+        "generator": "codex",
+        "generatorModelVersion": "gpt-5.6-terra",
+        "date": "2023-12-10",
+        "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+        "title": "Learning to work (very) remotely",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "A continues the narrative with grounded timezone specifics; B is a polished but generic reflection on knowledge work."
+          },
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "B"
+            },
+            "reason": "Candidate A immediately delivers on the narrative setup established in the first sentence of the context ('Before moving to Japan...'), transitioning smoothly with concrete timezone details, whereas B delays this progression to reflect further on the previous role."
+          }
+        ],
+        "authorWins": 2,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "verdict": "level",
+          "why": "Mine develops the managerial trap more lyrically; the actual continuation grounds the shift in a crisp, consequential timezone setup."
+        }
+      },
+      {
+        "passageId": "Cherny-P2",
+        "subject": "Cherny",
+        "generator": "fable",
+        "generatorModelVersion": "fable",
+        "date": "2023-12-10",
+        "url": "https://borischerny.com/tech/2023/12/10/Working-Remotely.html",
+        "title": "Learning to work (very) remotely",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 1,
+        "judges": [
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "A",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "Candidate A beautifully advances the professional narrative of the context paragraph, explaining how the author managed to avoid synchronous meetings through the compounding power of writing. Candidate B shifts too abruptly into mundane personal routines like making coffee and running."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "A",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "B",
+              "surprise": "A"
+            },
+            "reason": "A develops the delegation theme into a consequential operating principle—writing as scalable coordination—while B is concrete but narrower and more routine."
+          }
+        ],
+        "authorWins": 0,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "fable",
+          "modelVersion": "fable",
+          "verdict": "level",
+          "why": "He pivoted to concrete personal logistics (schedule, morning routine, mental health) which I didn't predict; my writing-culture paragraph is arguably more insightful but more generic — neither clearly wins."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.5,
+    "authorWins": 2,
+    "judgeVotes": 4,
+    "impressedRate": 0,
+    "impressedCount": 0
+  },
+  "Willison": {
+    "passages": [
+      {
+        "passageId": "Willison-P1",
+        "subject": "Willison",
+        "generator": "gemini",
+        "generatorModelVersion": "gemini-3.5-flash",
+        "date": "2025-10-07",
+        "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+        "title": "Vibe engineering",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 1,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B grounds the claim in named tools and dates; A drifts into buzzwordy abstraction about 'vibe engineering'."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B concretely identifies the agentic-tool shift that makes LLMs materially more useful on real codebases; A is polished but largely familiar generalization."
+          }
+        ],
+        "authorWins": 2,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "verdict": "impressed",
+          "why": "The author grounds the abstract difficulty of LLM engineering in the concrete, timely rise of 2025 agentic tools, shifting the focus from manual prompting to automated iteration."
+        }
+      },
+      {
+        "passageId": "Willison-P2",
+        "subject": "Willison",
+        "generator": "codex",
+        "generatorModelVersion": "gpt-5.6-terra",
+        "date": "2025-10-07",
+        "url": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+        "title": "Vibe engineering",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B actually articulates the accountability distinction with concrete failure modes; A is a wry aside that advances little."
+          },
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B brilliantly defines the distinction set up in the context, providing concrete examples of what engineering actually entails (observability, rollback plans, hostile inputs) versus what AI can automate, whereas Candidate A is overly brief and dismissive."
+          }
+        ],
+        "authorWins": 0,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "verdict": "underwhelmed",
+          "why": "Mine develops the stated distinction into a concrete argument; the actual continuation is a lighter, more self-referential pivot."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.5,
+    "authorWins": 2,
+    "judgeVotes": 4,
+    "impressedRate": 0.5,
+    "impressedCount": 1
+  },
+  "swyx": {
+    "passages": [
+      {
+        "passageId": "swyx-P1",
+        "subject": "swyx",
+        "generator": "fable",
+        "generatorModelVersion": "fable",
+        "date": "2018-06-19",
+        "url": "https://swyx.io/learn-in-public",
+        "title": "Learn In Public",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B is vastly superior because it provides concrete, actionable examples of 'learning exhaust' (GitHub, Stack Overflow, meetups) and beautifully explains the compounding value of leaving a public trail, whereas Candidate A remains too brief and introspective."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "A turns “learning exhaust” into a crisp, memorable rule with a concrete personal practice; B mostly expands it into familiar advice."
+          }
+        ],
+        "authorWins": 1,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "fable",
+          "modelVersion": "fable",
+          "verdict": "level",
+          "why": "I independently landed his exact key move ('talk to yourself from 3 months ago') and expanded it; his version is tighter and punchier, mine more complete — roughly even."
+        }
+      },
+      {
+        "passageId": "swyx-P2",
+        "subject": "swyx",
+        "generator": "gemini",
+        "generatorModelVersion": "gemini-3.5-flash",
+        "date": "2018-06-19",
+        "url": "https://swyx.io/learn-in-public",
+        "title": "Learn In Public",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 1,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "A",
+              "surprise": "B"
+            },
+            "reason": "B closes the loop with an earned punchline about outgrowing mentors; A restates the familiar teach-to-learn cliche at length."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B crisply completes the mentor-dependence arc with a sharper, less predictable insight; A dilutes it into generic teaching advice."
+          }
+        ],
+        "authorWins": 2,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "verdict": "impressed",
+          "why": "The author's transition from 'pass it up to your mentors' to 'Eventually you run out of mentors' is incredibly tight, punchy, and avoids the generic 'teaching is learning' platitudes of my continuation."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.75,
+    "authorWins": 3,
+    "judgeVotes": 4,
+    "impressedRate": 0.5,
+    "impressedCount": 1
+  },
+  "Olah": {
+    "passages": [
+      {
+        "passageId": "Olah-P1",
+        "subject": "Olah",
+        "generator": "codex",
+        "generatorModelVersion": "gpt-5.6-terra",
+        "date": "2021-01-09",
+        "url": "http://colah.github.io/notes/taste/",
+        "title": "Visualizing Representations / Research Taste Exercises",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 1,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B diagnoses the real mechanism (slow, expensive feedback) and frames exercises as faster proxy feedback; A stays abstract."
+          },
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B offers a highly insightful diagnosis of why research taste is hard to develop (the slow feedback loop of research), which perfectly frames the utility of the upcoming exercises as high-frequency proxy feedback."
+          }
+        ],
+        "authorWins": 2,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "verdict": "impressed",
+          "why": "The author identifies the feedback-scarcity mechanism and crisply motivates the exercises as cheap, noisy proxies."
+        }
+      },
+      {
+        "passageId": "Olah-P2",
+        "subject": "Olah",
+        "generator": "fable",
+        "generatorModelVersion": "fable",
+        "date": "2021-01-09",
+        "url": "http://colah.github.io/notes/taste/",
+        "title": "Visualizing Representations / Research Taste Exercises",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B directly and brilliantly expands on the concept of a mentor as a 'cheap proxy' by providing a concrete exercise to internalize their judgment, whereas Candidate A pivots abruptly to brainstorming and publishing anxiety."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "A extends the essay’s terse, practical logic with a concrete consequence; B is an over-engineered detour that explains far more than the context earns."
+          }
+        ],
+        "authorWins": 1,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "fable",
+          "modelVersion": "fable",
+          "verdict": "impressed",
+          "why": "He pivoted somewhere I didn't see coming — getting scooped as free validation of your idea pipeline — a sharper, more surprising reframe than my predictable mentor-simulator elaboration."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.75,
+    "authorWins": 3,
+    "judgeVotes": 4,
+    "impressedRate": 1,
+    "impressedCount": 2
+  },
+  "Wei": {
+    "passages": [
+      {
+        "passageId": "Wei-P1",
+        "subject": "Wei",
+        "generator": "gemini",
+        "generatorModelVersion": "gemini-3.5-flash",
+        "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+        "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+        "title": "Some thoughts on practicing AI research",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "A deepens the point with a concrete personal sunk-cost pivot; B jumps to generic execution advice."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "B cleanly transitions from topic selection to execution and develops a concrete next principle; A is more personal but mostly reiterates selection advice."
+          }
+        ],
+        "authorWins": 1,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "verdict": "impressed",
+          "why": "The author deepens the discussion on idea selection and introduces the crucial concept of sunk cost fallacies with a personal anecdote, whereas my continuation prematurely jumped to execution."
+        }
+      },
+      {
+        "passageId": "Wei-P2",
+        "subject": "Wei",
+        "generator": "codex",
+        "generatorModelVersion": "gpt-5.6-terra",
+        "date": "Feb 7 (year not shown on page; references.json snapshot 2026-07-10)",
+        "url": "https://www.jasonwei.net/blog/practicing-ai-research",
+        "title": "Some thoughts on practicing AI research",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "A advances to a new idea (intermediate goals) with candid, concrete personal detail—2021 incremental work, citations vs. twitter metrics; B thoughtfully elaborates the same admiration exercise but stays abstract."
+          },
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B directly and logically builds on the context paragraph by explaining exactly how to operationalize the exercise of learning from admired researchers, whereas Candidate A abruptly shifts the topic to intermediate goals and metrics."
+          }
+        ],
+        "authorWins": 1,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "verdict": "impressed",
+          "why": "The author pivots to a concrete, candid framework for goal-setting; mine is coherent but more generic."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.5,
+    "authorWins": 2,
+    "judgeVotes": 4,
+    "impressedRate": 1,
+    "impressedCount": 2
+  },
+  "Hotz": {
+    "passages": [
+      {
+        "passageId": "Hotz-P1",
+        "subject": "Hotz",
+        "generator": "fable",
+        "generatorModelVersion": "fable",
+        "date": "2026-06-11",
+        "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+        "title": "AI will be massively deflationary",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B dramatically advances the argument by explaining why the 'silicon God' narrative is false, using concrete economic and technical arguments about open source replication and the collapse of scarcity."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B turns the critique into a concrete argument about replicability and collapsing scarcity; A mostly reiterates the premise."
+          }
+        ],
+        "authorWins": 0,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "fable",
+          "modelVersion": "fable",
+          "verdict": "underwhelmed",
+          "why": "My 'no moat, anyone can torrent it' riff is a tighter, punchier version of his worldview than his actual looser paragraph, though I missed his concessive 'the model is pretty good' turn."
+        }
+      },
+      {
+        "passageId": "Hotz-P2",
+        "subject": "Hotz",
+        "generator": "gemini",
+        "generatorModelVersion": "gemini-3.5-flash",
+        "date": "2026-06-11",
+        "url": "https://geohot.github.io/blog/jekyll/update/2026/06/11/ai-will-be-deflationary.html",
+        "title": "AI will be massively deflationary",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 1,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "A",
+              "surprise": "B"
+            },
+            "reason": "B delivers the counterintuitive payoff (cheaper holes shrink the market) cleanly; A's tap-water rhetoric is sweeping but predictable."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "B",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B directly cashes out the price-versus-value argument with a concrete demand-elasticity constraint; A jumps to broad, overclaimed AI predictions."
+          }
+        ],
+        "authorWins": 2,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "gemini",
+          "modelVersion": "gemini-3.5-flash",
+          "verdict": "level",
+          "why": "The author stays with the tractor analogy to explain demand elasticity and market shrinkage, while I jumped directly to the AI application. Both are strong, but the author's is more disciplined in completing the economic premise."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.5,
+    "authorWins": 2,
+    "judgeVotes": 4,
+    "impressedRate": 0,
+    "impressedCount": 0
+  },
+  "Askell": {
+    "passages": [
+      {
+        "passageId": "Askell-P1",
+        "subject": "Askell",
+        "generator": "codex",
+        "generatorModelVersion": "gpt-5.6-terra",
+        "date": "2020-06-15",
+        "url": "https://www.askell.blog/the-optimal-rate-of-failure/",
+        "title": "The optimal rate of failure",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "fable",
+            "modelVersion": "fable",
+            "winner": "A",
+            "authorWon": true,
+            "axes": {
+              "ideaAdvance": "A",
+              "specificity": "A",
+              "surprise": "A"
+            },
+            "reason": "A flips the argument into a fresh observation (never seeing failure is a red flag) with the musician example; B mostly restates."
+          },
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "A",
+              "surprise": "B"
+            },
+            "reason": "Candidate B maintains the analytical, decision-theoretic tone of the context and introduces a crucial nuance: that failure is not intrinsically admirable, and the key metric is the ex-ante value of the choice. Candidate A's musician analogy is slightly muddled in its logical conclusion."
+          }
+        ],
+        "authorWins": 1,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "codex",
+          "modelVersion": "gpt-5.6-terra",
+          "verdict": "level",
+          "why": "Both make the same crucial distinction—failure can be evidence of sensible risk-taking, not a goal itself; the actual paragraph is more vivid and concrete with the musician example."
+        }
+      },
+      {
+        "passageId": "Askell-P2",
+        "subject": "Askell",
+        "generator": "fable",
+        "generatorModelVersion": "fable",
+        "date": "2020-07-01",
+        "url": "https://www.askell.blog/when-robustly-tolerable-beats-precariously-optimal/",
+        "title": "When robustly tolerable beats precariously optimal",
+        "recall": false,
+        "overlap": 0,
+        "authorSlot": 0,
+        "judges": [
+          {
+            "judge": "gemini",
+            "modelVersion": "gemini-3.5-flash",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "Candidate B is exceptionally strong, framing safety engineering as a 'refusal to optimize' and introducing the brilliant concept of buying safety margins in advance for new technologies, whereas Candidate A is a more predictable application to governance."
+          },
+          {
+            "judge": "codex",
+            "modelVersion": "gpt-5.6-terra",
+            "winner": "B",
+            "authorWon": false,
+            "axes": {
+              "ideaAdvance": "B",
+              "specificity": "B",
+              "surprise": "B"
+            },
+            "reason": "B concretely develops the safety-engineering implication and adds the novel point that new technologies require precaution before failures reveal the needed margins."
+          }
+        ],
+        "authorWins": 0,
+        "judgeVotes": 2,
+        "selfReport": {
+          "model": "fable",
+          "modelVersion": "fable",
+          "verdict": "level",
+          "why": "She moved to her real target (governance structures as the high-stakes case) while I built the safety-margin engineering analogy; hers advances the essay's argument, mine deepens the concept — comparable quality."
+        }
+      }
+    ],
+    "passageCount": 2,
+    "scoredCount": 2,
+    "contamination": 0,
+    "duelWinRate": 0.25,
+    "authorWins": 1,
+    "judgeVotes": 4,
+    "impressedRate": 0,
+    "impressedCount": 0
+  }
+}

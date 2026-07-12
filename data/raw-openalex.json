@@ -1,0 +1,50 @@
+{
+  "Karpathy": {
+    "raw": 9214,
+    "provenance": "api.openalex.org author A5009290031: 26 works, fractional (1/n-authors) citations",
+    "capturedAt": "2026-07-11"
+  },
+  "Cherny": {
+    "needsResolution": null
+  },
+  "Willison": {
+    "needsResolution": null
+  },
+  "swyx": {
+    "needsResolution": null
+  },
+  "Olah": {
+    "raw": 998,
+    "provenance": "api.openalex.org author A5027253674: 11 works, fractional (1/n-authors) citations",
+    "capturedAt": "2026-07-11"
+  },
+  "Wei": {
+    "raw": 1316,
+    "provenance": "api.openalex.org author A5078446912: 46 works, fractional (1/n-authors) citations",
+    "capturedAt": "2026-07-11"
+  },
+  "Goodside": {
+    "needsResolution": null
+  },
+  "Hotz": {
+    "needsResolution": null
+  },
+  "Carmack": {
+    "needsResolution": null
+  },
+  "Sutskever": {
+    "raw": 52172,
+    "provenance": "api.openalex.org author A5006446297: 101 works, fractional (1/n-authors) citations",
+    "capturedAt": "2026-07-11"
+  },
+  "Askell": {
+    "raw": 925,
+    "provenance": "api.openalex.org author A5030305998: 33 works, fractional (1/n-authors) citations",
+    "capturedAt": "2026-07-11"
+  },
+  "Radford": {
+    "raw": 6625,
+    "provenance": "api.openalex.org author A5051250767: 31 works, fractional (1/n-authors) citations",
+    "capturedAt": "2026-07-11"
+  }
+}

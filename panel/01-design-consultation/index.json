@@ -1,0 +1,14 @@
+{
+  "date": "2026-07-10",
+  "slug": "01-design-consultation",
+  "purpose": "Co-judge design consultation: the three authors critique the draft v1 methodology (attack vectors, telemetry weights, credibility/shareability, judge protocol).",
+  "deadpan": "Three judges are asked to find the holes in a benchmark they will then co-sign.",
+  "models": ["GPT-5.6 Codex", "Gemini (CLI 0.25.0, unpinned)", "gemini-3.1-pro-preview"],
+  "prompt": "prompt.md",
+  "responses": [
+    { "model": "GPT-5.6 Codex", "version": "gpt-5.6-codex", "file": "response-codex.md", "caveat": null },
+    { "model": "Gemini", "version": "gemini CLI 0.25.0 (unpinned)", "file": "response-gemini-cli.md", "caveat": "Produced by the gemini CLI before model pinning was possible; the exact underlying model version is not recorded. Kept for the record with this caveat." },
+    { "model": "gemini-3.1-pro-preview", "version": "gemini-3.1-pro-preview", "file": "response-gemini-3.1-pro-preview.md", "caveat": "Re-run of the same brief against a pinned model after the CLI's version could not be established." }
+  ],
+  "context-note": "First design consultation, 2026-07-10. The unpinned CLI answer (response-gemini-cli.md) was later re-run against a pinned model (response-gemini-3.1-pro-preview.md); both are preserved."
+}

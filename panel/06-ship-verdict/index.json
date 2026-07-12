@@ -1,0 +1,13 @@
+{
+  "date": "2026-07-11",
+  "slug": "06-ship-verdict",
+  "purpose": "Ship gate on the v2 presentation rebuild: SHIP or FIX-FIRST, blocking items only (things that would embarrass us on X), each with a one-line fix.",
+  "deadpan": "The rebuild demanded by the roast came back for a verdict.",
+  "models": ["GPT-5.6 Codex", "gemini-3.5-flash"],
+  "prompt": "prompt.md",
+  "responses": [
+    { "model": "GPT-5.6 Codex", "version": "gpt-5.6-codex", "file": "response-codex.md", "caveat": null },
+    { "model": "gemini-3.5-flash", "version": "gemini-3.5-flash", "file": "response-gemini-3.5-flash.md", "caveat": "Returned inline in the orchestrator's session record; the archived response includes the orchestrator adjudication notes showing how each flagged item was resolved (relabel, not rescore)." }
+  ],
+  "context-note": "The brief was sent with six v2 screenshots. Both authors returned FIX-FIRST; the adjudication notes (kept in the Gemini response) record that the 'data mismatch' was a shared-label collision fixed by relabeling, not by changing any score."
+}

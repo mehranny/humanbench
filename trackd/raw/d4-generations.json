@@ -1,0 +1,194 @@
+{
+  "Karpathy-P1": {
+    "subject": "Karpathy",
+    "generator": "fable",
+    "modelVersion": "fable",
+    "continuation": "These snippets suggest that training a net is like calling into any other well-behaved library — pip install, fit, predict, done. But this framing is deeply misleading, because neural nets are not off-the-shelf technology the moment you deviate even slightly from training an ImageNet classifier. The core problem is that unlike normal software, neural nets fail silently. If you mis-transpose your data, forget to shuffle, mess up the learning rate schedule, or leak labels into your inputs, the code will very often still compile, still run, and still produce a loss that goes down — just to a model that is quietly, subtly worse than it should be. There is no exception raised for a conceptual bug. So the qualitative difference between people who are good at this and people who are not is not knowledge of some secret architecture; it is paranoia, patience, and an almost obsessive attention to detail at every step of the pipeline.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 152,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Karpathy-P2": {
+    "subject": "Karpathy",
+    "generator": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "continuation": "Once you have a qualitative feel for your dataset, the next step is to establish a rock-solid, end-to-end training and evaluation pipeline. The golden rule here is to start simple—painfully simple. Do not immediately copy-paste the latest state-of-the-art model from GitHub. Instead, choose a basic architecture that you cannot possibly screw up, like a linear classifier or a tiny ConvNet, and plug it into your data loaders. Your goal at this stage is not to achieve state-of-the-art accuracy, but to verify the integrity of your infrastructure. You want to ensure that your data loaders aren't silently shuffling labels, your loss function is initialized correctly (e.g., a random network should yield a predictable loss), and your training loop actually backpropagates gradients. A great sanity check here is to try to overfit a tiny subset of your data—say, just two examples. If your model cannot drive the loss to zero on a couple of images, there is a fundamental bug in your setup, and moving to a larger model will only hide it.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 178,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Cherny-P1": {
+    "subject": "Cherny",
+    "generator": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "continuation": "The strange thing was that, by every conventional measure, I was doing my job well. The team shipped, people had answers, planning moved forward; I had become a highly efficient router for other people's work. But after a while I noticed that the parts of the day requiring uninterrupted thought—the parts where I might actually make something—were always the first to be sacrificed. Remote work did not create that tendency so much as remove the last physical excuses for resisting it.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 77,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Cherny-P2": {
+    "subject": "Cherny",
+    "generator": "fable",
+    "modelVersion": "fable",
+    "continuation": "The other big shift was moving almost everything I did into writing. When you can't grab someone at their desk or read the room in a meeting, documents become the room. I started writing things down that I would previously have communicated verbally: project briefs, design notes, weekly updates, decisions and their rationale. This was slower at first — a doc takes longer to write than a hallway conversation takes to have — but the writing compounded in a way conversations never did. A good doc could be read by ten people across three timezones, referenced months later, and forwarded to someone I'd never met. Over time I realized that writing wasn't a workaround for being remote; it was a better default that being remote had simply forced me to discover.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 125,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Willison-P1": {
+    "subject": "Willison",
+    "generator": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "continuation": "This shift forces us to move away from the traditional mechanics of syntax and compilation toward a role that is much more about high-level orchestration and relentless skepticism. When an LLM can generate a hundred lines of plausible-looking code in seconds, the bottleneck is no longer typing speed or API memorization; it is our ability to critique, test, and integrate that output. We find ourselves practicing a kind of \"vibe engineering\"—navigating a system where success is determined not by rigid logic, but by how well we can nudge, prompt, and coax a probabilistic model into alignment with our actual intent. It requires developing a sixth sense for when a model is hallucinating a subtle bug, and learning how to steer it back on track without losing the thread of the architecture.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 127,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Willison-P2": {
+    "subject": "Willison",
+    "generator": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "continuation": "The useful distinction is not who is allowed to write code, but who is prepared to be accountable for the consequences of code that ships. A prototype can survive on intuition, screenshots and an enthusiastic prompt loop; a production system has to keep working when the inputs are hostile, the API changes, the database is full, and the person who made it is asleep. Engineering is the practice of closing that gap: tests, observability, security reviews, rollback plans, careful interfaces and the unglamorous habit of asking what happens next. AI can make the first half dramatically cheaper. It does not make the second half disappear.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 98,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "swyx-P1": {
+    "subject": "swyx",
+    "generator": "fable",
+    "modelVersion": "fable",
+    "continuation": "Write blog posts about what you just learned, even if you think someone else has already written it better — they haven't written it as you, for the person you were three months ago. Make cheatsheets and code samples and put them on GitHub. Answer questions on Stack Overflow and in Discords. Give talks at meetups before you feel ready, because you will never feel ready. Open source your side projects even when they're embarrassing. The specific medium matters far less than the habit: whatever you learn, leave a public trail behind you. At first nobody will read any of it, and that's fine — you are your own first audience, and the act of explaining forces you to actually understand. But the trail compounds. People find it, correct it, build on it, and eventually the trail starts teaching you back.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 135,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "swyx-P2": {
+    "subject": "swyx",
+    "generator": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "continuation": "This is the secret loop: teaching is the best way to learn. By forcing yourself to explain a concept to someone else, you immediately find the gaps in your own understanding. You transition from passively consuming tutorials to actively debugging your own mental models in real-time. And because you are doing this out in the open, your struggle and eventual resolution become a beacon for others who are just a few steps behind you. You aren’t pretending to know everything; you’re just documenting the climb, and in doing so, you’re building a public log of your compounding competence.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 95,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Olah-P1": {
+    "subject": "Olah",
+    "generator": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "continuation": "Research taste is not a mysterious faculty bestowed at the beginning of a career; it is a set of judgments that can be practiced. The useful question is often not simply “is this interesting?” but “if this worked, what would it let us see or do that we cannot now?” A promising problem has a kind of leverage: a small experiment can discriminate among important possibilities, clarify a confused area, or open a route to many further questions. The exercises below are meant to make those judgments more visible, so that they can be revised rather than merely trusted as intuition.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 94,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Olah-P2": {
+    "subject": "Olah",
+    "generator": "fable",
+    "modelVersion": "fable",
+    "continuation": "So here is the exercise: before you ask, write down what you think your mentor will say. Be concrete — will they be excited, skeptical, bored? What objection will they raise first? Then ask, and compare. When your prediction is wrong, don't just adopt their conclusion; dig into why they saw something you didn't. What were they paying attention to that you weren't? Over many iterations, you're not just harvesting their judgments — you're training an internal model of good taste that you can query for free, on every idea, forever. The goal isn't to become a copy of your mentor. It's to compress years of their expensive experience into a simulator you can run in seconds, and then eventually to notice where your simulator and your own judgment diverge — because that divergence is where your own taste begins.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 137,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Wei-P1": {
+    "subject": "Wei",
+    "generator": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "continuation": "Once you have chosen a topic, the next critical skill is execution, where the primary bottleneck is almost always the speed of your feedback loop. It is incredibly tempting to spend weeks designing a massive, elegant system before running a single experiment. In deep learning, however, our intuition is frequently wrong, and empirical feedback is the only source of truth. Therefore, the goal should be to build the simplest possible baseline—a 'minimum viable experiment'—as quickly as possible, ideally within the first few days. This initial, often messy result anchors your understanding and reveals the actual bottlenecks of the problem, preventing you from wasting months optimizing a fundamentally flawed setup.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 104,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Wei-P2": {
+    "subject": "Wei",
+    "generator": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "continuation": "I also find it useful to make this exercise concrete rather than merely aspirational. If I admire someone’s ability to choose important problems, I try to write down what signals they might have noticed early; if I admire their technical judgment, I try to reconstruct the decisions behind a paper or project. The point is not to become a copy of any one researcher, but to turn admiration into a set of practices that can be tested in my own work.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 75,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Hotz-P1": {
+    "subject": "Hotz",
+    "generator": "fable",
+    "modelVersion": "fable",
+    "continuation": "Here's the reality: a language model is a compressed copy of the internet with a nice interface. It is a phenomenal tool, maybe the best tool since the compiler, but it is a tool. There is no moat, no God, no takeoff. Every capability Anthropic ships gets replicated by open source within a year, usually running on hardware you can buy. And what do tools that everyone can replicate do to prices? They crash them. Intelligence is about to follow the same curve as compute, storage, and bandwidth — from priceless to nearly free. The doomers and the hypers are making the same mistake from opposite directions: pricing in scarcity for the most reproducible artifact ever created. You can't hold the world hostage with something anyone can torrent.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 122,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Hotz-P2": {
+    "subject": "Hotz",
+    "generator": "gemini",
+    "modelVersion": "gemini-3.5-flash",
+    "continuation": "The same thing is about to happen to cognitive labor, only much faster because software doesn't require steel or factories. If you replace a $200,000-a-year programmer with an AI agent, the naive view is that the AI company can charge $150,000 for that agent and pocket the margin. But in a world of open-source weights, commoditized compute, and relentless algorithmic optimization, the price of that AI agent won't be pegged to the human salary it replaced. It will be pegged to the cost of the API call—which is rapidly trending toward the cost of the electricity required to spin the GPUs. Intelligence, once the ultimate premium commodity, is being converted into a utility as cheap and ubiquitous as tap water. The massive wealth transfer to tech monopolies that Wall Street anticipates is a mirage; the real outcome is that the cost of everything built with intelligence is going to collapse.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 151,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Askell-P1": {
+    "subject": "Askell",
+    "generator": "codex",
+    "modelVersion": "gpt-5.6-terra",
+    "continuation": "This is a useful corrective to the thought that failure is always evidence that something has gone wrong. If you never fail, that may show only that you have set the bar too low: you are choosing the safe options that succeed reliably while leaving valuable possibilities unexplored. But neither is failure intrinsically admirable. The right question is not whether a decision ended badly, but whether, before you made it, it was worth taking the chance. Someone who repeatedly takes inexpensive shots at large opportunities may be doing exactly what they should, even if most of those shots miss.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 92,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  },
+  "Askell-P2": {
+    "subject": "Askell",
+    "generator": "fable",
+    "modelVersion": "fable",
+    "continuation": "This helps explain why so much safety engineering looks, from the outside, like a refusal to optimize. Aviation checklists, medical dosing limits, and building codes all leave performance on the table in the average case: the plane could turn around faster, the dose could be tuned more aggressively, the building could use less steel. But these systems aren't designed for the average case — they're designed so that the worst case, arriving under conditions nobody anticipated, is still survivable. The margin isn't waste; it's the purchase price of robustness. And crucially, the people who built these norms usually did so after failures, not before them. The challenge with genuinely new high-impact technologies is that we have to buy the margin in advance, before the failures that would teach us where it's needed.",
+    "guard": {
+      "overlap": 0,
+      "generationNgrams": 130,
+      "matchedNgrams": 0,
+      "recall": false
+    }
+  }
+}

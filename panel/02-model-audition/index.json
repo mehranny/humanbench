@@ -1,0 +1,34 @@
+{
+  "date": "2026-07-10",
+  "slug": "02-model-audition",
+  "purpose": "Model audition: score two synthetic subjects on two elements with the anchored 1-5 rubric, JSON-only, to see which model followed the scoring contract.",
+  "deadpan": "Before the judges could grade humans, the judges had to be graded.",
+  "models": [
+    "gemini-3.1-pro-preview",
+    "gemini-3.5-flash"
+  ],
+  "prompt": "prompt.md",
+  "responses": [
+    {
+      "file": "response-gemini-3.1-pro-preview.json",
+      "model": "gemini CLI 0.50.0 -m gemini-3.1-pro-preview",
+      "caveat": "CLI output \u2014 byte-identical to the 3.5-flash CLI output below; this identical pair is the evidence that the CLI ignored -m"
+    },
+    {
+      "file": "response-gemini-3.5-flash.json",
+      "model": "gemini CLI 0.50.0 -m gemini-3.5-flash",
+      "caveat": "CLI output \u2014 byte-identical to the 3.1-pro CLI output above"
+    },
+    {
+      "file": "response-gemini-3.1-pro-preview-rawapi.json",
+      "model": "gemini-3.1-pro-preview (raw generativelanguage API, modelVersion recorded)",
+      "caveat": "the genuine 3.1-pro response \u2014 differs from 3.5-flash as expected"
+    },
+    {
+      "file": "response-gemini-3.5-flash-rawapi.json",
+      "model": "gemini-3.5-flash (raw generativelanguage API, modelVersion recorded)",
+      "caveat": "the genuine 3.5-flash response; identical scores to 3.1-pro with different evidence citations \u2014 the tie that led to choosing 3.5-flash on cost"
+    }
+  ],
+  "context-note": "Two pairs archived: the byte-identical CLI pair (the bug that made the raw API the project standard) and the genuinely distinct raw-API pair (the audition that seated gemini-3.5-flash as the third judge)."
+}

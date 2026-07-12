@@ -1,0 +1,13 @@
+{
+  "date": "2026-07-10",
+  "slug": "03-final-approval",
+  "purpose": "Final-design sign-off: APPROVE or OBJECT (single blocking reason) on the frozen v1 methodology after the consultation critiques were incorporated.",
+  "deadpan": "The design was frozen and the authors were asked to bless it or block it.",
+  "models": ["GPT-5.6 Codex", "gemini-3.5-flash"],
+  "prompt": "prompt.md",
+  "responses": [
+    { "model": "GPT-5.6 Codex", "version": "gpt-5.6-codex", "file": "response-codex.md", "caveat": null },
+    { "model": "gemini-3.5-flash", "version": "gemini-3.5-flash", "file": "response-gemini-3.5-flash.md", "caveat": null }
+  ],
+  "context-note": "Both authors approved. Non-blocking notes were recorded (label Subject 13 as a calibration anchor, not a human comparator; Radford-as-control appropriate)."
+}

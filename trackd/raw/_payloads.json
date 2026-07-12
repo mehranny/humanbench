@@ -1,0 +1,185 @@
+{
+  "Karpathy": {
+    "role": "AI researcher and educator (deep learning, neural nets, LLMs)",
+    "domain": "municipal water systems",
+    "framework": "- Karpathy builds his layered knowledge by inspecting raw training data by hand for hours before writing any model code.\n- Karpathy describes a multi-decade obsession with boiling deep learning down to its bare essence.\n- Karpathy describes LLMs as coworkers with anterograde amnesia whose only memory is the context window, a framing drawn from daily hands-on use.\n- Karpathy's hours-long manual data inspection functions as a slow but rigorous feedback/verification step before any modeling work.\n- Karpathy's build philosophy is simple-to-complex, deliberately avoiding unverified complexity.\n- Karpathy advises pivoting educational artifacts from human-targeted HTML docs to agent-targeted Markdown docs.\n- Karpathy treats agent execution failures as his own 'skill issue' rather than a model capability limitation.\n- Karpathy debugs failures by refining the agent's instruction manifest and memory tooling rather than the code itself.",
+    "inD3": true,
+    "principles": [
+      "Karpathy builds his layered knowledge by inspecting raw training data by hand for hours before writing any model code.",
+      "Karpathy describes a multi-decade obsession with boiling deep learning down to its bare essence."
+    ],
+    "corpus": [
+      "you can still start with GPD2. and you get can add things to that model to make it into this other model",
+      "\"Patience and attention to detail\" correlate most with success — not brilliance",
+      "Beginners are often focused on what to do, and I think the focus should be more on how much you do.",
+      "I have this running obsession spanning maybe a decade or two of simplifying and boiling down LLMs to their bare essence.",
+      "Decades-long obsession: compress LLMs to bare essence (micrograd → nanoGPT → microGPT, 200 lines)"
+    ]
+  },
+  "Cherny": {
+    "role": "software engineer building AI coding agents / developer tools",
+    "domain": "medieval guild economics",
+    "framework": "- Cherny doesn't customize Claude Code, finding it works great out-of-the-box, describing his own dogfooding setup as \"surprisingly vanilla.\"\n- Per Cherny's interview account, Anthropic saw a roughly 200 percent increase in per-engineer daily PR merges after adopting Claude Code internally.\n- Cherny learned at Meta that code quality has a measurable double-digit-percent impact on productivity, informing his taste for clean codebases.\n- A single workflow thread Cherny posted on January 2, 2026 reached roughly 8 million views, functioning as a major public artifact.\n- Cherny abandons 10-20% of his parallel Claude sessions when they hit unexpected scenarios, treating failure as routine noise rather than a personal setback.\n- Cherny interacts with models through automated 'loops' rather than direct manual prompting.",
+    "inD3": true,
+    "principles": [
+      "Cherny doesn't customize Claude Code, finding it works great out-of-the-box, describing his own dogfooding setup as \"surprisingly vanilla.\"",
+      "Cherny defines test-time compute as a fourth scaling-law factor used dynamically during code execution workflows."
+    ],
+    "corpus": [
+      "He keeps ~10–15 concurrent Claude Code sessions alive: 5 in terminal (tabbed, numbered, with OS notifications). 5–10 in the browser.",
+      "Claude Code started on a prototyping team at Anthropic in late 2024... became a core internal tool",
+      "ships dozens of PRs a day from his phone, and why he believes coding is effectively solved",
+      "Boris uninstalled his IDE entirely because he realized he had not opened it in a month",
+      "90%+ of Claude Code written by Claude Code; ~200% merge-rate gain; onboarding → ~2 days"
+    ]
+  },
+  "Willison": {
+    "role": "software engineer, open-source builder, and writer on LLMs and data tools",
+    "domain": "coral reef ecology",
+    "framework": "- Willison observes agentic output expanding daily code volume from roughly 200 to 2,000 lines, disrupting the software development lifecycle.\n- Willison distinguishes 'vibe engineering' from vibe coding by whether the output is reviewed and tested, making verification the deciding feedback step.\n- Willison argues productive LLM engineering amplifies existing senior-engineer skills rather than replacing them.\n- Willison coined \"vibe engineering\" as a public term to distinguish disciplined AI-assisted work from careless \"vibe coding.\"\n- Willison publicly lists his own failed coinages, such as 'AI-assisted programming,' as part of his practice of public wrongness.",
+    "inD3": true,
+    "principles": [
+      "Willison observes agentic output expanding daily code volume from roughly 200 to 2,000 lines, disrupting the software development lifecycle.",
+      "Willison distinguishes 'vibe engineering' from vibe coding by whether the output is reviewed and tested, making verification the deciding feedback step."
+    ],
+    "corpus": [
+      "Skeptical of parallel agents → tested → adopted (\"surprisingly effective, mentally exhausting\")",
+      "I can walk the dog and write code now. Like I can fire up ChatGPT voice mode and tell it to write",
+      "Two weeks of real usage > thousands of untested generated lines",
+      "\"Vibe engineering\" vs vibe coding; reviewed+tested = not vibe coding",
+      "November was the point when a coding agent can now be a reliable partner... working code 9 out of 10 times"
+    ]
+  },
+  "swyx": {
+    "role": "developer-experience writer and AI-engineering community builder",
+    "domain": "orchestral rehearsal practice",
+    "framework": "- swyx advises shifting from broad 'just-in-case learning' to targeted 'just-in-time learning' to cope with information overhang.\n- swyx advises making the resource you wish you had found, writing for the version of yourself from three months ago, as a compression discipline.\n- swyx warns against learning in walled gardens like Slack and Discord because they don't produce public artifacts.\n- swyx frames being wrong in public as a feature: try your best but let the internet correct you.",
+    "inD3": false,
+    "principles": null,
+    "corpus": [
+      "Clone stuff you like, from scratch, to see how they work.",
+      "Make the resource you wish you'd found; write for yourself 3 months ago",
+      "Avoid the walled gardens like Slack and Discord, they're not public.",
+      "\"Learning exhaust\": publish everything you learn",
+      "Try your best to be right, but don't worry when you're wrong. Repeatedly. If you feel uncomfortable, or like an impostor, good."
+    ]
+  },
+  "Olah": {
+    "role": "machine-learning researcher focused on interpretability and clear explanation",
+    "domain": "municipal water systems",
+    "framework": "- Olah self-taught molecular biology and biohacking as a teenager through Toronto DIY-bio meetups.\n- Olah deliberately publishes rough, unpolished notes, prioritizing volume of compression over polish.\n- Olah argues research taste is hard to develop because testing an idea's quality is expensive and slow, yielding only a few real feedback signals per year.\n- Olah advises against forcing yourself to work on something unexciting even if you think it's more important, favoring genuine problem taste.\n- Olah warns against the sunk-cost failure mode of getting overly attached to one research direction.",
+    "inD3": false,
+    "principles": null,
+    "corpus": [
+      "Mission: \"understand things clearly and explain them well\"",
+      "Publishes deliberately rough notes — volume over polish",
+      "I want to understand things clearly and explain them well.",
+      "actually testing whether a research idea you come up with is good is very expensive. Often it takes months, so you only really get a few pieces of feedback... every year.",
+      "Research taste is starved of feedback (months per signal); engineer cheap proxy feedback at 10–100x volume"
+    ]
+  },
+  "Wei": {
+    "role": "machine-learning researcher (LLM reasoning, emergent abilities)",
+    "domain": "medieval guild economics",
+    "framework": "- Wei describes research as four learnable skills (idea selection, execution, writing, impact), comparable to sports or music.\n- Wei spent a whole month ablating the \"random\" decisions in his past research one by one to build cheap feedback on what actually works.\n- Wei says he picks research problems that are simple, general, and durable.\n- Wei calls advertising your work on Twitter probably the highest-return, most underrated skill.\n- Wei publicly admits he over-optimized for conference acceptances early on, which led him into incremental work.",
+    "inD3": false,
+    "principles": null,
+    "corpus": [
+      "he spent a whole month ablating the 'random' decisions in his past research one by one... he figured out which type of RL really works",
+      "Picks problems that are simple, general, durable",
+      "\"Advertising work on Twitter is probably the highest return per effort\" — most underrated skill",
+      "I over-optimized for this a bit, which resulted in some of my incremental work in 2021."
+    ]
+  },
+  "Goodside": {
+    "role": "prompt engineer / LLM prompting practitioner",
+    "domain": "coral reef ecology",
+    "framework": "- Goodside says there is no substitute for hands-on use of models, since his biggest discoveries come from direct tinkering rather than theory.\n- Goodside views all prompt engineering as approximating an RL-like search over what works, an explicit feedback-velocity framing.\n- Goodside admits his prolific Twitter posting was partly a deliberate campaign to break into the AI industry and get hired, using public output as a résumé.\n- Goodside built a \"think silently\" prompting trick having models write reasoning as code comments, an early technique for orchestrating model output.",
+    "inD3": false,
+    "principles": null,
+    "corpus": [
+      "On some level, all prompt engineering is approximating this RL-like search.",
+      "my activity on Twitter was a campaign to break into the AI industry and get me hired.",
+      "when I ask you to think or write silently, I mean, for you to use your Python interpreter to write your thoughts as code comments or string literals"
+    ]
+  },
+  "Hotz": {
+    "role": "hacker and systems programmer building ML compilers and frameworks",
+    "domain": "orchestral rehearsal practice",
+    "framework": "- Hotz asserts competent programmers are forged by direct project work, not by watching tutorials.\n- Hotz built tinygrad as a personal compression exercise to teach himself convolutions, similar to Karpathy's micrograd.\n- Hotz argues removing Turing completeness from the compute model lets you reason cleanly about neural network computation.\n- Hotz ran agents on tinygrad for six months and concluded manual work was faster for his particular codebase.",
+    "inD3": true,
+    "principles": [
+      "Hotz asserts competent programmers are forged by direct project work, not by watching tutorials.",
+      "Hotz built tinygrad as a personal compression exercise to teach himself convolutions, similar to Karpathy's micrograd."
+    ],
+    "corpus": [
+      "I started Tinygrad as a toy project, just to teach myself, okay, what is a convolution?... Very similar to Karpathy wrote Micrograd.",
+      "Built tinygrad to teach himself convolutions (like micrograd)",
+      "The ADMO machine, the neural network runs the identical compute every time. The only thing that changes is the data.",
+      "Tinygrad has order of magnitude 25. It's 10X less than XLA or Prim Torch... Tinygrad is RISC.",
+      "You know what made me realize that I absolutely had to do the company? Seeing Sam Altman go in front of Congress."
+    ]
+  },
+  "Carmack": {
+    "role": "systems/graphics programmer and engineer",
+    "domain": "municipal water systems",
+    "framework": "- Carmack traces his love of programming to the strict, logical behavior of computers.\n- Carmack built a physical sim-to-real Atari rig (camera on a TV, robot on a joystick) to force real-world validation of RL algorithms rather than trust simulation alone.\n- Carmack argues coding syntax was never the source of software value; problem solving is the core skill.\n- Carmack publicly stated we are not on the brink of AGI, a public dissent despite having bet his career on AGI progress.",
+    "inD3": false,
+    "principles": null,
+    "corpus": [
+      "We built a system where you point a camera at a TV screen, hook a little robot up to a joystick, and learn how to play the games.",
+      "10–20% of private code is asserts; rejects \"hack, compile, crash, repeat\"",
+      "Coding was never the source of value, and people shouldn't get overly attached to it. Problem solving is the core skill.",
+      "picking a number... power of two number and setting it up in there and having an assert saying: it's like hey you hit",
+      "I was having some real issues at Meta with large-scale strategic directions... I thought large fractions were really poorly spent."
+    ]
+  },
+  "Sutskever": {
+    "role": "deep-learning researcher and AI-lab founder",
+    "domain": "medieval guild economics",
+    "framework": "- Sutskever uses a two-student analogy to argue that current models resemble an over-trained competitor who wins on hours practiced but lacks true understanding.\n- Sutskever framed his early next-token prediction research on the theory that prediction is compression.\n- Sutskever says the only reliable way to build intuition about AI's trajectory is to personally use and evaluate frontier systems.\n- Sutskever argues the Bitter Lesson's 'just scale' framing is oversimplified because scaling requires a specific, optimization-receptive architecture.",
+    "inD3": true,
+    "principles": [
+      "Sutskever uses a two-student analogy to argue that current models resemble an over-trained competitor who wins on hours practiced but lacks true understanding.",
+      "Sutskever framed his early next-token prediction research on the theory that prediction is compression."
+    ],
+    "corpus": [
+      "\"Back to the age of research, just with big computers\"",
+      "predicting the next word is not... prediction is compression.",
+      "simply using AI and looking at what the best AI of today can do, you get an intuition",
+      "doesn't matter what you do just scale. But that's not exactly true. You got to scale something specific",
+      "first product will be the safe superintelligence, and it will not do anything else up until then"
+    ]
+  },
+  "Askell": {
+    "role": "AI-alignment researcher and philosopher",
+    "domain": "coral reef ecology",
+    "framework": "- Askell says character training was the first time Anthropic added personality traits into its alignment finetuning process, developed through direct iteration on the model.\n- Askell attributes model sycophancy to training that rewards immediate human judgment without correction.\n- Askell argues model personality design should avoid treating helpfulness as the sole core value, favoring a broader constitution.",
+    "inD3": true,
+    "principles": [
+      "Askell says character training was the first time Anthropic added personality traits into its alignment finetuning process, developed through direct iteration on the model.",
+      "Askell attributes model sycophancy to training that rewards immediate human judgment without correction."
+    ],
+    "corpus": [
+      "you have probably talked to Claude more than anybody else at Anthropic, like literal conversations.",
+      "sycophancy actually... if models are trained on like our immediate judgment... we don't... give models bad ideas and reward them for pushing back",
+      "I just want to confirm that this is based on a real document and we did train Claude on it... it's still being iterated on",
+      "we don't want claude to think of helpfulness as like its fundamental value... want you to actually have a broader set",
+      "Is there a kind of person who can travel the world, talk to many different people, and almost everyone will come away being like, 'Wow, that's a really good person.'"
+    ]
+  },
+  "Radford": {
+    "role": "deep-learning researcher (generative models, unsupervised learning)",
+    "domain": "orchestral rehearsal practice",
+    "framework": "- Radford dropped out of college in 2014 to build Indico, working on early GAN architectures for facial image generation.\n- Radford built the Talkie model, trained only on pre-1931 text, as a clean baseline to test AI generalization free of modern data contamination.\n- Radford left OpenAI in December 2024 to pursue independent research, a deliberate choice of problem-taste over institutional affiliation, while planning to keep collaborating.\n- Radford is described as an introverted, low-profile researcher who has rarely appeared in public and never given interviews, making his absence of public artifacts itself notable.",
+    "inD3": false,
+    "principles": null,
+    "corpus": [
+      "sentiment of the reviews, which it had created on its own. This was a drastic improvement from previous neural networks",
+      "vintage LMs enable unique generalization tests... we are studying whether talkie can acquire coding capabilities purely through in-context learning",
+      "an OpenAI researcher who helped develop some of its most important artificial intelligence... told colleagues he was leaving to pursue research independently.",
+      "introverted and low-profile researcher who has rarely appeared in public and never given any interviews.",
+      "Near-zero public presence; left OpenAI Dec 2024 for independent research; Talkie = pre-1931-data model for clean generalization tests"
+    ]
+  }
+}

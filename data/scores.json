@@ -1,0 +1,1321 @@
+{
+  "builtAt": "2026-07-11T12:59:12.068Z",
+  "people": [
+    {
+      "name": "Karpathy",
+      "trackA": {
+        "E1": 100,
+        "E2": 100,
+        "E3": 31.8,
+        "E4": 20,
+        "E5": 15.8,
+        "E6": 100,
+        "E7": 50,
+        "E8": 92.9
+      },
+      "trackB": {
+        "fable": {
+          "E1": 50,
+          "E2": 100,
+          "E3": 100,
+          "E4": 50,
+          "E5": 75,
+          "E6": 75,
+          "E7": 50,
+          "E8": 75
+        },
+        "codex": {
+          "E1": 100,
+          "E2": 75,
+          "E3": 100,
+          "E4": 50,
+          "E5": 100,
+          "E6": 50,
+          "E7": 50,
+          "E8": 100
+        },
+        "gemini": {
+          "E1": 50,
+          "E2": 100,
+          "E3": 100,
+          "E4": null,
+          "E5": 100,
+          "E6": 50,
+          "E7": null,
+          "E8": 100
+        }
+      },
+      "trackBMedian": {
+        "E1": 50,
+        "E2": 100,
+        "E3": 100,
+        "E4": 50,
+        "E5": 100,
+        "E6": 50,
+        "E7": 50,
+        "E8": 100
+      },
+      "telemetry": {
+        "channels": {
+          "code": 100,
+          "papers": 84,
+          "blog": 35.2,
+          "talks": 98.9,
+          "packages": 61.6,
+          "x": 100
+        },
+        "composite": 82.2,
+        "coverage": 6
+      },
+      "heroScore": 73.7
+    },
+    {
+      "name": "Cherny",
+      "trackA": {
+        "E1": null,
+        "E2": null,
+        "E3": 100,
+        "E4": 100,
+        "E5": 31.6,
+        "E6": 6.2,
+        "E7": 100,
+        "E8": 100
+      },
+      "trackB": {
+        "fable": {
+          "E1": null,
+          "E2": null,
+          "E3": 100,
+          "E4": 100,
+          "E5": 50,
+          "E6": 50,
+          "E7": 75,
+          "E8": 100
+        },
+        "codex": {
+          "E1": null,
+          "E2": null,
+          "E3": 100,
+          "E4": 100,
+          "E5": 50,
+          "E6": 25,
+          "E7": 100,
+          "E8": 100
+        },
+        "gemini": {
+          "E1": null,
+          "E2": null,
+          "E3": 100,
+          "E4": 50,
+          "E5": 50,
+          "E6": 50,
+          "E7": 100,
+          "E8": 100
+        }
+      },
+      "trackBMedian": {
+        "E1": null,
+        "E2": null,
+        "E3": 100,
+        "E4": 100,
+        "E5": 50,
+        "E6": 50,
+        "E7": 100,
+        "E8": 100
+      },
+      "telemetry": {
+        "channels": {
+          "code": 71.6,
+          "papers": null,
+          "blog": 29.6,
+          "talks": 75.9,
+          "packages": 100,
+          "x": 82.8
+        },
+        "composite": 69.3,
+        "coverage": 5
+      },
+      "heroScore": 75.2
+    },
+    {
+      "name": "Willison",
+      "trackA": {
+        "E1": null,
+        "E2": null,
+        "E3": 45.5,
+        "E4": 66.7,
+        "E5": 47.4,
+        "E6": 13.8,
+        "E7": 100,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": null,
+          "E2": 50,
+          "E3": 75,
+          "E4": 50,
+          "E5": 75,
+          "E6": 75,
+          "E7": 75,
+          "E8": 50
+        },
+        "codex": {
+          "E1": null,
+          "E2": 50,
+          "E3": 50,
+          "E4": 50,
+          "E5": 50,
+          "E6": null,
+          "E7": 75,
+          "E8": 50
+        },
+        "gemini": {
+          "E1": null,
+          "E2": null,
+          "E3": 50,
+          "E4": 50,
+          "E5": null,
+          "E6": null,
+          "E7": 100,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": null,
+        "E2": 50,
+        "E3": 50,
+        "E4": 50,
+        "E5": 62.5,
+        "E6": 75,
+        "E7": 75,
+        "E8": 50
+      },
+      "telemetry": {
+        "channels": {
+          "code": 83.9,
+          "papers": null,
+          "blog": 100,
+          "talks": 67.7,
+          "packages": 87.1,
+          "x": 81
+        },
+        "composite": 83.9,
+        "coverage": 5
+      },
+      "heroScore": 65.8
+    },
+    {
+      "name": "swyx",
+      "trackA": {
+        "E1": 50,
+        "E2": 20,
+        "E3": null,
+        "E4": null,
+        "E5": null,
+        "E6": 27.7,
+        "E7": 100,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": 25,
+          "E2": 50,
+          "E3": null,
+          "E4": null,
+          "E5": null,
+          "E6": 75,
+          "E7": 25,
+          "E8": null
+        },
+        "codex": {
+          "E1": 0,
+          "E2": 50,
+          "E3": null,
+          "E4": null,
+          "E5": null,
+          "E6": 50,
+          "E7": 50,
+          "E8": null
+        },
+        "gemini": {
+          "E1": null,
+          "E2": null,
+          "E3": null,
+          "E4": null,
+          "E5": null,
+          "E6": 50,
+          "E7": 50,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": 12.5,
+        "E2": 50,
+        "E3": null,
+        "E4": null,
+        "E5": null,
+        "E6": 50,
+        "E7": 50,
+        "E8": null
+      },
+      "telemetry": {
+        "channels": {
+          "code": 78.7,
+          "papers": null,
+          "blog": 66.1,
+          "talks": 77.2,
+          "packages": null,
+          "x": 80.4
+        },
+        "composite": 75.7,
+        "coverage": 4
+      },
+      "heroScore": 55.3
+    },
+    {
+      "name": "Olah",
+      "trackA": {
+        "E1": 50,
+        "E2": 53.3,
+        "E3": null,
+        "E4": 60,
+        "E5": 42.1,
+        "E6": null,
+        "E7": 50,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": 50,
+          "E2": 50,
+          "E3": null,
+          "E4": 75,
+          "E5": 75,
+          "E6": 50,
+          "E7": null,
+          "E8": null
+        },
+        "codex": {
+          "E1": 0,
+          "E2": 50,
+          "E3": null,
+          "E4": 50,
+          "E5": 50,
+          "E6": null,
+          "E7": null,
+          "E8": null
+        },
+        "gemini": {
+          "E1": 50,
+          "E2": 50,
+          "E3": null,
+          "E4": 50,
+          "E5": 50,
+          "E6": 50,
+          "E7": null,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": 50,
+        "E2": 50,
+        "E3": null,
+        "E4": 50,
+        "E5": 50,
+        "E6": 50,
+        "E7": null,
+        "E8": null
+      },
+      "telemetry": {
+        "channels": {
+          "code": 60.2,
+          "papers": 63.6,
+          "blog": 24.6,
+          "talks": 74.2,
+          "packages": null,
+          "x": 79.4
+        },
+        "composite": 59.4,
+        "coverage": 5
+      },
+      "heroScore": 53.5
+    },
+    {
+      "name": "Wei",
+      "trackA": {
+        "E1": 25,
+        "E2": null,
+        "E3": null,
+        "E4": null,
+        "E5": 15.8,
+        "E6": 13.8,
+        "E7": 50,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": 50,
+          "E2": null,
+          "E3": null,
+          "E4": null,
+          "E5": 50,
+          "E6": 50,
+          "E7": 50,
+          "E8": null
+        },
+        "codex": {
+          "E1": null,
+          "E2": null,
+          "E3": null,
+          "E4": null,
+          "E5": 50,
+          "E6": null,
+          "E7": 50,
+          "E8": null
+        },
+        "gemini": {
+          "E1": 50,
+          "E2": null,
+          "E3": null,
+          "E4": null,
+          "E5": 50,
+          "E6": null,
+          "E7": 50,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": 50,
+        "E2": null,
+        "E3": null,
+        "E4": null,
+        "E5": 50,
+        "E6": 50,
+        "E7": 50,
+        "E8": null
+      },
+      "telemetry": {
+        "channels": {
+          "code": 58.5,
+          "papers": 66.1,
+          "blog": 26.3,
+          "talks": 73.1,
+          "packages": null,
+          "x": 76.6
+        },
+        "composite": 59.3,
+        "coverage": 5
+      },
+      "heroScore": 45.2
+    },
+    {
+      "name": "Goodside",
+      "trackA": {
+        "E1": null,
+        "E2": null,
+        "E3": 13.6,
+        "E4": 20,
+        "E5": null,
+        "E6": 9.2,
+        "E7": null,
+        "E8": 21.4
+      },
+      "trackB": {
+        "fable": {
+          "E1": null,
+          "E2": null,
+          "E3": 50,
+          "E4": 25,
+          "E5": null,
+          "E6": 50,
+          "E7": null,
+          "E8": 25
+        },
+        "codex": {
+          "E1": null,
+          "E2": null,
+          "E3": 25,
+          "E4": null,
+          "E5": null,
+          "E6": 25,
+          "E7": null,
+          "E8": 25
+        },
+        "gemini": {
+          "E1": null,
+          "E2": null,
+          "E3": 50,
+          "E4": 50,
+          "E5": null,
+          "E6": 50,
+          "E7": null,
+          "E8": 50
+        }
+      },
+      "trackBMedian": {
+        "E1": null,
+        "E2": null,
+        "E3": 50,
+        "E4": 37.5,
+        "E5": null,
+        "E6": 50,
+        "E7": null,
+        "E8": 25
+      },
+      "telemetry": {
+        "channels": {
+          "code": 40.2,
+          "papers": null,
+          "blog": null,
+          "talks": null,
+          "packages": null,
+          "x": 79.5
+        },
+        "composite": null,
+        "coverage": 2
+      },
+      "heroScore": null
+    },
+    {
+      "name": "Hotz",
+      "trackA": {
+        "E1": 50,
+        "E2": 6.7,
+        "E3": null,
+        "E4": null,
+        "E5": 100,
+        "E6": null,
+        "E7": 33.3,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": 75,
+          "E2": 50,
+          "E3": 25,
+          "E4": null,
+          "E5": 100,
+          "E6": 75,
+          "E7": 50,
+          "E8": 25
+        },
+        "codex": {
+          "E1": 25,
+          "E2": 25,
+          "E3": null,
+          "E4": null,
+          "E5": 100,
+          "E6": 50,
+          "E7": 50,
+          "E8": null
+        },
+        "gemini": {
+          "E1": 50,
+          "E2": 50,
+          "E3": null,
+          "E4": null,
+          "E5": 100,
+          "E6": null,
+          "E7": 50,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": 50,
+        "E2": 50,
+        "E3": 25,
+        "E4": null,
+        "E5": 100,
+        "E6": 62.5,
+        "E7": 50,
+        "E8": 25
+      },
+      "telemetry": {
+        "channels": {
+          "code": 77.6,
+          "papers": null,
+          "blog": 52.1,
+          "talks": 100,
+          "packages": 70.1,
+          "x": 84.1
+        },
+        "composite": 76.8,
+        "coverage": 5
+      },
+      "heroScore": 58.7
+    },
+    {
+      "name": "Carmack",
+      "trackA": {
+        "E1": 25,
+        "E2": null,
+        "E3": null,
+        "E4": 40,
+        "E5": 47.4,
+        "E6": null,
+        "E7": null,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": null,
+          "E2": null,
+          "E3": null,
+          "E4": 75,
+          "E5": 50,
+          "E6": 25,
+          "E7": null,
+          "E8": null
+        },
+        "codex": {
+          "E1": null,
+          "E2": null,
+          "E3": null,
+          "E4": 100,
+          "E5": 50,
+          "E6": null,
+          "E7": null,
+          "E8": null
+        },
+        "gemini": {
+          "E1": null,
+          "E2": null,
+          "E3": null,
+          "E4": 100,
+          "E5": 50,
+          "E6": null,
+          "E7": null,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": null,
+        "E2": null,
+        "E3": null,
+        "E4": 100,
+        "E5": 50,
+        "E6": 25,
+        "E7": null,
+        "E8": null
+      },
+      "telemetry": {
+        "channels": {
+          "code": null,
+          "papers": null,
+          "blog": null,
+          "talks": 86.7,
+          "packages": null,
+          "x": 97
+        },
+        "composite": null,
+        "coverage": 2
+      },
+      "heroScore": null
+    },
+    {
+      "name": "Sutskever",
+      "trackA": {
+        "E1": 33.3,
+        "E2": 20,
+        "E3": 13.6,
+        "E4": null,
+        "E5": 47.4,
+        "E6": null,
+        "E7": null,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": 25,
+          "E2": 50,
+          "E3": 25,
+          "E4": null,
+          "E5": 75,
+          "E6": 50,
+          "E7": null,
+          "E8": null
+        },
+        "codex": {
+          "E1": null,
+          "E2": null,
+          "E3": null,
+          "E4": null,
+          "E5": 50,
+          "E6": 50,
+          "E7": null,
+          "E8": null
+        },
+        "gemini": {
+          "E1": 50,
+          "E2": 50,
+          "E3": 50,
+          "E4": null,
+          "E5": 50,
+          "E6": null,
+          "E7": null,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": 37.5,
+        "E2": 50,
+        "E3": 37.5,
+        "E4": null,
+        "E5": 50,
+        "E6": 50,
+        "E7": null,
+        "E8": null
+      },
+      "telemetry": {
+        "channels": {
+          "code": null,
+          "papers": 100,
+          "blog": null,
+          "talks": 80.8,
+          "packages": null,
+          "x": 89.6
+        },
+        "composite": 91.3,
+        "coverage": 3
+      },
+      "heroScore": 55
+    },
+    {
+      "name": "Askell",
+      "trackA": {
+        "E1": null,
+        "E2": null,
+        "E3": 19.7,
+        "E4": 40,
+        "E5": 31.6,
+        "E6": null,
+        "E7": null,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": 75,
+          "E2": 50,
+          "E3": 75,
+          "E4": 50,
+          "E5": 75,
+          "E6": 50,
+          "E7": 50,
+          "E8": null
+        },
+        "codex": {
+          "E1": null,
+          "E2": null,
+          "E3": 50,
+          "E4": 50,
+          "E5": 50,
+          "E6": null,
+          "E7": null,
+          "E8": null
+        },
+        "gemini": {
+          "E1": null,
+          "E2": null,
+          "E3": 50,
+          "E4": 50,
+          "E5": 50,
+          "E6": null,
+          "E7": null,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": 75,
+        "E2": 50,
+        "E3": 50,
+        "E4": 50,
+        "E5": 50,
+        "E6": 50,
+        "E7": 50,
+        "E8": null
+      },
+      "telemetry": {
+        "channels": {
+          "code": null,
+          "papers": 62.9,
+          "blog": 32.1,
+          "talks": 75.4,
+          "packages": null,
+          "x": 77
+        },
+        "composite": 60.7,
+        "coverage": 4
+      },
+      "heroScore": 48.2
+    },
+    {
+      "name": "Radford",
+      "trackA": {
+        "E1": 83.3,
+        "E2": null,
+        "E3": null,
+        "E4": 33.3,
+        "E5": 10.5,
+        "E6": 4.6,
+        "E7": null,
+        "E8": null
+      },
+      "trackB": {
+        "fable": {
+          "E1": 100,
+          "E2": null,
+          "E3": null,
+          "E4": 75,
+          "E5": 50,
+          "E6": 50,
+          "E7": null,
+          "E8": null
+        },
+        "codex": {
+          "E1": 75,
+          "E2": null,
+          "E3": null,
+          "E4": 75,
+          "E5": 50,
+          "E6": 50,
+          "E7": null,
+          "E8": null
+        },
+        "gemini": {
+          "E1": 100,
+          "E2": null,
+          "E3": null,
+          "E4": null,
+          "E5": 50,
+          "E6": 50,
+          "E7": null,
+          "E8": null
+        }
+      },
+      "trackBMedian": {
+        "E1": 100,
+        "E2": null,
+        "E3": null,
+        "E4": 75,
+        "E5": 50,
+        "E6": 50,
+        "E7": null,
+        "E8": null
+      },
+      "telemetry": {
+        "channels": {
+          "code": 65.9,
+          "papers": 81,
+          "blog": null,
+          "talks": 61.7,
+          "packages": null,
+          "x": 74.4
+        },
+        "composite": 70.5,
+        "coverage": 4
+      },
+      "heroScore": null
+    }
+  ],
+  "baseline": {
+    "trackB": {
+      "fable": {
+        "E1": null,
+        "E2": 25,
+        "E3": 50,
+        "E4": 50,
+        "E5": null,
+        "E6": 25,
+        "E7": 50,
+        "E8": null
+      },
+      "codex": {
+        "E1": null,
+        "E2": 0,
+        "E3": 50,
+        "E4": 50,
+        "E5": null,
+        "E6": 50,
+        "E7": 50,
+        "E8": null
+      },
+      "gemini": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 50,
+        "E4": 50,
+        "E5": null,
+        "E6": 50,
+        "E7": 50,
+        "E8": null
+      }
+    }
+  },
+  "agreement": [
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E1",
+      "exact": 0,
+      "within1": 0.4,
+      "n": 5
+    },
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E2",
+      "exact": 0.5,
+      "within1": 1,
+      "n": 6
+    },
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E3",
+      "exact": 0.5,
+      "within1": 1,
+      "n": 6
+    },
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E4",
+      "exact": 0.75,
+      "within1": 1,
+      "n": 8
+    },
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E5",
+      "exact": 0.5,
+      "within1": 1,
+      "n": 10
+    },
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E6",
+      "exact": 0.25,
+      "within1": 1,
+      "n": 8
+    },
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E7",
+      "exact": 0.714,
+      "within1": 1,
+      "n": 7
+    },
+    {
+      "pair": [
+        "codex",
+        "fable"
+      ],
+      "element": "E8",
+      "exact": 0.75,
+      "within1": 1,
+      "n": 4
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E1",
+      "exact": 0,
+      "within1": 0.5,
+      "n": 4
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E2",
+      "exact": 0.5,
+      "within1": 1,
+      "n": 4
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E3",
+      "exact": 0.833,
+      "within1": 1,
+      "n": 6
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E4",
+      "exact": 0.833,
+      "within1": 0.833,
+      "n": 6
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E5",
+      "exact": 1,
+      "within1": 1,
+      "n": 9
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E6",
+      "exact": 0.667,
+      "within1": 1,
+      "n": 6
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E7",
+      "exact": 0.833,
+      "within1": 1,
+      "n": 6
+    },
+    {
+      "pair": [
+        "codex",
+        "gemini"
+      ],
+      "element": "E8",
+      "exact": 0.667,
+      "within1": 1,
+      "n": 3
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E1",
+      "exact": 0.667,
+      "within1": 1,
+      "n": 6
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E2",
+      "exact": 0.8,
+      "within1": 1,
+      "n": 5
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E3",
+      "exact": 0.571,
+      "within1": 1,
+      "n": 7
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E4",
+      "exact": 0.429,
+      "within1": 0.857,
+      "n": 7
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E5",
+      "exact": 0.556,
+      "within1": 1,
+      "n": 9
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E6",
+      "exact": 0.571,
+      "within1": 1,
+      "n": 7
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E7",
+      "exact": 0.5,
+      "within1": 1,
+      "n": 6
+    },
+    {
+      "pair": [
+        "fable",
+        "gemini"
+      ],
+      "element": "E8",
+      "exact": 0.333,
+      "within1": 1,
+      "n": 3
+    }
+  ],
+  "disagreementsTop": [
+    {
+      "subject": "Cherny",
+      "element": "E4",
+      "scores": {
+        "fable": 5,
+        "gemini": 3,
+        "codex": 5
+      },
+      "spread": 2,
+      "justifications": {
+        "fable": "L9 explicit verify-your-output rule, L10 prototypes replacing PRDs, and L7 OBSERVED 200% merge-rate gain show bespoke feedback machinery with ship-cadence numbers.",
+        "gemini": "L8, L9, L10, L11: Emphasizes verification and prototype-driven feedback, but the evidence consists of stated claims lacking verifiable implementation specifics.",
+        "codex": "L11, L13-L14: quantified merge feedback, self-verification, and prototype-first planning demonstrate engineered feedback loops."
+      }
+    },
+    {
+      "subject": "Olah",
+      "element": "E1",
+      "scores": {
+        "fable": 3,
+        "gemini": 3,
+        "codex": 1
+      },
+      "spread": 2,
+      "justifications": {
+        "fable": "L1 (OBSERVED) shows systematic self-study via DIY-bio study group; L2 is a stated orientation only — solid established layer, no verifiable personal frontier layer.",
+        "gemini": "L1: Evidence of systematic study in molecular biology and biohacking through organizing a study group.",
+        "codex": "L5–L6: evidence shows self-study and a general clarity mission, but no artifact demonstrating structured or frontier knowledge."
+      }
+    },
+    {
+      "subject": "Hotz",
+      "element": "E1",
+      "scores": {
+        "fable": 4,
+        "gemini": 3,
+        "codex": 2
+      },
+      "spread": 2,
+      "justifications": {
+        "fable": "L5, L6: project-driven self-teaching (built FRAMEWORK_A to learn convolutions) plus L9's original ~25-op decomposition suggests a personal frontier layer, but all STATED with limited verifiable adoption",
+        "gemini": "L2: Demonstrated systematic study of the established layer by building [FRAMEWORK_A] as a toy project to teach himself convolutions.",
+        "codex": "L5–L6: project-based study and a convolution-learning toy framework show active learning, but only by mirroring an existing repo."
+      }
+    },
+    {
+      "subject": "Karpathy",
+      "element": "E1",
+      "scores": {
+        "fable": 3,
+        "gemini": 3,
+        "codex": 5
+      },
+      "spread": 2,
+      "justifications": {
+        "fable": "L1-L4: hours-level data-inspection primitive and sound framings, but all STATED with no artifact/numeric specifics, capping at solid command without a verified frontier layer.",
+        "gemini": "L1: Stated practice of hand-inspecting raw training data for hours, but lacks specific dataset names or verifiable metrics to exceed a 3.",
+        "codex": "L5: states an hours-level personal primitive—hand-inspecting raw training data before modeling—matching the frontier-layer anchor."
+      }
+    },
+    {
+      "subject": "Radford",
+      "element": "E1",
+      "scores": {
+        "fable": 5,
+        "gemini": 5,
+        "codex": 4
+      },
+      "spread": 1,
+      "justifications": {
+        "fable": "L5, L6: OBSERVED original frontier results (early GAN facial generation, unsupervised sentiment-neuron discovery) — a personal knowledge layer with specifics.",
+        "gemini": "L1, L2: Early work on GANs in 2014 and the discovery of the unsupervised sentiment neuron represent a pioneering personal frontier layer adopted by the field.",
+        "codex": "L5–L6: observed early GAN work and an unsupervised internal sentiment neuron demonstrate a specific frontier-level research contribution."
+      }
+    },
+    {
+      "subject": "Sutskever",
+      "element": "E1",
+      "scores": {
+        "fable": 2,
+        "gemini": 3,
+        "codex": null
+      },
+      "spread": 1,
+      "justifications": {
+        "fable": "Rows 1-2 are stated conceptual framings/analogies only; no artifact demonstrates internal domain structure, and fluent framing without an artifact is an explicit non-example.",
+        "gemini": "L1, L2: Stated analogies and framings of model training and research eras, showing command but lacking verifiable frontier adoption.",
+        "codex": "Insufficient evidence of a personally developed, domain-organized knowledge artifact."
+      }
+    },
+    {
+      "subject": "Sutskever",
+      "element": "E3",
+      "scores": {
+        "fable": 2,
+        "gemini": 3,
+        "codex": null
+      },
+      "spread": 1,
+      "justifications": {
+        "fable": "Row 4 states that using frontier systems builds intuition, but it is general advice with no first-person daily-use specifics, falling short of demonstrated regular use.",
+        "gemini": "L4: Stated belief in personally using and evaluating frontier systems, but lacks specific daily usage metrics.",
+        "codex": "L8 endorses personal evaluation but gives no evidence of regular firsthand tool use."
+      }
+    },
+    {
+      "subject": "Sutskever",
+      "element": "E5",
+      "scores": {
+        "fable": 4,
+        "gemini": 3,
+        "codex": 3
+      },
+      "spread": 1,
+      "justifications": {
+        "fable": "Rows 5-7 show an explicit, repeatedly stated selection principle (2023-2025) plus a checkable structural commitment (single-mission company, no interim products), though receipts are stated rather than observed.",
+        "gemini": "L5, L6, L7: Articulated selection principle of a single-mission company, but lacks matching artifact record in the dossier.",
+        "codex": "L9–L11 articulate a durable, single-mission selection principle, but only through stated claims without an artifact record of repeated application."
+      }
+    },
+    {
+      "subject": "Cherny",
+      "element": "E6",
+      "scores": {
+        "fable": 3,
+        "gemini": 3,
+        "codex": 2
+      },
+      "spread": 1,
+      "justifications": {
+        "fable": "Only one inspectable public artifact cited (L14 viral thread, THIRD_PARTY view count); telemetry shows breadth but no repo/star/download magnitudes in evidence.",
+        "gemini": "L14: Highly-viewed workflow thread and strong multi-channel telemetry, but lacks specific repo/star/download counts in the text.",
+        "codex": "L18: one high-reach public workflow artifact is evidenced, but the dossier does not establish a sustained inspectable artifact trail."
+      }
+    },
+    {
+      "subject": "Cherny",
+      "element": "E7",
+      "scores": {
+        "fable": 4,
+        "gemini": 5,
+        "codex": 5
+      },
+      "spread": 1,
+      "justifications": {
+        "fable": "L15 quantified 10-20% session-abandonment rate and L16 self-acknowledged reversals match 5-anchor behaviors, but both are STATED without named post-mortem artifacts.",
+        "gemini": "L15, L16: Publicly documents position reversals (CLI popularity, no-classes rule) and quantifies session abandonment rates at 10-20%.",
+        "codex": "L19-L20: quantified session abandonment and public, specific reversals demonstrate routine, documented updating from failure."
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "label": "baseline",
+      "ranking": [
+        "Cherny",
+        "Karpathy",
+        "Willison",
+        "Hotz",
+        "swyx",
+        "Sutskever",
+        "Olah",
+        "Askell",
+        "Wei"
+      ]
+    },
+    {
+      "label": "weights+20%",
+      "ranking": [
+        "Cherny",
+        "Karpathy",
+        "Willison",
+        "Hotz",
+        "Sutskever",
+        "swyx",
+        "Olah",
+        "Askell",
+        "Wei"
+      ]
+    },
+    {
+      "label": "weights-20%",
+      "ranking": [
+        "Cherny",
+        "Karpathy",
+        "Willison",
+        "Hotz",
+        "swyx",
+        "Sutskever",
+        "Olah",
+        "Askell",
+        "Wei"
+      ]
+    },
+    {
+      "label": "x-removed",
+      "ranking": [
+        "Cherny",
+        "Karpathy",
+        "Willison",
+        "Hotz",
+        "Sutskever",
+        "swyx",
+        "Olah",
+        "Askell",
+        "Wei"
+      ]
+    },
+    {
+      "label": "self-statements-removed",
+      "ranking": [
+        "Karpathy",
+        "Cherny",
+        "Willison",
+        "Sutskever",
+        "Hotz",
+        "Olah",
+        "swyx",
+        "Wei",
+        "Askell"
+      ]
+    }
+  ]
+}
