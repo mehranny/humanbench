@@ -50,6 +50,18 @@ describe("validateObjection (P2)", () => {
     expect(validateObjection("N/A " + "x".repeat(200))).toBe(false);
     expect(validateObjection("No objection " + "x".repeat(200))).toBe(false);
   });
+  it("rejects bare opener variants regardless of case or trailing punctuation", () => {
+    expect(validateObjection("None." + "x".repeat(150))).toBe(false);
+    expect(validateObjection("none")).toBe(false);
+    expect(validateObjection("N/A")).toBe(false);
+    expect(validateObjection("no objection")).toBe(false);
+  });
+  it("does not reject a substantive objection that merely starts with the opener as a substring (e.g. 'Nonetheless,')", () => {
+    const objection =
+      "Nonetheless, the panel's reasoning glosses over a key risk: the retry logic could mask upstream failures indefinitely without alerting, which undermines the whole review process.";
+    expect(objection.length).toBeGreaterThanOrEqual(100);
+    expect(validateObjection(objection)).toBe(true);
+  });
 });
 
 describe("seededShuffle", () => {

@@ -25,7 +25,7 @@ export function validateAttribution(
 /** P2. A response is complete only with a substantive strongest-remaining-objection. */
 export function validateObjection(objection: string): boolean {
   const trimmed = objection.trim();
-  return trimmed.length >= 100 && !/^(none|n\/a|no objection)/i.test(trimmed);
+  return trimmed.length >= 100 && !/^(none|n\/a|no objection)(?=[\s.,;:!]|$)/i.test(trimmed);
 }
 
 /** Deterministic per-judge option order (P2/P8). New array; input untouched. */
