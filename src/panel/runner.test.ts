@@ -97,6 +97,7 @@ describe("runConsultation", () => {
       attributionOk: true,
       objectionOk: true,
       status: "ok",
+      accepted: true,
     });
     expect(rec.responses[0].rejectedAttempts).toHaveLength(0);
   });
@@ -129,6 +130,7 @@ describe("runConsultation", () => {
     expect(g.attributionOk).toBe(true);
     expect(g.objectionOk).toBe(true);
     expect(g.status).toBe("ok");
+    expect(g.accepted).toBe(true);
     expect(g.rejectedAttempts).toHaveLength(1);
     expect(g.rejectedAttempts[0].attributionOk).toBe(false);
     // second prompt carried a prepended correction line
@@ -151,7 +153,7 @@ describe("runConsultation", () => {
     expect(rec.responses[0].status).toBe("ok");
   });
 
-  it("records a judge still failing after re-ask as failed, not dropped (P5)", async () => {
+  it("records a judge still failing attribution after re-ask with status ok but accepted: false, not dropped (P5)", async () => {
     const bad: JudgeResponse = {
       json: { selfIdentification: "I am Gemini 2.5 Pro.", strongestRemainingObjection: goodObjection },
       modelVersion: "gemini-3.5-flash",
@@ -165,7 +167,10 @@ describe("runConsultation", () => {
     expect(g.attempts).toBe(2);
     expect(g.attributionOk).toBe(false);
     expect(g.rejectedAttempts).toHaveLength(1);
+    // Recorded with status "ok" (the call itself succeeded); "failed" is reserved
+    // for a thrown judge.call error. accepted is false because attribution never passed.
     expect(g.status).toBe("ok");
+    expect(g.accepted).toBe(false);
   });
 
   it("collects all judges even when one judge.call throws (P5 collect-all)", async () => {
@@ -182,7 +187,7 @@ describe("runConsultation", () => {
 
     const g1 = rec.responses[0];
     expect(g1.status).toBe("ok");
-    expect(g1).toMatchObject({ judgeId: "gpt", modelVersion: "gpt-5.6", attempts: 1, attributionOk: true });
+    expect(g1).toMatchObject({ judgeId: "gpt", modelVersion: "gpt-5.6", attempts: 1, attributionOk: true, accepted: true });
 
     const g2 = rec.responses[1];
     expect(g2.judgeId).toBe("gemini");
@@ -191,6 +196,7 @@ describe("runConsultation", () => {
     expect(g2.json).toBeNull();
     expect(g2.attributionOk).toBe(false);
     expect(g2.objectionOk).toBe(false);
+    expect(g2.accepted).toBe(false);
   });
 
   it("records objectionOk: false when objection is still perfunctory after the re-ask (P2 visibility)", async () => {
@@ -212,5 +218,6 @@ describe("runConsultation", () => {
     expect(g.objectionOk).toBe(false);
     expect(g.rejectedAttempts).toHaveLength(1);
     expect(g.status).toBe("ok");
+    expect(g.accepted).toBe(false);
   });
 });

@@ -41,6 +41,8 @@ export interface JudgeExchange {
   rejectedAttempts: RejectedAttempt[];
   status: "ok" | "failed";
   error?: string;
+  /** status === "ok" && attributionOk && objectionOk. The only field consumers may use to count a vote. */
+  accepted: boolean;
 }
 export interface ExchangeRecord {
   slug: string;
@@ -132,6 +134,7 @@ async function consultOneJudge(spec: ConsultationSpec, judge: JudgeClient, index
         optionOrder,
         rejectedAttempts,
         status: "ok",
+        accepted: true,
       };
     }
 
@@ -145,7 +148,9 @@ async function consultOneJudge(spec: ConsultationSpec, judge: JudgeClient, index
     });
 
     const a2 = await evaluate(correctionLine(a1.attributionOk, a1.objectionOk) + "\n\n" + basePrompt);
-    // Keep attempt 2 whether it passes or fails (P5: record as failed, never drop).
+    // Keep attempt 2 whether it passes or fails: this path always records status "ok"
+    // (the call itself succeeded); "failed" is reserved for a thrown judge.call error
+    // below. A still-failing attempt 2 is kept, never dropped (P5), with accepted: false.
     return {
       judgeId: judge.id,
       modelVersion: a2.resp.modelVersion,
@@ -156,6 +161,7 @@ async function consultOneJudge(spec: ConsultationSpec, judge: JudgeClient, index
       optionOrder,
       rejectedAttempts,
       status: "ok",
+      accepted: a2.attributionOk && a2.objectionOk,
     };
   } catch (err) {
     // P5 collect-all: a thrown judge.call error (e.g. API 429) must not discard
@@ -171,6 +177,7 @@ async function consultOneJudge(spec: ConsultationSpec, judge: JudgeClient, index
       rejectedAttempts,
       status: "failed",
       error: err instanceof Error ? err.message : String(err),
+      accepted: false,
     };
   }
 }

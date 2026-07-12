@@ -19,7 +19,11 @@ export function writeExchange(record: ExchangeRecord, spec: ConsultationSpec, di
   const exchangeDir = join(dir, record.slug);
   mkdirSync(exchangeDir, { recursive: true });
 
-  const promptMd = buildSystem(spec) + "\n\n---\n\n" + buildPrompt(spec, spec.options ?? null);
+  const promptMd =
+    buildSystem(spec) +
+    "\n\n---\n\n" +
+    buildPrompt(spec, spec.options ?? null) +
+    "\n\nOptions above are rendered in canonical order; each judge's actually-served order is recorded as `optionOrder` in that judge's response file.";
   writeFileSync(join(exchangeDir, "prompt.md"), promptMd);
 
   const indexResponses: IndexResponse[] = [];
@@ -53,6 +57,10 @@ export function writeExchange(record: ExchangeRecord, spec: ConsultationSpec, di
           json: r.json,
           status: r.status,
           objectionOk: r.objectionOk,
+          optionOrder: r.optionOrder,
+          attempts: r.attempts,
+          attributionOk: r.attributionOk,
+          accepted: r.accepted,
           ...(r.error !== undefined ? { error: r.error } : {}),
         },
         null,
@@ -77,6 +85,7 @@ export function writeExchange(record: ExchangeRecord, spec: ConsultationSpec, di
   const index = {
     date: record.date,
     slug: record.slug,
+    seed: spec.seed,
     purpose: record.purpose,
     models: [...new Set(record.responses.map((r) => r.judgeId))],
     prompt: "prompt.md",

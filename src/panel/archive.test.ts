@@ -29,9 +29,10 @@ const record: ExchangeRecord = {
       attempts: 1,
       attributionOk: true,
       objectionOk: true,
-      optionOrder: null,
+      optionOrder: ["B", "A"],
       rejectedAttempts: [],
       status: "ok",
+      accepted: true,
     },
     {
       judgeId: "gemini",
@@ -51,6 +52,7 @@ const record: ExchangeRecord = {
         },
       ],
       status: "ok",
+      accepted: true,
     },
   ],
 };
@@ -72,6 +74,7 @@ const recordWithFailure: ExchangeRecord = {
       rejectedAttempts: [],
       status: "failed",
       error: "429 rate limited",
+      accepted: false,
     },
   ],
 };
@@ -107,6 +110,27 @@ describe("writeExchange", () => {
     expect(rejected.caveat).toMatch(/rejected/);
     const gemFinal = index.responses.find((r: { file: string }) => r.file === "response-gemini.json");
     expect(gemFinal.caveat).toMatch(/re-asked/);
+
+    // index.json carries the top-level seed (finding 3).
+    expect(index.seed).toBe(spec.seed);
+
+    // Per-response JSON persists optionOrder, attempts, attributionOk, accepted (finding 3, 4).
+    const gptFile = JSON.parse(readFileSync(join(dir, "response-gpt.json"), "utf8"));
+    expect(gptFile.optionOrder).toEqual(["B", "A"]);
+    expect(gptFile.attempts).toBe(1);
+    expect(gptFile.attributionOk).toBe(true);
+    expect(gptFile.accepted).toBe(true);
+
+    const gemFile = JSON.parse(readFileSync(join(dir, "response-gemini.json"), "utf8"));
+    expect(gemFile.optionOrder).toBeNull();
+    expect(gemFile.attempts).toBe(2);
+    expect(gemFile.attributionOk).toBe(true);
+    expect(gemFile.accepted).toBe(true);
+
+    // prompt.md notes canonical option order + per-judge served order (finding 3).
+    const promptMd = readFileSync(join(dir, "prompt.md"), "utf8");
+    expect(promptMd).toMatch(/canonical order/i);
+    expect(promptMd).toMatch(/optionOrder/);
   });
 
   it("persists status/objectionOk/error and notes a failed judge in the index.json caveat", () => {
@@ -118,6 +142,7 @@ describe("writeExchange", () => {
     expect(claudeFile.status).toBe("failed");
     expect(claudeFile.error).toBe("429 rate limited");
     expect(claudeFile.objectionOk).toBe(false);
+    expect(claudeFile.accepted).toBe(false);
 
     const index = JSON.parse(readFileSync(join(dir, "index.json"), "utf8"));
     const claudeEntry = index.responses.find((r: { model: string }) => r.model === "claude");
