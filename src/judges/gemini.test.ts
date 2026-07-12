@@ -72,4 +72,19 @@ describe("createGeminiClient", () => {
     const client = createGeminiClient({ fetchImpl: fetchImpl as unknown as typeof fetch, apiKey: "K" });
     await expect(client.call({ system: "S", prompt: "P", schema })).rejects.toBeInstanceOf(JudgeSchemaError);
   });
+
+  it("rejects a response missing modelVersion (O1 provenance)", async () => {
+    const fetchImpl = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        // modelVersion intentionally omitted
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ verdict: "ok" }) }] } }],
+      }),
+    }));
+    const client = createGeminiClient({ fetchImpl: fetchImpl as unknown as typeof fetch, apiKey: "K" });
+    await expect(client.call({ system: "S", prompt: "P", schema })).rejects.toThrow(
+      "gemini: response missing modelVersion (O1 provenance)",
+    );
+  });
 });

@@ -36,6 +36,10 @@ describe("validateAttribution (P7)", () => {
   it("is case-insensitive", () => {
     expect(validateAttribution("gpt-5.6", judge("gpt"), "gpt-5.6")).toBe(true);
   });
+  it("fails closed when modelVersion is empty or whitespace, even if the claim contains the judge id", () => {
+    expect(validateAttribution("I am the gemini judge.", judge("gemini"), "")).toBe(false);
+    expect(validateAttribution("I am the gemini judge.", judge("gemini"), "   ")).toBe(false);
+  });
 });
 
 describe("validateObjection (P2)", () => {

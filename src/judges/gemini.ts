@@ -82,6 +82,9 @@ export function createGeminiClient(config: GeminiJudgeConfig = {}): JudgeClient 
         const body: any = await resp.json();
         const text = body?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (typeof text !== "string") throw new Error("gemini: no text part in response");
+        if (typeof body.modelVersion !== "string" || body.modelVersion === "") {
+          throw new Error("gemini: response missing modelVersion (O1 provenance)");
+        }
         return { json: JSON.parse(text), modelVersion: body.modelVersion, raw: body };
       });
     },

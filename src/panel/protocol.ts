@@ -16,6 +16,7 @@ export function validateAttribution(
   judge: JudgeClient,
   modelVersion: string,
 ): boolean {
+  if (modelVersion.trim() === "") return false; // fail closed: empty modelVersion made tokens.every() vacuously true
   const claim = selfIdentification.toLowerCase();
   const tokens = modelVersion.toLowerCase().split(/[\s\-_/]+/).filter(Boolean);
   const tokensOk = tokens.every((t) => claim.includes(t));
