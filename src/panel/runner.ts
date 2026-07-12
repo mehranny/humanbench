@@ -36,8 +36,11 @@ export interface JudgeExchange {
   json: unknown;
   attempts: number;
   attributionOk: boolean;
+  objectionOk: boolean;
   optionOrder: string[] | null;
   rejectedAttempts: RejectedAttempt[];
+  status: "ok" | "failed";
+  error?: string;
 }
 export interface ExchangeRecord {
   slug: string;
@@ -100,9 +103,13 @@ async function consultOneJudge(spec: ConsultationSpec, judge: JudgeClient, index
   const system = buildSystem(spec);
   const basePrompt = buildPrompt(spec, orderedOptions);
   const rejectedAttempts: RejectedAttempt[] = [];
+  let attemptsMade = 0;
+  let lastKnownModelVersion = "";
 
   const evaluate = async (prompt: string) => {
+    attemptsMade += 1;
     const resp = await judge.call({ system, prompt, schema: spec.schema });
+    lastKnownModelVersion = resp.modelVersion;
     const json = resp.json as Record<string, unknown>;
     const selfId = String(json.selfIdentification ?? "");
     const objection = String(json.strongestRemainingObjection ?? "");
@@ -111,40 +118,61 @@ async function consultOneJudge(spec: ConsultationSpec, judge: JudgeClient, index
     return { resp, json, attributionOk, objectionOk };
   };
 
-  // Attempt 1
-  const a1 = await evaluate(basePrompt);
-  if (a1.attributionOk && a1.objectionOk) {
+  try {
+    // Attempt 1
+    const a1 = await evaluate(basePrompt);
+    if (a1.attributionOk && a1.objectionOk) {
+      return {
+        judgeId: judge.id,
+        modelVersion: a1.resp.modelVersion,
+        json: a1.json,
+        attempts: 1,
+        attributionOk: true,
+        objectionOk: true,
+        optionOrder,
+        rejectedAttempts,
+        status: "ok",
+      };
+    }
+
+    // Record attempt 1 as rejected, re-ask exactly once with a prepended correction line.
+    rejectedAttempts.push({
+      json: a1.json,
+      modelVersion: a1.resp.modelVersion,
+      attributionOk: a1.attributionOk,
+      objectionOk: a1.objectionOk,
+      raw: a1.resp.raw,
+    });
+
+    const a2 = await evaluate(correctionLine(a1.attributionOk, a1.objectionOk) + "\n\n" + basePrompt);
+    // Keep attempt 2 whether it passes or fails (P5: record as failed, never drop).
     return {
       judgeId: judge.id,
-      modelVersion: a1.resp.modelVersion,
-      json: a1.json,
-      attempts: 1,
-      attributionOk: true,
+      modelVersion: a2.resp.modelVersion,
+      json: a2.json,
+      attempts: 2,
+      attributionOk: a2.attributionOk,
+      objectionOk: a2.objectionOk,
       optionOrder,
       rejectedAttempts,
+      status: "ok",
+    };
+  } catch (err) {
+    // P5 collect-all: a thrown judge.call error (e.g. API 429) must not discard
+    // already-collected votes from other judges. Record this judge as failed and continue.
+    return {
+      judgeId: judge.id,
+      modelVersion: lastKnownModelVersion,
+      json: null,
+      attempts: attemptsMade,
+      attributionOk: false,
+      objectionOk: false,
+      optionOrder,
+      rejectedAttempts,
+      status: "failed",
+      error: err instanceof Error ? err.message : String(err),
     };
   }
-
-  // Record attempt 1 as rejected, re-ask exactly once with a prepended correction line.
-  rejectedAttempts.push({
-    json: a1.json,
-    modelVersion: a1.resp.modelVersion,
-    attributionOk: a1.attributionOk,
-    objectionOk: a1.objectionOk,
-    raw: a1.resp.raw,
-  });
-
-  const a2 = await evaluate(correctionLine(a1.attributionOk, a1.objectionOk) + "\n\n" + basePrompt);
-  // Keep attempt 2 whether it passes or fails (P5: record as failed, never drop).
-  return {
-    judgeId: judge.id,
-    modelVersion: a2.resp.modelVersion,
-    json: a2.json,
-    attempts: 2,
-    attributionOk: a2.attributionOk,
-    optionOrder,
-    rejectedAttempts,
-  };
 }
 
 export async function runConsultation(spec: ConsultationSpec): Promise<ExchangeRecord> {

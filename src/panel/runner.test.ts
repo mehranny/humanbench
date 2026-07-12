@@ -90,7 +90,14 @@ describe("runConsultation", () => {
     const j2 = scriptedJudge("gemini", "gemini-3.5-flash", [ok("gemini", "gemini-3.5-flash")]);
     const rec = await runConsultation(baseSpec([j1, j2]));
     expect(rec.responses).toHaveLength(2);
-    expect(rec.responses[0]).toMatchObject({ judgeId: "gpt", modelVersion: "gpt-5.6", attempts: 1, attributionOk: true });
+    expect(rec.responses[0]).toMatchObject({
+      judgeId: "gpt",
+      modelVersion: "gpt-5.6",
+      attempts: 1,
+      attributionOk: true,
+      objectionOk: true,
+      status: "ok",
+    });
     expect(rec.responses[0].rejectedAttempts).toHaveLength(0);
   });
 
@@ -120,6 +127,8 @@ describe("runConsultation", () => {
     const g = rec.responses[1];
     expect(g.attempts).toBe(2);
     expect(g.attributionOk).toBe(true);
+    expect(g.objectionOk).toBe(true);
+    expect(g.status).toBe("ok");
     expect(g.rejectedAttempts).toHaveLength(1);
     expect(g.rejectedAttempts[0].attributionOk).toBe(false);
     // second prompt carried a prepended correction line
@@ -138,6 +147,8 @@ describe("runConsultation", () => {
     const rec = await runConsultation(baseSpec([j1, j2]));
     expect(rec.responses[0].attempts).toBe(2);
     expect(rec.responses[0].rejectedAttempts[0].objectionOk).toBe(false);
+    expect(rec.responses[0].objectionOk).toBe(true);
+    expect(rec.responses[0].status).toBe("ok");
   });
 
   it("records a judge still failing after re-ask as failed, not dropped (P5)", async () => {
@@ -154,5 +165,52 @@ describe("runConsultation", () => {
     expect(g.attempts).toBe(2);
     expect(g.attributionOk).toBe(false);
     expect(g.rejectedAttempts).toHaveLength(1);
+    expect(g.status).toBe("ok");
+  });
+
+  it("collects all judges even when one judge.call throws (P5 collect-all)", async () => {
+    const j1 = scriptedJudge("gpt", "gpt-5.6", [ok("gpt", "gpt-5.6")]);
+    const j2: JudgeClient = {
+      id: "gemini",
+      model: "gemini-3.5-flash",
+      call: vi.fn(async () => {
+        throw new Error("429 rate limited");
+      }),
+    };
+    const rec = await runConsultation(baseSpec([j1, j2]));
+    expect(rec.responses).toHaveLength(2);
+
+    const g1 = rec.responses[0];
+    expect(g1.status).toBe("ok");
+    expect(g1).toMatchObject({ judgeId: "gpt", modelVersion: "gpt-5.6", attempts: 1, attributionOk: true });
+
+    const g2 = rec.responses[1];
+    expect(g2.judgeId).toBe("gemini");
+    expect(g2.status).toBe("failed");
+    expect(g2.error).toContain("429 rate limited");
+    expect(g2.json).toBeNull();
+    expect(g2.attributionOk).toBe(false);
+    expect(g2.objectionOk).toBe(false);
+  });
+
+  it("records objectionOk: false when objection is still perfunctory after the re-ask (P2 visibility)", async () => {
+    const badOnce: JudgeResponse = {
+      json: { selfIdentification: "I am gpt-5.6.", strongestRemainingObjection: "None." },
+      modelVersion: "gpt-5.6",
+      raw: {},
+    };
+    const stillBad: JudgeResponse = {
+      json: { selfIdentification: "I am gpt-5.6.", strongestRemainingObjection: "n/a" },
+      modelVersion: "gpt-5.6",
+      raw: {},
+    };
+    const j1 = scriptedJudge("gpt", "gpt-5.6", [badOnce, stillBad]);
+    const j2 = scriptedJudge("gemini", "gemini-3.5-flash", [ok("gemini", "gemini-3.5-flash")]);
+    const rec = await runConsultation(baseSpec([j1, j2]));
+    const g = rec.responses[0];
+    expect(g.attempts).toBe(2);
+    expect(g.objectionOk).toBe(false);
+    expect(g.rejectedAttempts).toHaveLength(1);
+    expect(g.status).toBe("ok");
   });
 });
