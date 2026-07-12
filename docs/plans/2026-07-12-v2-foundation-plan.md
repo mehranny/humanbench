@@ -1690,3 +1690,10 @@ Out of scope by design (Layer 2 / later plans): G1–G6 grading, G2 trap battery
 **3. Type consistency:** `JudgeClient`/`JudgeCallOptions`/`JudgeResponse` defined in Task 2 are consumed unchanged by Tasks 3–5 and 7. `callWithSchemaRetry(schema, attempt)` signature is identical at definition (2) and all call sites (3, 4, 5). `ConsultationSpec`/`ExchangeRecord`/`JudgeExchange`/`RejectedAttempt`/`PanelOption` and `buildSystem`/`buildPrompt` defined in Task 7 are consumed with matching names/types by Task 8. `validateAttribution`/`validateObjection`/`seededShuffle` signatures match between Task 6 definition and Task 7 usage. `id` values are the literals `"claude"`/`"gpt"`/`"gemini"` throughout. Pass.
 </content>
 </invoke>
+
+---
+
+## Execution addenda (controller-authorized deviations)
+
+- Task 1: `vitest.config.ts` scoping `npm test` to `src/**` was pre-authorized by the controller dispatch (v1 `lib/*.test.ts` fail for environmental reasons: they expect a Next.js build and a sibling `dev/app` layout this repo does not have). v1 tests are out of scope for v2 `npm test`; revisit when Plan 3 ports the logs surface.
+- Task 1: the `.superpowers/` line in `.gitignore` was added by the controller during branch setup, not by the implementer.
