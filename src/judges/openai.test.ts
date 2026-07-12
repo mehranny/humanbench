@@ -56,6 +56,9 @@ describe("createOpenAiClient", () => {
     expect(new Set(body.response_format.json_schema.schema.required)).toEqual(
       new Set(["verdict", "note"]),
     );
+    // Reasoning models (incl. the default gpt-5.6 pin) reject the deprecated max_tokens with a 400.
+    expect(body.max_completion_tokens).toBe(4096);
+    expect(body.max_tokens).toBeUndefined();
   });
 
   it("retries once on invalid output then succeeds", async () => {

@@ -54,7 +54,9 @@ export function createOpenAiClient(config: OpenAiJudgeConfig = {}): JudgeClient 
       return callWithSchemaRetry(opts.schema, async () => {
         const resp = await sdk.chat.completions.create({
           model,
-          max_tokens: opts.maxTokens ?? 4096,
+          // Reasoning models (incl. the default gpt-5.6 pin) reject the deprecated
+          // max_tokens with a 400; max_completion_tokens is the accepted replacement.
+          max_completion_tokens: opts.maxTokens ?? 4096,
           messages: [
             { role: "system", content: opts.system },
             { role: "user", content: opts.prompt },
