@@ -43,12 +43,17 @@ export async function harvestGithub(opts: {
 
   const getJson = async (url: string): Promise<unknown> => {
     const res = await doFetch(url, { headers });
-    const body = await res.json();
     if (!res.ok) {
-      const message = (body as { message?: string } | null)?.message ?? "unknown error";
+      let message = "unknown error";
+      try {
+        const body = await res.json();
+        message = (body as { message?: string } | null)?.message ?? message;
+      } catch {
+        // non-JSON (or unparseable) error body — keep the clean status-bearing fallback message
+      }
       throw new Error(`GET ${url} -> HTTP ${res.status}: ${message}`);
     }
-    return body;
+    return res.json();
   };
 
   const user = (await getJson(`https://api.github.com/users/${opts.login}`)) as GithubUser;

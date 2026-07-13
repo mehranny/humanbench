@@ -66,6 +66,84 @@ describe("harvestGithub", () => {
       harvestGithub({ login: "x", fetchImpl: fakeFetch(bad), now: new Date("2026-01-01") }),
     ).rejects.toThrow(/not an array/);
   });
+
+  it("rejects with a clean 404 message that does not leak the token", async () => {
+    const notFoundFetch = vi.fn(
+      async () =>
+        ({ ok: false, status: 404, json: async () => ({ message: "Not Found" }) }) as unknown as Response,
+    ) as unknown as typeof fetch;
+    const secretToken = "gh-super-secret-token-xyz";
+    await expect(
+      harvestGithub({ login: "ghost", token: secretToken, fetchImpl: notFoundFetch, now: new Date("2026-01-01") }),
+    ).rejects.toThrow(/404/);
+    try {
+      await harvestGithub({
+        login: "ghost",
+        token: secretToken,
+        fetchImpl: notFoundFetch,
+        now: new Date("2026-01-01"),
+      });
+      throw new Error("expected rejection");
+    } catch (err) {
+      const message = (err as Error).message;
+      expect(message).toContain("404");
+      expect(message).toContain("Not Found");
+      expect(message).not.toContain(secretToken);
+    }
+  });
+
+  it("rejects with a clean 403 rate-limit message that does not leak the token", async () => {
+    const rateLimitFetch = vi.fn(
+      async () =>
+        ({
+          ok: false,
+          status: 403,
+          json: async () => ({ message: "API rate limit exceeded" }),
+        }) as unknown as Response,
+    ) as unknown as typeof fetch;
+    const secretToken = "gh-super-secret-token-xyz";
+    try {
+      await harvestGithub({
+        login: "ghost",
+        token: secretToken,
+        fetchImpl: rateLimitFetch,
+        now: new Date("2026-01-01"),
+      });
+      throw new Error("expected rejection");
+    } catch (err) {
+      const message = (err as Error).message;
+      expect(message).toContain("403");
+      expect(message).toContain("API rate limit exceeded");
+      expect(message).not.toContain(secretToken);
+    }
+  });
+
+  it("falls back to a clean status-bearing message when the error body is not JSON", async () => {
+    const nonJsonFetch = vi.fn(
+      async () =>
+        ({
+          ok: false,
+          status: 500,
+          json: async () => {
+            throw new SyntaxError("Unexpected token in JSON");
+          },
+        }) as unknown as Response,
+    ) as unknown as typeof fetch;
+    const secretToken = "gh-super-secret-token-xyz";
+    try {
+      await harvestGithub({
+        login: "ghost",
+        token: secretToken,
+        fetchImpl: nonJsonFetch,
+        now: new Date("2026-01-01"),
+      });
+      throw new Error("expected rejection");
+    } catch (err) {
+      const message = (err as Error).message;
+      expect(message).toContain("500");
+      expect(message).not.toContain(secretToken);
+    }
+  });
 });
 
 describe("githubChannelSummary", () => {
