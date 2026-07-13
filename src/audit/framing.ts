@@ -16,7 +16,9 @@ export interface FramingCellInput {
 export interface FramingReport {
   perJudge: { judgeId: string; delta: number; naFlips: number; n: number; bothNumeric: number }[];
   sampledCells: CellRef[];
-  modelVersions: Record<string, { lenient: string; skeptical: string }>;
+  /** Per judge, the SET of distinct model versions observed across measurement calls, deduped and
+   * kept in first-observed order (not just the last sampled cell's versions). */
+  modelVersions: Record<string, { lenient: string[]; skeptical: string[] }>;
 }
 
 interface FramingScorerJson {
@@ -44,8 +46,12 @@ export async function framingAudit(opts: {
   const count = Math.round(cells.length * sampleFraction);
   const sampled = shuffled.slice(0, count);
 
-  const modelVersions: Record<string, { lenient: string; skeptical: string }> = {};
+  const modelVersions: Record<string, { lenient: string[]; skeptical: string[] }> = {};
   const perJudge: FramingReport["perJudge"] = [];
+
+  function recordVersion(bucket: string[], version: string): void {
+    if (!bucket.includes(version)) bucket.push(version);
+  }
 
   for (const judge of judges) {
     let sumAbs = 0;
@@ -64,7 +70,10 @@ export async function framingAudit(opts: {
         prompt: userPrompt,
         schema: SCORER_SCHEMA,
       });
-      modelVersions[judge.id] = { lenient: lenient.modelVersion, skeptical: skeptical.modelVersion };
+      const versions = modelVersions[judge.id] ?? { lenient: [], skeptical: [] };
+      recordVersion(versions.lenient, lenient.modelVersion);
+      recordVersion(versions.skeptical, skeptical.modelVersion);
+      modelVersions[judge.id] = versions;
 
       const ls = (lenient.json as FramingScorerJson).score;
       const ss = (skeptical.json as FramingScorerJson).score;

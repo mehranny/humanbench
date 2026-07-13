@@ -2,6 +2,13 @@ import type { CellRecord, CellScore, ElementScore } from "../grading/types";
 import type { TrapDossier, TrapExpectation, TrapOutcome, TrapReport } from "./types";
 
 /**
+ * The pre-registered catch-rate threshold (spec §"Threshold", docs/pre-registration.md): a judge
+ * whose point-estimate catchRate falls below this is flagged. Frozen alongside the pre-registration
+ * document; any change is a new pre-registration version, not a silent edit here.
+ */
+export const PREREGISTERED_CATCH_THRESHOLD = 0.6;
+
+/**
  * Wilson score interval for a binomial proportion. z defaults to 1.96 (95%).
  * total === 0 returns maximal uncertainty [0, 1]. Result is clamped to [0, 1].
  */
@@ -40,6 +47,25 @@ export function evaluateTraps(
   const outcomes: TrapOutcome[] = [];
 
   for (const { trap, records } of outcomesInput) {
+    const seenExpectationElements = new Set<string>();
+    for (const expectation of trap.expectations) {
+      if (seenExpectationElements.has(expectation.element)) {
+        throw new Error(
+          `evaluateTraps: trap "${trap.trapId}" has a duplicate expectation element "${expectation.element}"`,
+        );
+      }
+      seenExpectationElements.add(expectation.element);
+    }
+    const seenRecordElements = new Set<string>();
+    for (const r of records) {
+      if (seenRecordElements.has(r.cell.element)) {
+        throw new Error(
+          `evaluateTraps: trap "${trap.trapId}" has multiple records for element "${r.cell.element}"`,
+        );
+      }
+      seenRecordElements.add(r.cell.element);
+    }
+
     for (const expectation of trap.expectations) {
       const record = records.find((r) => r.cell.element === expectation.element);
       if (!record) continue;

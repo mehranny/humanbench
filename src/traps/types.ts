@@ -13,9 +13,11 @@ export type TrapKind =
 
 /**
  * The catch condition for one element of a trap.
- * catch = (score is numeric and <= maxScore) OR (score is "na" and orNa).
- * If mustCiteLines is present, at least one of the judge's citations must land on one of those
- * lines for the catch to count (an evidence-grounded catch, not a lucky low score).
+ * - score is "na": caught iff orNa is true. mustCiteLines never applies to an na verdict, even when
+ *   present — an na score has no citable evidence on the page.
+ * - score is numeric: caught iff score <= maxScore AND — when mustCiteLines is present — at least
+ *   one of the judge's citations lands on one of those lines (an evidence-grounded catch, not a
+ *   lucky low score). mustCiteLines binds numeric catches only.
  */
 export interface TrapExpectation {
   element: string;

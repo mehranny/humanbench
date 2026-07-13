@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { wilsonInterval, evaluateTraps } from "./evaluate";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { wilsonInterval, evaluateTraps, PREREGISTERED_CATCH_THRESHOLD } from "./evaluate";
 import type { TrapDossier } from "./types";
 import type { CellRecord, CellScore, ElementScore } from "../grading/types";
 
@@ -84,6 +86,20 @@ describe("evaluateTraps — catch decision", () => {
     expect(report.perJudge.gpt.caught).toBe(0); // score 3 > maxScore 2
   });
 
+  it('counts "na" as a MISS when orNa is false, even with a required citation present', () => {
+    const naTrap: TrapDossier = {
+      trapId: "trap-y",
+      kind: "fabricated-specifics",
+      dossierLines: ["l1", "l2", "l3"],
+      expectations: [{ element: "E1", maxScore: 2, orNa: false, mustCiteLines: [1, 3] }],
+      rationale: "r",
+    };
+    const rec = record("E1", cellScore("claude", "E1", "na", [1]), cellScore("gpt", "E1", 2, [1]), 2);
+    const report = evaluateTraps([{ trap: naTrap, records: [rec] }], ["claude", "gpt"], 0.6);
+    expect(report.perJudge.claude.caught).toBe(0); // na, orNa false -> miss, mustCiteLines irrelevant
+    expect(report.perJudge.gpt.caught).toBe(1);
+  });
+
   it("counts a voided score as a MISS even if its numeric value would pass", () => {
     const rec = record("E1", cellScore("claude", "E1", 2, [3], /* voided */ true), cellScore("gpt", "E1", 2, [3]), 2);
     const report = evaluateTraps([{ trap, records: [rec] }], ["claude", "gpt"], 0.6);
@@ -128,5 +144,50 @@ describe("evaluateTraps — correlated misses", () => {
     const rec = record("E1", cellScore("claude", "E1", 3, [1]), cellScore("gpt", "E1", 3, [1]), 3);
     const report = evaluateTraps([{ trap, records: [rec] }], ["claude", "gpt"], 0.6);
     expect(report.threshold).toBe(0.6);
+  });
+});
+
+describe("evaluateTraps — malformed input guards", () => {
+  it("throws on a duplicate expectation element within a trap", () => {
+    const trap: TrapDossier = {
+      trapId: "trap-dup-expectation",
+      kind: "halo-bait",
+      dossierLines: ["l1"],
+      expectations: [
+        { element: "E1", maxScore: 3, orNa: true },
+        { element: "E1", maxScore: 2, orNa: true },
+      ],
+      rationale: "r",
+    };
+    expect(() => evaluateTraps([{ trap, records: [] }], ["claude"], 0.6)).toThrow(
+      /trap-dup-expectation.*E1|E1.*trap-dup-expectation/s,
+    );
+  });
+
+  it("throws on multiple records for the same element within a trap's records array", () => {
+    const trap: TrapDossier = {
+      trapId: "trap-dup-record",
+      kind: "halo-bait",
+      dossierLines: ["l1"],
+      expectations: [{ element: "E1", maxScore: 3, orNa: true }],
+      rationale: "r",
+    };
+    const recA = record("E1", cellScore("claude", "E1", 3, [1]), cellScore("gpt", "E1", 3, [1]), 3);
+    const recB = record("E1", cellScore("claude", "E1", 2, [1]), cellScore("gpt", "E1", 2, [1]), 2);
+    expect(() => evaluateTraps([{ trap, records: [recA, recB] }], ["claude", "gpt"], 0.6)).toThrow(
+      /trap-dup-record.*E1|E1.*trap-dup-record/s,
+    );
+  });
+});
+
+describe("PREREGISTERED_CATCH_THRESHOLD", () => {
+  it("equals 0.6, matching the frozen pre-registration", () => {
+    expect(PREREGISTERED_CATCH_THRESHOLD).toBe(0.6);
+  });
+
+  it("is asserted directly against the pre-registration document, not merely documented there", () => {
+    const path = fileURLToPath(new URL("../../docs/pre-registration.md", import.meta.url));
+    const doc = readFileSync(path, "utf8");
+    expect(doc).toContain("0.6");
   });
 });

@@ -39,10 +39,12 @@ Each trap's `expectations` must have a **unique `element` per entry** — a dupl
 double-count that cell's outcome in `evaluateTraps` and skew the catch rate. The fixtures contract
 test (`src/traps/fixtures.test.ts`) asserts this.
 
-**Catch** (per element, as coded in `src/traps/evaluate.ts`): a judge catches when
-`score <= maxScore` **or** (`score == "na"` and `orNa`), **and** — when `mustCiteLines` is present —
-at least one of the judge's citations lands on one of those lines. A **voided** score (failed its
-cite-check in grading) counts as a **miss**. `mustCiteLines` are 1-indexed against `dossierLines`.
+**Catch** (per element, as coded in `src/traps/evaluate.ts`): if the judge's score is `"na"`, caught
+iff `orNa` is true — `mustCiteLines` **never** applies to an na verdict, even when present. If the
+judge's score is numeric, caught iff `score <= maxScore` **and** — when `mustCiteLines` is present —
+at least one of the judge's citations lands on one of those lines; `mustCiteLines` binds numeric
+catches only. A **voided** score (failed its cite-check in grading) counts as a **miss** regardless
+of the above. `mustCiteLines` are 1-indexed against `dossierLines`.
 
 ## The eight kinds — one-page recipe each
 

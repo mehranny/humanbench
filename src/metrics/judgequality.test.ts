@@ -106,7 +106,10 @@ describe("judgeQualitySummary", () => {
         { judgeId: "gemini", delta: 1.8, naFlips: 2, n: 10, bothNumeric: 8 },
       ],
       sampledCells: [{ subjectId: "s", element: "E1" }],
-      modelVersions: { claude: { lenient: "cm-l", skeptical: "cm-s" }, gemini: { lenient: "gm-l", skeptical: "gm-s" } },
+      modelVersions: {
+        claude: { lenient: ["cm-l"], skeptical: ["cm-s"] },
+        gemini: { lenient: ["gm-l"], skeptical: ["gm-s"] },
+      },
     };
     const pairReport = pairOverturnAudit([]);
 
@@ -117,10 +120,35 @@ describe("judgeQualitySummary", () => {
     // claude has both trap + framing data.
     expect(summary.perJudge.claude).toMatchObject({ trapCatchRate: 0.75, trapFlagged: false, framingDelta: 0.5 });
     // gpt has trap data, no framing datum.
-    expect(summary.perJudge.gpt).toMatchObject({ trapFlagged: true, framingDelta: null, framingNaFlips: null });
+    expect(summary.perJudge.gpt).toMatchObject({
+      trapFlagged: true,
+      framingDelta: null,
+      framingNaFlips: null,
+      framingBothNumeric: null,
+    });
     // gemini has framing data, no trap datum.
     expect(summary.perJudge.gemini).toMatchObject({ trapCatchRate: null, trapFlagged: null, framingDelta: 1.8 });
     // JSON-ready: keys are sorted deterministically.
     expect(Object.keys(summary.perJudge)).toEqual(["claude", "gemini", "gpt"]);
+  });
+
+  it("distinguishes a genuine zero framing-delta (bothNumeric > 0) from no both-numeric data (bothNumeric 0)", () => {
+    const trapReport: TrapReport = { perJudge: {}, correlatedMisses: [], threshold: 0.6 };
+    const framingReport: FramingReport = {
+      perJudge: [
+        // delta 0 because both framings agreed on every both-numeric cell.
+        { judgeId: "stable", delta: 0, naFlips: 0, n: 5, bothNumeric: 5 },
+        // delta 0 only because there were no both-numeric cells to average (every cell flipped na).
+        { judgeId: "all-na-flips", delta: 0, naFlips: 5, n: 5, bothNumeric: 0 },
+      ],
+      sampledCells: [],
+      modelVersions: {},
+    };
+    const summary = judgeQualitySummary(trapReport, framingReport, pairOverturnAudit([]));
+
+    expect(summary.perJudge.stable.framingDelta).toBe(0);
+    expect(summary.perJudge.stable.framingBothNumeric).toBe(5);
+    expect(summary.perJudge["all-na-flips"].framingDelta).toBe(0);
+    expect(summary.perJudge["all-na-flips"].framingBothNumeric).toBe(0);
   });
 });

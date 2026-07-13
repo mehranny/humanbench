@@ -78,8 +78,8 @@ describe("framingAudit — provenance and no cite-check", () => {
   it("records modelVersion per judge and makes exactly two calls per sampled cell", async () => {
     const judges = [framingJudge("gemini", "gem-v", 5, 5)];
     const report = await framingAudit({ cells, judges, seed: 5, sampleFraction: 1 });
-    expect(report.modelVersions.gemini.lenient).toBe("gem-v");
-    expect(report.modelVersions.gemini.skeptical).toBe("gem-v");
+    expect(report.modelVersions.gemini.lenient).toEqual(["gem-v"]);
+    expect(report.modelVersions.gemini.skeptical).toEqual(["gem-v"]);
     // 4 sampled cells * 2 framing calls = 8 calls; none re-asked (measurement calls are not cite-checked).
     expect((judges[0].call as any).mock.calls).toHaveLength(8);
   });
@@ -89,6 +89,31 @@ describe("framingAudit — provenance and no cite-check", () => {
       framingJudge("gemini", "gem-v", 5, 5, { lenient: "gem-lenient-v1", skeptical: "gem-skeptical-v2" }),
     ];
     const report = await framingAudit({ cells, judges, seed: 5, sampleFraction: 1 });
-    expect(report.modelVersions.gemini).toEqual({ lenient: "gem-lenient-v1", skeptical: "gem-skeptical-v2" });
+    expect(report.modelVersions.gemini).toEqual({ lenient: ["gem-lenient-v1"], skeptical: ["gem-skeptical-v2"] });
+  });
+
+  it("collapses a stable-version run to length-1 arrays across all sampled cells", async () => {
+    const judges = [framingJudge("claude", "cm-v1", 4, 2)];
+    const report = await framingAudit({ cells, judges, seed: 5, sampleFraction: 1 });
+    expect(report.modelVersions.claude.lenient).toEqual(["cm-v1"]);
+    expect(report.modelVersions.claude.skeptical).toEqual(["cm-v1"]);
+  });
+
+  it("collects distinct versions in insertion order when the model version changes mid-run", async () => {
+    // 4 sampled cells -> 8 total calls (lenient/skeptical interleaved per cell). First two cells
+    // ("v1") then a version bump for the remaining two ("v2").
+    let calls = 0;
+    const judge: JudgeClient = {
+      id: "gpt",
+      model: "gm",
+      call: vi.fn(async () => {
+        const modelVersion = calls < 4 ? "v1" : "v2";
+        calls += 1;
+        return { json: { score: 4, citations: [], justification: "j" }, modelVersion, raw: {} };
+      }),
+    };
+    const report = await framingAudit({ cells, judges: [judge], seed: 5, sampleFraction: 1 });
+    expect(report.modelVersions.gpt.lenient).toEqual(["v1", "v2"]);
+    expect(report.modelVersions.gpt.skeptical).toEqual(["v1", "v2"]);
   });
 });

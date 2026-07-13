@@ -61,6 +61,10 @@ export interface JudgeQualityPerJudge {
   framingDelta: number | null;
   framingNaFlips: number | null;
   framingN: number | null;
+  /** framingReport.perJudge[].bothNumeric; null when the judge has no framing entry. Published
+   * alongside framingDelta so a delta of 0 backed by real both-numeric cells is distinguishable
+   * from a delta of 0 with no both-numeric data at all (e.g. every sampled cell na-flipped). */
+  framingBothNumeric: number | null;
 }
 
 export interface JudgeQualitySummary {
@@ -100,6 +104,7 @@ export function judgeQualitySummary(
       framingDelta: f ? f.delta : null,
       framingNaFlips: f ? f.naFlips : null,
       framingN: f ? f.n : null,
+      framingBothNumeric: f ? f.bothNumeric : null,
     };
   }
 
