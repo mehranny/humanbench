@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { createClaudeCliClient, type ClaudeExec } from "./claudeCli";
 import { SCORER_SCHEMA } from "../grading/gradeCell";
 
@@ -80,5 +80,52 @@ describe("createClaudeCliClient", () => {
     const client = createClaudeCliClient({ exec });
     await expect(client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA })).rejects.toThrow(/exit/i);
     expect(calls).toHaveLength(1);
+  });
+
+  it("throws a clear error (no retry) when the envelope reports is_error, before attempting JSON parse", async () => {
+    const errEnvelope = JSON.stringify({
+      type: "result",
+      subtype: "error_max_turns",
+      is_error: true,
+      result: "hit the max turns limit",
+    });
+    const { exec, calls } = queuedExec([{ stdout: errEnvelope, exitCode: 0 }]);
+    const client = createClaudeCliClient({ exec });
+    await expect(client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA })).rejects.toThrow(
+      "claude CLI reported an error: hit the max turns limit",
+    );
+    expect(calls).toHaveLength(1);
+  });
+
+  it("strips a code fence preceded by preamble text before parsing", async () => {
+    const fenced = "Here is the result:\n```json\n" + VALID + "\n```";
+    const { exec } = queuedExec([{ stdout: envelope(fenced) }]);
+    const client = createClaudeCliClient({ exec });
+    const resp = await client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA });
+    expect(resp.json).toEqual({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+  });
+
+  it("falls back to slicing the outermost braces when the text has a leading sentence and no fence", async () => {
+    const bareWithPreamble = "Sure, here you go: " + VALID;
+    const { exec } = queuedExec([{ stdout: envelope(bareWithPreamble) }]);
+    const client = createClaudeCliClient({ exec });
+    const resp = await client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA });
+    expect(resp.json).toEqual({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+  });
+
+  it("uses the first key of modelUsage when multiple keys are present (insertion-order assumption)", async () => {
+    const env = JSON.stringify({
+      type: "result",
+      subtype: "success",
+      result: VALID,
+      modelUsage: {
+        "claude-first-model": { inputTokens: 1, outputTokens: 1 },
+        "claude-second-model": { inputTokens: 2, outputTokens: 2 },
+      },
+    });
+    const { exec } = queuedExec([{ stdout: env }]);
+    const client = createClaudeCliClient({ exec });
+    const resp = await client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA });
+    expect(resp.modelVersion).toBe("claude-first-model");
   });
 });

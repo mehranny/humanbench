@@ -25,14 +25,29 @@ const defaultExec: ClaudeExec = (args, input) =>
     child.stdin.end();
   });
 
-/** Remove a single leading/trailing markdown code fence (```json … ```), if present. */
+/**
+ * Extract JSON text from a model response that may include prose around it. Finds the FIRST markdown
+ * code fence anywhere in the text (not only a leading one — models sometimes prepend a sentence like
+ * "Here is the result:" before ```json) and returns its contents. If no fence exists at all, falls
+ * back to slicing from the first "{" to the last "}" (handles a bare JSON object preceded by a leading
+ * sentence with no fence).
+ */
 function stripFences(text: string): string {
   const t = text.trim();
   const fence = "`".repeat(3);
-  if (!t.startsWith(fence)) return t;
-  const afterFirstLine = t.slice(t.indexOf("\n") + 1);
-  const end = afterFirstLine.lastIndexOf(fence);
-  return (end >= 0 ? afterFirstLine.slice(0, end) : afterFirstLine).trim();
+  const fenceStart = t.indexOf(fence);
+  if (fenceStart >= 0) {
+    const afterFenceMarker = t.slice(fenceStart + fence.length);
+    const afterFirstLine = afterFenceMarker.slice(afterFenceMarker.indexOf("\n") + 1);
+    const end = afterFirstLine.lastIndexOf(fence);
+    return (end >= 0 ? afterFirstLine.slice(0, end) : afterFirstLine).trim();
+  }
+  const braceStart = t.indexOf("{");
+  const braceEnd = t.lastIndexOf("}");
+  if (braceStart >= 0 && braceEnd > braceStart) {
+    return t.slice(braceStart, braceEnd + 1).trim();
+  }
+  return t;
 }
 
 /**
@@ -74,11 +89,24 @@ export function createClaudeCliClient(opts: CreateClaudeCliOptions = {}): JudgeC
         if (exitCode !== 0) {
           throw new Error(`claude CLI exited ${exitCode}: ${stdout.slice(0, 500)}`);
         }
-        const envelope = JSON.parse(stdout) as { result?: unknown; modelUsage?: Record<string, unknown> };
+        const envelope = JSON.parse(stdout) as {
+          result?: unknown;
+          modelUsage?: Record<string, unknown>;
+          is_error?: unknown;
+          subtype?: unknown;
+        };
+        if (envelope.is_error) {
+          const text = typeof envelope.result === "string" ? envelope.result : String(envelope.subtype);
+          throw new Error(`claude CLI reported an error: ${text}`);
+        }
         const text = envelope.result;
         if (typeof text !== "string") {
           throw new Error("claude CLI: envelope has no string `result` field");
         }
+        // modelUsage is a plain object keyed by model id; we assume the first key (in JS object
+        // insertion order) reflects the primary/first model used for this call. Multi-key maps have
+        // only been observed with a single key in practice, but if the CLI ever reports usage split
+        // across multiple models (e.g. a fallback mid-call), this takes the first one recorded.
         const usedModelKeys =
           envelope.modelUsage && typeof envelope.modelUsage === "object" ? Object.keys(envelope.modelUsage) : [];
         const modelVersion = usedModelKeys.length > 0 ? usedModelKeys[0] : model;
