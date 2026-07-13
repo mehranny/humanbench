@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "bench": "tsx scripts/run-bench.mjs",
+    "logs": "tsx scripts/render-logs.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
