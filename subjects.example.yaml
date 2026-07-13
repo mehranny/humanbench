@@ -1,0 +1,17 @@
+# subjects.example.yaml — copy to subjects.yaml and edit.
+# Each subject needs a unique id (^[a-z0-9-]+$, never starting with "trap-"),
+# a display name, and at least one channel. Only `github` is harvested in v2.0;
+# `x`, `openalex`, and `blog` are declared but deferred to v2.1 (see README).
+subjects:
+  - id: karpathy
+    name: Andrej Karpathy
+    channels:
+      github: karpathy
+      x: karpathy
+      openalex: A5009290031
+      blog: https://karpathy.github.io
+  - id: willison
+    name: Simon Willison
+    channels:
+      github: simonw
+      blog: https://simonwillison.net
