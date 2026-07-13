@@ -49,6 +49,10 @@ if (args.limit !== undefined && (Number.isNaN(args.limit) || args.limit < 0)) {
   console.error("error: --limit must be a non-negative integer.");
   process.exit(1);
 }
+if (!Number.isInteger(args.concurrency) || args.concurrency < 1) {
+  console.error("error: --concurrency must be a positive integer.");
+  process.exit(1);
+}
 
 const config = loadEnv();
 if (!config.geminiKey) {

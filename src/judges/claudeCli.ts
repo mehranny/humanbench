@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { callWithSchemaRetry, type JudgeClient, type JudgeCallOptions, type JudgeResponse } from "./types";
+import { callWithSchemaRetry, JudgeSchemaError, type JudgeClient, type JudgeCallOptions, type JudgeResponse } from "./types";
 
 /** Injectable process runner: run `claude` with args, feed `input` on stdin, resolve stdout+exit. */
 export type ClaudeExec = (args: string[], input: string) => Promise<{ stdout: string; exitCode: number }>;
@@ -110,7 +110,19 @@ export function createClaudeCliClient(opts: CreateClaudeCliOptions = {}): JudgeC
         const usedModelKeys =
           envelope.modelUsage && typeof envelope.modelUsage === "object" ? Object.keys(envelope.modelUsage) : [];
         const modelVersion = usedModelKeys.length > 0 ? usedModelKeys[0] : model;
-        return { json: JSON.parse(stripFences(text)), modelVersion, raw: envelope };
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(stripFences(text));
+        } catch (err) {
+          // A chatty/malformed reply is a schema-class failure: surface it as
+          // JudgeSchemaError so callWithSchemaRetry's one re-ask engages
+          // (mirrors the codex adapter's outfile-retry semantics).
+          throw new JudgeSchemaError(
+            `claude CLI reply was not parseable JSON: ${err instanceof Error ? err.message : String(err)}`,
+            [],
+          );
+        }
+        return { json: parsed, modelVersion, raw: envelope };
       });
     },
   };
