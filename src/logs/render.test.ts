@@ -69,6 +69,28 @@ describe("renderLogs — escaping + report content", () => {
   });
 });
 
+describe("renderLogs — framing table delta basis", () => {
+  it("renders bothNumeric (the true delta denominator), not n minus naFlips, when both-na cells exist", () => {
+    // n=5, naFlips=2, bothNumeric=2: bothNa cells (1) mean n - naFlips = 3 != bothNumeric = 2.
+    const jq: JudgeQualitySummary = {
+      ...judgeQuality,
+      framing: {
+        perJudge: [{ judgeId: "claude", delta: 0.5, naFlips: 2, n: 5, bothNumeric: 2 }],
+        sampledCells: [{ subjectId: "subject-01", element: "E1" }],
+        modelVersions: { claude: { lenient: ["cm"], skeptical: ["cm"] } },
+      },
+    };
+    const html = renderLogs({ ...baseInput([]), judgeQuality: jq });
+    expect(html).toContain("bothNumeric");
+    // The old (wrong) basis n - naFlips = 3 must not appear as a rendered basis value.
+    const rowMatch = html.match(/<tr><td>claude<\/td><td>0\.5<\/td><td>2<\/td><td>5<\/td>.*?<\/tr>/);
+    expect(rowMatch).not.toBeNull();
+    const row = rowMatch![0];
+    expect(row).toContain("<td>2</td>"); // bothNumeric basis value
+    expect(row).not.toContain("<td>3</td>"); // old n - naFlips must not appear
+  });
+});
+
 describe("renderLogs — O3a verbatim-completeness over the REAL panel archive", () => {
   const panelRoot = fileURLToPath(new URL("../../panel", import.meta.url));
 

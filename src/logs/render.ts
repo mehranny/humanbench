@@ -79,11 +79,11 @@ function renderTraps(report: TrapReport): string {
 
 function renderFraming(summary: JudgeQualitySummary): string {
   const rows = summary.framing.perJudge
-    .map((f) => `<tr>${td(f.judgeId)}${td(f.delta)}${td(f.naFlips)}${td(f.n)}${td(f.n - f.naFlips)}</tr>`)
+    .map((f) => `<tr>${td(f.judgeId)}${td(f.delta)}${td(f.naFlips)}${td(f.n)}${td(f.bothNumeric)}</tr>`)
     .join("\n");
   return [
     "<h2>Framing sensitivity (G3)</h2>",
-    "<table><thead><tr><th>judge</th><th>framing delta</th><th>na flips</th><th>n</th><th>delta basis (n minus naFlips)</th></tr></thead>",
+    "<table><thead><tr><th>judge</th><th>framing delta</th><th>na flips</th><th>n</th><th>bothNumeric (delta basis)</th></tr></thead>",
     `<tbody>\n${rows}\n</tbody></table>`,
   ].join("\n");
 }
