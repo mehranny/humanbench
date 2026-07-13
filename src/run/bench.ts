@@ -14,6 +14,20 @@ import type { Subject } from "./subjects";
 export const ELEMENTS = ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"] as const;
 
 /**
+ * Publish guard (honesty invariant): no trap- record may reach the published index. Throws on the
+ * first offender. Shared by runBench and runLive — do not duplicate this check.
+ */
+export function assertNoTrapInPublishedIndex(records: CellRecord[]): void {
+  for (const r of records) {
+    if (r.cell.subjectId.startsWith("trap-")) {
+      throw new Error(
+        `publish guard: trap record ${r.cell.subjectId}/${r.cell.element} reached the published index`,
+      );
+    }
+  }
+}
+
+/**
  * Deterministic mock judge for --dry-run: returns "na" for scorer calls (an "na" score with no
  * citations passes checkCitations, so no cite-check re-ask fires), empty objections for examiner
  * calls, and {rulings:[], finalScore:"na"} for adjudicator calls. modelVersion is always recorded
@@ -276,13 +290,7 @@ export async function runBench(opts: RunBenchOptions): Promise<BenchResult> {
   for (const r of trapRecords) writeCellRecord(r, trapsInternalDir);
 
   // 6. PUBLISH GUARD — no trap- record may reach the published index.
-  for (const r of realRecords) {
-    if (r.cell.subjectId.startsWith("trap-")) {
-      throw new Error(
-        `publish guard: trap record ${r.cell.subjectId}/${r.cell.element} reached the published index`,
-      );
-    }
-  }
+  assertNoTrapInPublishedIndex(realRecords);
   const indexPath = writeGradingIndex(realRecords, opts.outDir);
 
   // 7. Trap report (traps EXCLUDED from the index; scored separately).

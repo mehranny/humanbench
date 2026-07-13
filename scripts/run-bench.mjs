@@ -8,6 +8,7 @@ import { loadEnv, requireJudges } from "../src/run/env.ts";
 import { loadSubjects } from "../src/run/subjects.ts";
 import { harvestGithub, githubChannelSummary } from "../src/run/harvest.ts";
 import { runBench, makeDryRunJudge } from "../src/run/bench.ts";
+import { parseRubricByElement } from "../src/run/rubric.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -28,16 +29,9 @@ function parseArgs(argv) {
   return args;
 }
 
-/** Split rubric.md into per-element text by its "### E1 ..." headers. */
+/** Split rubric.md into per-element text (shared parser). */
 function loadRubricByElement() {
-  const text = readFileSync(join(ROOT, "rubric.md"), "utf8");
-  const byElement = {};
-  const parts = text.split(/^###\s+(E[1-8])\b/m);
-  // parts = [preamble, "E1", body1, "E2", body2, ...]
-  for (let i = 1; i < parts.length; i += 2) {
-    byElement[parts[i]] = parts[i + 1].trim();
-  }
-  return byElement;
+  return parseRubricByElement(readFileSync(join(ROOT, "rubric.md"), "utf8"));
 }
 
 function loadTraps() {
