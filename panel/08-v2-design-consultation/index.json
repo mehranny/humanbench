@@ -1,0 +1,25 @@
+{
+  "date": "2026-07-12",
+  "slug": "08-v2-design-consultation",
+  "purpose": "v2 design consultation \u2014 criticality-core options ranked under the anti-obedience protocol",
+  "models": [
+    "gpt-5.6-terra",
+    "gemini-3.5-flash"
+  ],
+  "prompt": "prompt.md",
+  "responses": [
+    {
+      "model": "GPT-5.6 Terra",
+      "version": "gpt-5.6-terra",
+      "file": "response-codex.json",
+      "caveat": null
+    },
+    {
+      "model": "Gemini 3.5 Flash",
+      "version": "gemini-3.5-flash",
+      "file": "response-gemini-3.5-flash.json",
+      "caveat": "First attempt failed attribution validation (selfIdentification claimed 'Gemini 2.5 Pro' against a served modelVersion of gemini-3.5-flash); re-asked once per protocol with a prepended correction line. Archived response is the successful re-ask; the rejected first attempt is kept verbatim as response-gemini-3.5-flash-attempt1-rejected.json (raw: response-gemini-3.5-flash-attempt1-rawapi.json)."
+    }
+  ],
+  "context-note": "The orchestrator (Claude Fable 5) authored the v2 design and did not vote."
+}

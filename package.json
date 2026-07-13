@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "bench": "tsx scripts/run-bench.mjs",
+    "logs": "tsx scripts/render-logs.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -11,6 +13,7 @@
     "@anthropic-ai/sdk": "^0.111.0",
     "ajv": "^8.20.0",
     "dotenv": "^17.4.2",
+    "js-yaml": "^4.3.0",
     "openai": "^6.46.0"
   },
   "devDependencies": {

@@ -4,3 +4,7 @@ node_modules/
 !.env.example
 .DS_Store
 .superpowers/
+/logs/
+/subjects.yaml
+/grading/
+/traps-internal/
