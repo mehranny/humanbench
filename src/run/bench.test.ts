@@ -1,9 +1,9 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { mkdtempSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runBench, makeDryRunJudge, makeVariedDryRunJudge, ELEMENTS } from "./bench";
+import { runBench, makeDryRunJudge, makeVariedDryRunJudge, dryRunChannelSummaries, ELEMENTS } from "./bench";
 import type { Subject } from "./subjects";
 import type { TrapDossier } from "../traps/types";
 import type { CellRecord } from "../grading/types";
@@ -112,6 +112,43 @@ describe("runBench — dry-run path (no keys, no network, deterministic)", () =>
     const a = await runBench({ ...common, outDir: outA, judges: mk() });
     const b = await runBench({ ...common, outDir: outB, judges: mk() });
     expect(readFileSync(a.indexPath, "utf8")).toBe(readFileSync(b.indexPath, "utf8"));
+  });
+});
+
+describe("runBench — skips subjects with an empty (deferred-only) dossier", () => {
+  it("skips the subject, warns on stderr naming it and why, and reports it in skippedSubjects", async () => {
+    const outDir = mkdtempSync(join(tmpdir(), "humanbench-skip-"));
+    const judges = [makeDryRunJudge("claude"), makeDryRunJudge("gpt"), makeDryRunJudge("gemini")];
+
+    const stderrSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const result = await runBench({
+      seed: 42,
+      dryRun: true,
+      outDir,
+      subjects,
+      trapDossiers: traps,
+      rubricByElement: RUBRIC,
+      judges,
+      now: new Date("2026-07-12"),
+      // "beta" only has deferred channels harvested for this run -> empty dossier -> skip.
+      channelSummaries: (subject) => (subject.id === "beta" ? [] : dryRunChannelSummaries(subject)),
+    });
+
+    expect(result.skippedSubjects).toEqual([
+      { subjectId: "beta", reason: "only deferred channels; no gradable evidence" },
+    ]);
+    // Only "alpha" was graded — no live judge calls burned on "beta".
+    expect(result.realRecordCount).toBe(ELEMENTS.length);
+    const index = JSON.parse(readFileSync(result.indexPath, "utf8"));
+    expect(Object.keys(index.subjects)).toEqual(["subject-01"]);
+
+    expect(stderrSpy).toHaveBeenCalledWith(expect.stringContaining("beta"));
+    expect(stderrSpy).toHaveBeenCalledWith(
+      expect.stringContaining("only deferred channels; no gradable evidence"),
+    );
+
+    stderrSpy.mockRestore();
   });
 });
 

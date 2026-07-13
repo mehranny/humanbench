@@ -174,6 +174,13 @@ export interface RunBenchOptions {
   /** Live harvest hook (required when dryRun is false). */
   harvest?: (subject: Subject, now: Date, token?: string) => Promise<ChannelSummary[]>;
   githubToken?: string;
+  /**
+   * Optional sync override for per-subject channel summaries, taking priority over both the
+   * dry-run default (dryRunChannelSummaries) and the live harvest hook. Exists so tests can
+   * exercise the empty-dossier skip path (see "runBench — skips subjects with an empty
+   * (deferred-only) dossier" in bench.test.ts) without wiring a full live harvest.
+   */
+  channelSummaries?: (subject: Subject) => ChannelSummary[];
 }
 
 export interface BenchResult {
@@ -183,6 +190,9 @@ export interface BenchResult {
   dossierKeyPath: string;
   realRecordCount: number;
   trapRecordCount: number;
+  /** Subjects whose harvested channels yielded an empty dossier (e.g. only deferred channels
+   * with no gradable evidence) and were skipped before any judge call. */
+  skippedSubjects: { subjectId: string; reason: string }[];
 }
 
 interface GradableUnit {
@@ -199,15 +209,27 @@ export async function runBench(opts: RunBenchOptions): Promise<BenchResult> {
   const sampleRate = opts.sampleRate ?? 0;
   const framingSampleFraction = opts.framingSampleFraction ?? 0.15;
 
-  // 1. Harvest -> per-subject channel summaries.
+  // 1. Harvest -> per-subject channel summaries. A subject whose channels yield an EMPTY dossier
+  //    (e.g. only deferred channels — x/openalex/blog harvesters not yet implemented) has no
+  //    gradable evidence: skip it here, before any judge call, rather than burning live judge
+  //    calls grading an all-blank dossier.
   const dossierInputs: SubjectDossierInput[] = [];
+  const skippedSubjects: { subjectId: string; reason: string }[] = [];
   for (const subject of opts.subjects) {
     let summaries: ChannelSummary[];
-    if (opts.dryRun) {
+    if (opts.channelSummaries) {
+      summaries = opts.channelSummaries(subject);
+    } else if (opts.dryRun) {
       summaries = dryRunChannelSummaries(subject);
     } else {
       if (!opts.harvest) throw new Error("live run requires opts.harvest (or pass dryRun: true)");
       summaries = await opts.harvest(subject, opts.now, opts.githubToken);
+    }
+    if (summaries.length === 0) {
+      const reason = "only deferred channels; no gradable evidence";
+      console.error(`skipping subject "${subject.id}": ${reason}`);
+      skippedSubjects.push({ subjectId: subject.id, reason });
+      continue;
     }
     dossierInputs.push({ subjectId: subject.id, summaries });
   }
@@ -308,5 +330,6 @@ export async function runBench(opts: RunBenchOptions): Promise<BenchResult> {
     dossierKeyPath,
     realRecordCount: realRecords.length,
     trapRecordCount: trapRecords.length,
+    skippedSubjects,
   };
 }

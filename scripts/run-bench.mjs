@@ -18,6 +18,12 @@ function parseArgs(argv) {
     if (a === "--dry-run") args.dryRun = true;
     else if (a === "--seed") args.seed = Number(argv[++i]);
     else if (a === "--out") args.out = argv[++i];
+    else {
+      // Guards against e.g. a "--dryrun" typo silently falling through and running the paid
+      // (live) path instead of the intended hermetic dry run.
+      console.error(`error: unknown flag "${a}"`);
+      process.exit(1);
+    }
   }
   return args;
 }
@@ -86,3 +92,6 @@ console.log(`  traps report:  ${result.trapsReportPath}`);
 console.log(`  judge quality: ${result.judgeQualityPath}`);
 console.log(`  dossier key:   ${result.dossierKeyPath}`);
 console.log(`  records:       ${result.realRecordCount} real, ${result.trapRecordCount} trap`);
+if (result.skippedSubjects.length > 0) {
+  console.log(`  skipped:       ${result.skippedSubjects.length} subject(s) (see stderr warnings above)`);
+}

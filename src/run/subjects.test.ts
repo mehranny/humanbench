@@ -127,4 +127,14 @@ describe("loadSubjects — regression smoke test", () => {
     const subjects = loadSubjects(examplePath);
     expect(subjects.length).toBeGreaterThanOrEqual(1);
   });
+
+  it("gives a friendly error naming the missing path when subjects.yaml does not exist", () => {
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    const missingPath = path.resolve(here, "../../subjects.yaml");
+    expect(() => loadSubjects(missingPath)).toThrow(
+      /subjects\.yaml not found — run: cp subjects\.example\.yaml subjects\.yaml/,
+    );
+    // The original path is preserved in the message for debugging.
+    expect(() => loadSubjects(missingPath)).toThrow(new RegExp(missingPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  });
 });

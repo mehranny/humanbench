@@ -5,3 +5,6 @@ node_modules/
 .DS_Store
 .superpowers/
 /logs/
+/subjects.yaml
+/grading/
+/traps-internal/

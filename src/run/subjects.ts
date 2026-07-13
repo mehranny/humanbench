@@ -104,5 +104,16 @@ export function parseSubjects(yamlText: string): Subject[] {
 
 /** Read and parse a subjects.yaml file from disk. */
 export function loadSubjects(path: string): Subject[] {
-  return parseSubjects(readFileSync(path, "utf8"));
+  let text: string;
+  try {
+    text = readFileSync(path, "utf8");
+  } catch (err) {
+    if (err && typeof err === "object" && (err as NodeJS.ErrnoException).code === "ENOENT") {
+      throw new Error(
+        `subjects.yaml not found — run: cp subjects.example.yaml subjects.yaml (looked for: ${path})`,
+      );
+    }
+    throw err;
+  }
+  return parseSubjects(text);
 }

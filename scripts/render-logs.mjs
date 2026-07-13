@@ -21,10 +21,19 @@ function readExchanges() {
 }
 
 function readJson(path) {
+  let text;
   try {
-    return JSON.parse(readFileSync(path, "utf8"));
-  } catch {
-    throw new Error(`missing ${path} — run 'npm run bench' first to generate grading output`);
+    text = readFileSync(path, "utf8");
+  } catch (err) {
+    if (err && err.code === "ENOENT") {
+      throw new Error(`missing ${path} — run 'npm run bench' first to generate grading output`);
+    }
+    throw err;
+  }
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    throw new Error(`unparseable JSON in ${path}: ${err.message}`);
   }
 }
 
