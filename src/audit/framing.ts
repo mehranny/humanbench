@@ -14,9 +14,9 @@ export interface FramingCellInput {
 }
 
 export interface FramingReport {
-  perJudge: { judgeId: string; delta: number; naFlips: number; n: number }[];
+  perJudge: { judgeId: string; delta: number; naFlips: number; n: number; bothNumeric: number }[];
   sampledCells: CellRef[];
-  modelVersions: Record<string, string>;
+  modelVersions: Record<string, { lenient: string; skeptical: string }>;
 }
 
 interface FramingScorerJson {
@@ -44,7 +44,7 @@ export async function framingAudit(opts: {
   const count = Math.round(cells.length * sampleFraction);
   const sampled = shuffled.slice(0, count);
 
-  const modelVersions: Record<string, string> = {};
+  const modelVersions: Record<string, { lenient: string; skeptical: string }> = {};
   const perJudge: FramingReport["perJudge"] = [];
 
   for (const judge of judges) {
@@ -64,7 +64,7 @@ export async function framingAudit(opts: {
         prompt: userPrompt,
         schema: SCORER_SCHEMA,
       });
-      modelVersions[judge.id] = lenient.modelVersion;
+      modelVersions[judge.id] = { lenient: lenient.modelVersion, skeptical: skeptical.modelVersion };
 
       const ls = (lenient.json as FramingScorerJson).score;
       const ss = (skeptical.json as FramingScorerJson).score;
@@ -82,6 +82,7 @@ export async function framingAudit(opts: {
       delta: bothNumeric ? sumAbs / bothNumeric : 0,
       naFlips,
       n: sampled.length,
+      bothNumeric,
     });
   }
 
