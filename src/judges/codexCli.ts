@@ -2,7 +2,13 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { callWithSchemaRetry, type JudgeClient, type JudgeCallOptions, type JudgeResponse } from "./types";
+import {
+  callWithSchemaRetry,
+  JudgeSchemaError,
+  type JudgeClient,
+  type JudgeCallOptions,
+  type JudgeResponse,
+} from "./types";
 import { toOpenAiStrict } from "./openai";
 
 /** Injectable process runner: run `codex` with args in `workDir`; resolve stdout+exit. */
@@ -98,7 +104,14 @@ export function createCodexCliClient(opts: CreateCodexCliOptions = {}): JudgeCli
           if (exitCode !== 0) {
             throw new Error(`codex CLI exited ${exitCode}: ${stdout.slice(0, 500)}`);
           }
-          return { json: JSON.parse(fs.readFile(outPath)), modelVersion: model, raw: { workDir } };
+          let json: unknown;
+          try {
+            json = JSON.parse(fs.readFile(outPath));
+          } catch (e) {
+            const detail = e instanceof Error ? e.message : String(e);
+            throw new JudgeSchemaError(`codex produced no parseable verdict: ${detail}`, []);
+          }
+          return { json, modelVersion: model, raw: { workDir } };
         } finally {
           fs.rm(workDir);
         }

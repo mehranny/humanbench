@@ -7,6 +7,7 @@ import {
   type CodexFsSeam,
 } from "./codexCli";
 import { SCORER_SCHEMA } from "../grading/gradeCell";
+import { JudgeSchemaError } from "./types";
 
 const VALID = { score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" };
 
@@ -87,5 +88,57 @@ describe("createCodexCliClient", () => {
     const client = createCodexCliClient({ fs, exec, makeWorkDir });
     await expect(client.call({ system: "S", prompt: "P", schema: SCORER_SCHEMA })).rejects.toThrow(/exit/i);
     expect(removed).toContain("/tmp/codex-fixture-0");
+  });
+
+  it("re-asks once when the outfile is missing on the first exit-0 attempt, then succeeds", async () => {
+    const written: Record<string, string> = {};
+    const removed: string[] = [];
+    const execArgs: string[][] = [];
+    let readIdx = 0;
+    const fs: CodexFsSeam = {
+      writeFile: (path, data) => {
+        written[path] = data;
+      },
+      readFile: () => {
+        readIdx++;
+        if (readIdx === 1) {
+          const err = new Error("ENOENT: no such file or directory, open 'verdict.json'") as NodeJS.ErrnoException;
+          err.code = "ENOENT";
+          throw err;
+        }
+        return JSON.stringify(VALID);
+      },
+      rm: (dir) => removed.push(dir),
+    };
+    const exec: CodexExec = async (args) => {
+      execArgs.push(args);
+      return { stdout: "", exitCode: 0 };
+    };
+    let n = 0;
+    const makeWorkDir = () => `/tmp/codex-fixture-${n++}`;
+    const client = createCodexCliClient({ fs, exec, makeWorkDir });
+    const resp = await client.call({ system: "S", prompt: "P", schema: SCORER_SCHEMA });
+    expect(resp.json).toEqual(VALID);
+    expect(execArgs).toHaveLength(2);
+    expect(removed).toEqual(["/tmp/codex-fixture-0", "/tmp/codex-fixture-1"]);
+  });
+
+  it("throws JudgeSchemaError (not a raw parse error) when both attempts produce an empty/malformed outfile", async () => {
+    const removed: string[] = [];
+    const execArgs: string[][] = [];
+    const fs: CodexFsSeam = {
+      writeFile: () => {},
+      readFile: () => "", // empty outfile -> JSON.parse throws SyntaxError
+      rm: (dir) => removed.push(dir),
+    };
+    const exec: CodexExec = async (args) => {
+      execArgs.push(args);
+      return { stdout: "", exitCode: 0 };
+    };
+    let n = 0;
+    const makeWorkDir = () => `/tmp/codex-fixture-${n++}`;
+    const client = createCodexCliClient({ fs, exec, makeWorkDir });
+    await expect(client.call({ system: "S", prompt: "P", schema: SCORER_SCHEMA })).rejects.toThrow(JudgeSchemaError);
+    expect(execArgs).toHaveLength(2);
   });
 });
