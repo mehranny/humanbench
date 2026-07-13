@@ -4,6 +4,7 @@ import { assignRoles } from "./rules";
 import { GradingError } from "./types";
 import type { JudgeClient } from "../judges/types";
 import type { Citation, ElementScore, Objection } from "./types";
+import { seededShuffle } from "../panel/protocol";
 
 const DOSSIER = [
   "1. (OBSERVED, H) [E1] built the model and shipped a reference implementation.",
@@ -345,5 +346,57 @@ describe("gradeCell — cite-check re-ask and voiding", () => {
       c[0].prompt.includes("EXAMINATION TASK"),
     );
     expect(examinationCalls).toHaveLength(1);
+  });
+});
+
+const RANGE_100_TEST = Array.from({ length: 100 }, (_, i) => i);
+
+describe("gradeCell — score-boundary assertion (hardening)", () => {
+  it("throws GradingError when a scorer returns a score outside 1-5|na", async () => {
+    const judges = [
+      mockJudge("claude", "cm", { score: 7 as unknown as ElementScore }),
+      mockJudge("gpt", "gm", { score: 7 as unknown as ElementScore }),
+      mockJudge("gemini", "gem", { score: 7 as unknown as ElementScore }),
+    ];
+    await expect(gradeCell(base(judges))).rejects.toBeInstanceOf(GradingError);
+  });
+
+  it("throws GradingError when the reconciler returns an out-of-range final", async () => {
+    // 1/3/5 makes every scorer pair material; reconciler returns an illegal 0.
+    const judges = [
+      mockJudge("claude", "cm", { score: 1, reconcileFinal: 0 as unknown as ElementScore }),
+      mockJudge("gpt", "gm", { score: 3, reconcileFinal: 0 as unknown as ElementScore }),
+      mockJudge("gemini", "gem", { score: 5, reconcileFinal: 0 as unknown as ElementScore }),
+    ];
+    await expect(gradeCell(base(judges))).rejects.toBeInstanceOf(GradingError);
+  });
+});
+
+describe("gradeCell — sampling uses an independent seed (seed+cellIndex+7919)", () => {
+  const seed = 5;
+  const cellIndex = 2;
+  // The draw that governs sampling, under the NEW independent-seed formula.
+  const draw = seededShuffle(RANGE_100_TEST, seed + cellIndex + 7919)[0];
+
+  it("does NOT sample a mid-score agreement when sampleRate*100 sits just below the draw", async () => {
+    const judges = [
+      mockJudge("claude", "cm", { score: 3 }),
+      mockJudge("gpt", "gm", { score: 3 }),
+      mockJudge("gemini", "gem", { score: 3 }),
+    ];
+    const rec = await gradeCell(base(judges, { seed, cellIndex, sampleRate: (draw - 0.5) / 100 }));
+    expect(rec.challenged).toBe(false);
+    expect(rec.challengeReason).toBeNull();
+  });
+
+  it("DOES sample the same cell when sampleRate*100 sits just above the draw", async () => {
+    const judges = [
+      mockJudge("claude", "cm", { score: 3 }),
+      mockJudge("gpt", "gm", { score: 3 }),
+      mockJudge("gemini", "gem", { score: 3 }),
+    ];
+    const rec = await gradeCell(base(judges, { seed, cellIndex, sampleRate: (draw + 0.5) / 100 }));
+    expect(rec.challenged).toBe(true);
+    expect(rec.challengeReason).toBe("sampled");
   });
 });
