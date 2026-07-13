@@ -14,7 +14,7 @@ const cs: CellScore = {
 
 describe("sterilize", () => {
   it("strips identity fields (judgeId, modelVersion, cell, voided)", () => {
-    const out = sterilize(cs) as Record<string, unknown>;
+    const out = sterilize(cs) as unknown as Record<string, unknown>;
     expect("judgeId" in out).toBe(false);
     expect("modelVersion" in out).toBe(false);
     expect("cell" in out).toBe(false);
