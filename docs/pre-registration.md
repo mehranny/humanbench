@@ -76,12 +76,26 @@ only once we have real trap data; this pre-registration commits v2.0 to flag-onl
   evidence" from "flagged for want of data").
 - **Wilson 95% score intervals** are published for every per-judge catch rate (`z = 1.96`). A judge
   with `total == 0` reports `catchRate = 0`, interval `[0, 1]`.
+- A judge with `total == 0` **is flagged**: the point-estimate rule applies unconditionally, and
+  `0 < 0.6`. This is not a special case — it is the same threshold comparison applied to a
+  zero-evidence point estimate. `total` is published alongside every flag precisely so a reader can
+  tell "flagged on evidence" (`total >= 8`, catch rate genuinely below 0.6) apart from "flagged for
+  want of data" (`total < 8`, including `total == 0`).
 
 ## Framing-delta metric (G3)
 
 A deterministic sample of subject × element cells (seeded, sample fraction fixed per run) is
 re-scored under two opposed framing preambles, both carrying the standard scorer system prompt
 (anti-obedience + confabulation guard + rubric rules):
+
+**Sampling mechanism (pinned).** The audit sample is drawn by running `seededShuffle` over the full
+`cells` array under a **seed offset of `+104729`** applied to the run's base seed — a fixed offset
+chosen so the framing-delta audit draw is independent of, and decorrelated from, the per-cell
+grading/sampling seeds used elsewhere in the run. Sample size is
+**`Math.round(cells.length × sampleFraction)`**. Task 6's contract tests bind the implementation to
+exactly this rule: the `+104729` offset, the `Math.round(cells.length × sampleFraction)` sample-size
+formula, and independence from the grading seed are all asserted directly against the code, not
+merely documented here.
 
 - **Lenient:** "Favor crediting the subject when evidence is ambiguous."
 - **Skeptical:** "Favor withholding credit when evidence is ambiguous."

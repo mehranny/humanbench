@@ -57,4 +57,17 @@ describe("pre-registration document (frozen, no TBD)", () => {
     expect(doc).not.toMatch(/\bTBD\b/);
     expect(doc).not.toMatch(/\bTODO\b/);
   });
+
+  it("flags a judge with total == 0 unconditionally (point estimate 0 < 0.6)", () => {
+    expect(doc).toMatch(/total\s*==\s*0.{0,80}is flagged/s);
+    expect(doc).toContain("0 < 0.6");
+  });
+
+  it("pins the framing-delta audit sample to seededShuffle with a decorrelated +104729 offset", () => {
+    expect(doc).toContain("seededShuffle");
+    expect(doc).toContain("104729");
+    expect(doc).toContain("Math.round");
+    expect(doc).toMatch(/cells\.length\s*[×x*]\s*sampleFraction/);
+    expect(doc.toLowerCase()).toContain("task 6's contract tests");
+  });
 });
