@@ -45,6 +45,10 @@ if (args.seed === undefined || Number.isNaN(args.seed)) {
   console.error("error: --seed <integer> is required (no Date.now() seeding).");
   process.exit(1);
 }
+if (args.limit !== undefined && (Number.isNaN(args.limit) || args.limit < 0)) {
+  console.error("error: --limit must be a non-negative integer.");
+  process.exit(1);
+}
 
 const config = loadEnv();
 if (!config.geminiKey) {
@@ -76,10 +80,20 @@ const result = await runLive({
   limit: args.limit,
 });
 
-console.log(`live run ${result.complete ? "COMPLETE" : "PARTIAL (limited)"} (seed=${args.seed})`);
-console.log(`  graded ${result.gradedCount}, skipped ${result.skippedCount} (checkpointed)`);
+console.log(`live run ${result.complete ? "COMPLETE" : "PARTIAL"} (seed=${args.seed})`);
+console.log(`  graded ${result.gradedCount}, skipped ${result.skippedCount} (checkpointed), failed ${result.failedCount}`);
 console.log(`  index:         ${result.indexPath}`);
 console.log(`  dossier key:   ${result.dossierKeyPath}`);
 console.log(`  traps report:  ${result.trapsReportPath ?? "(not written — run not complete)"}`);
 console.log(`  judge quality: ${result.judgeQualityPath ?? "(not written — run not complete)"}`);
 console.log(`  records:       ${result.realRecordCount} real, ${result.trapRecordCount} trap`);
+
+// Distinct exit codes: 0 success, 1 usage error (above), 2 a cell failed this batch (skip-and-record
+// honesty invariant — resume by re-invoking the same --out; the failed cell has no checkpoint).
+if (result.failedCount > 0) {
+  console.error(`  FAILED cells (${result.failedCount}) — re-invoke with the same --out to retry them:`);
+  for (const f of result.failures) {
+    console.error(`    - ${f.subjectId}/${f.element} (cellIndex ${f.attemptAt}): ${f.error}`);
+  }
+  process.exit(2);
+}

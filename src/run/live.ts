@@ -7,7 +7,7 @@ import { writeCellRecord, writeGradingIndex } from "../grading/archive";
 import { ELEMENTS, assertNoTrapInPublishedIndex } from "./bench";
 import { evaluateTraps, PREREGISTERED_CATCH_THRESHOLD } from "../traps/evaluate";
 import type { TrapDossier } from "../traps/types";
-import { framingAudit, type FramingCellInput } from "../audit/framing";
+import { framingAudit, type FramingCellInput, type FramingReport } from "../audit/framing";
 import { pairOverturnAudit, judgeQualitySummary } from "../metrics/judgequality";
 import type { LiveCell } from "./liveCells";
 
@@ -81,6 +81,16 @@ export interface RunLiveResult {
   complete: boolean;
   gradedCount: number;
   skippedCount: number;
+  failedCount: number;
+  failures: LiveCellFailure[];
+}
+
+/** A per-cell grading failure. No CellRecord is ever written for this cell — resume will retry it. */
+export interface LiveCellFailure {
+  subjectId: string;
+  element: string;
+  error: string;
+  attemptAt: number; // the cell's stable cellIndex (planCells order), for correlating with logs
 }
 
 /** The archived record path for a planned cell (mirrors archive.writeCellRecord). */
@@ -88,14 +98,19 @@ function recordPath(baseDir: string, subjectId: string, element: string): string
   return join(baseDir, "grading", subjectId, `${element}.json`);
 }
 
-/** Try to load an already-archived CellRecord; return null on missing or unparseable. */
-function loadCheckpoint(path: string): CellRecord | null {
+/** Try to load an already-archived JSON checkpoint; return null on missing or unparseable. */
+function loadJsonCheckpoint<T>(path: string): T | null {
   if (!existsSync(path)) return null;
   try {
-    return JSON.parse(readFileSync(path, "utf8")) as CellRecord;
+    return JSON.parse(readFileSync(path, "utf8")) as T;
   } catch {
-    return null; // corrupt/partial checkpoint -> re-grade
+    return null; // corrupt/partial checkpoint -> recompute
   }
+}
+
+/** Try to load an already-archived CellRecord; return null on missing or unparseable. */
+function loadCheckpoint(path: string): CellRecord | null {
+  return loadJsonCheckpoint<CellRecord>(path);
 }
 
 /** Run `worker` over `items` with at most `limit` in flight; results returned in input order. */
@@ -135,14 +150,15 @@ export async function runLive(opts: RunLiveOptions): Promise<RunLiveResult> {
   const allCells = planCells({ liveCells: opts.liveCells, trapDossiers: opts.trapDossiers, outDir: opts.outDir });
   const limit = opts.limit ?? allCells.length;
   const cells = allCells.slice(0, limit);
-  const complete = limit >= allCells.length;
+  const allCellsCovered = limit >= allCells.length;
   const total = cells.length;
 
   let done = 0;
   let gradedCount = 0;
   let skippedCount = 0;
+  const failures: LiveCellFailure[] = [];
 
-  const results = await mapPool<PlannedCell, CellResult>(cells, concurrency, async (cell) => {
+  const results = await mapPool<PlannedCell, CellResult | null>(cells, concurrency, async (cell) => {
     const path = recordPath(cell.baseDir, cell.gradeSubjectId, cell.element);
     let record = loadCheckpoint(path);
     let skipped = false;
@@ -150,15 +166,24 @@ export async function runLive(opts: RunLiveOptions): Promise<RunLiveResult> {
       skipped = true;
       skippedCount += 1;
     } else {
-      record = await gradeCell({
-        cell: { subjectId: cell.gradeSubjectId, element: cell.element },
-        dossierLines: cell.dossierLines,
-        judges: opts.judges,
-        cellIndex: cell.index,
-        seed: opts.seed,
-        sampleRate,
-        rubricElementText: opts.rubricByElement[cell.element] ?? `Element ${cell.element}.`,
-      });
+      try {
+        record = await gradeCell({
+          cell: { subjectId: cell.gradeSubjectId, element: cell.element },
+          dossierLines: cell.dossierLines,
+          judges: opts.judges,
+          cellIndex: cell.index,
+          seed: opts.seed,
+          sampleRate,
+          rubricElementText: opts.rubricByElement[cell.element] ?? `Element ${cell.element}.`,
+        });
+      } catch (err) {
+        // Skip-and-record: never fabricate a CellRecord. Log to stderr, record the failure, and
+        // move on — resume will retry this exact cell (no checkpoint was written for it).
+        const message = err instanceof Error ? err.message : String(err);
+        log(`[${(done += 1)}/${total}] FAILED ${cell.gradeSubjectId} ${cell.element} (cellIndex ${cell.index}): ${message}`);
+        failures.push({ subjectId: cell.gradeSubjectId, element: cell.element, error: message, attemptAt: cell.index });
+        return null;
+      }
       writeCellRecord(record, cell.baseDir);
       gradedCount += 1;
     }
@@ -167,9 +192,15 @@ export async function runLive(opts: RunLiveOptions): Promise<RunLiveResult> {
     return { index: cell.index, kind: cell.kind, record };
   });
 
-  const ordered = [...results].sort((a, b) => a.index - b.index);
+  const ordered = results.filter((r): r is CellResult => r !== null).sort((a, b) => a.index - b.index);
   const realRecords = ordered.filter((r) => r.kind === "real").map((r) => r.record);
   const trapRecords = ordered.filter((r) => r.kind === "trap").map((r) => r.record);
+
+  // Completion (honesty invariant): every planned cell must have a real checkpointed record AND
+  // zero failures this batch. A --limit run that covered every cell but hit a failure is PARTIAL,
+  // same as an ordinary partial (--limit-truncated) run — judge-quality/framing/traps are gated on
+  // TRUE completion only, never on "limit happened to reach the end".
+  const complete = allCellsCovered && failures.length === 0;
 
   // Published index — real records only, behind the shared publish guard.
   assertNoTrapInPublishedIndex(realRecords);
@@ -197,23 +228,33 @@ export async function runLive(opts: RunLiveOptions): Promise<RunLiveResult> {
     trapsReportPath = join(gradingDir, "traps-report.json");
     writeFileSync(trapsReportPath, JSON.stringify(trapReport, null, 2));
 
-    // Framing audit (fresh each completion) + pair audit + fused judge-quality summary.
-    const framingCells: FramingCellInput[] = [];
-    for (const lc of opts.liveCells) {
-      for (const element of ELEMENTS) {
-        framingCells.push({
-          cell: { subjectId: lc.blindId, element },
-          dossierLines: lc.dossierLines,
-          rubricElementText: opts.rubricByElement[element] ?? `Element ${element}.`,
-        });
+    // Framing checkpoint: framing measurement calls are pure re-scoring under opposed preambles —
+    // spending them again on a re-invoke of an already-complete run buys nothing. If a parsed
+    // framing-report.json exists, reuse it; only judge-quality (cheap and pure) is regenerated.
+    const framingReportPath = join(gradingDir, "framing-report.json");
+    const cachedFraming = loadJsonCheckpoint<FramingReport>(framingReportPath);
+    let framingReport: FramingReport;
+    if (cachedFraming) {
+      framingReport = cachedFraming;
+    } else {
+      const framingCells: FramingCellInput[] = [];
+      for (const lc of opts.liveCells) {
+        for (const element of ELEMENTS) {
+          framingCells.push({
+            cell: { subjectId: lc.blindId, element },
+            dossierLines: lc.dossierLines,
+            rubricElementText: opts.rubricByElement[element] ?? `Element ${element}.`,
+          });
+        }
       }
+      framingReport = await framingAudit({
+        cells: framingCells,
+        judges: opts.judges,
+        seed: opts.seed,
+        sampleFraction: framingSampleFraction,
+      });
+      writeFileSync(framingReportPath, JSON.stringify(framingReport, null, 2));
     }
-    const framingReport = await framingAudit({
-      cells: framingCells,
-      judges: opts.judges,
-      seed: opts.seed,
-      sampleFraction: framingSampleFraction,
-    });
     const pairReport = pairOverturnAudit(realRecords);
     const summary = judgeQualitySummary(trapReport, framingReport, pairReport);
     judgeQualityPath = join(gradingDir, "judge-quality.json");
@@ -230,5 +271,7 @@ export async function runLive(opts: RunLiveOptions): Promise<RunLiveResult> {
     complete,
     gradedCount,
     skippedCount,
+    failedCount: failures.length,
+    failures,
   };
 }
