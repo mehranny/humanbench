@@ -1627,3 +1627,4 @@ Plan complete and saved to `docs/plans/2026-07-12-v2-grading-spine-plan.md`. Two
 2. **Inline Execution** — execute tasks in this session using executing-plans, with checkpoints.
 
 Which approach?
+- Task 3 (post-review amendment): checkCitations must (a) treat non-integer/NaN line values as "no-such-line" (guard with Number.isInteger) rather than crashing, and (b) treat an empty/whitespace-only normalized quote as "quote-mismatch" — JS vacuous-substring semantics otherwise validate any line. Both with regression tests. Governance gates fail closed.
