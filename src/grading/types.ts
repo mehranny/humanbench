@@ -50,6 +50,8 @@ export interface CellRecord {
   challengeReason: "high-score" | "agreed-na" | "sampled" | null;
   objections: Objection[] | null;
   examinerJudgeId: string | null;
+  examinerModelVersion: string | null; // from the examiner call's response modelVersion; null when unchallenged
+  rejectedObjections: Objection[] | null; // objections dropped by the cite-check filter; null when unchallenged, [] when none dropped
   challengeAdjudication: Adjudication | null;
   finalScore: ElementScore;
   roles: {

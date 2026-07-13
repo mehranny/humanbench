@@ -107,8 +107,10 @@ const ADJUDICATION_SCHEMA: Record<string, unknown> = {
 
 const RANGE_100 = Array.from({ length: 100 }, (_, i) => i);
 
+const ALREADY_NUMBERED = /^\d+[.:]\s/;
+
 function numberedDossier(lines: string[]): string {
-  return lines.map((l, i) => `${i + 1}: ${l}`).join("\n");
+  return lines.map((l, i) => (ALREADY_NUMBERED.test(l) ? l : `${i + 1}: ${l}`)).join("\n");
 }
 
 function buildScorerPrompt(cell: CellRef, dossierLines: string[], rubricElementText: string): string {
@@ -221,18 +223,23 @@ async function runReconciler(
   };
 }
 
+interface ExaminerResult {
+  objections: Objection[];
+  modelVersion: string;
+}
+
 async function runExaminer(
   judge: JudgeClient,
   cell: CellRef,
   dossierLines: string[],
   winner: SterileScore,
-): Promise<Objection[]> {
+): Promise<ExaminerResult> {
   const resp = await judge.call({
     system: EXAMINER_SYSTEM,
     prompt: buildExaminerPrompt(cell, dossierLines, winner),
     schema: EXAMINER_SCHEMA,
   });
-  return (resp.json as ExaminerJson).objections;
+  return { objections: (resp.json as ExaminerJson).objections, modelVersion: resp.modelVersion };
 }
 
 async function runChallengeAdjudicator(
@@ -316,6 +323,8 @@ export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
       objections: null,
       examinerJudgeId: null,
       challengeAdjudication: null,
+      examinerModelVersion: null,
+      rejectedObjections: null,
       finalScore: valid.score,
       roles: { scorers: roles.scorers, reconciler: null, examiner: null, challengeAdjudicator: null },
       seed,
@@ -353,23 +362,39 @@ export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
   let challenged = false;
   let objections: Objection[] | null = null;
   let examinerJudgeId: string | null = null;
+  let examinerModelVersion: string | null = null;
+  let rejectedObjections: Objection[] | null = null;
   let challengeAdjudication: Adjudication | null = null;
+  let challengeAdjudicatorUsed: string | null = null;
   let finalScore = provisional;
 
   if (reason !== null) {
     challenged = true;
     examinerJudgeId = examinerJudge.id;
-    const raw = await runExaminer(examinerJudge, cell, dossierLines, sterileWinner);
-    objections = raw.filter((o) => objectionCitationsOk(o, cell, dossierLines));
-    challengeAdjudication = await runChallengeAdjudicator(
-      challengeAdjJudge,
-      cell,
-      dossierLines,
-      sterileWinner,
-      objections,
-      provisional,
-    );
-    finalScore = challengeAdjudication.finalScore;
+    const { objections: raw, modelVersion } = await runExaminer(examinerJudge, cell, dossierLines, sterileWinner);
+    examinerModelVersion = modelVersion;
+    const surviving: Objection[] = [];
+    const rejected: Objection[] = [];
+    for (const o of raw) {
+      (objectionCitationsOk(o, cell, dossierLines) ? surviving : rejected).push(o);
+    }
+    objections = surviving;
+    rejectedObjections = rejected;
+
+    // Quote-mining guard: if ALL objections were dropped, there is no surviving evidence to
+    // adjudicate. Do not call the challenge adjudicator — the provisional score stands.
+    if (surviving.length > 0) {
+      challengeAdjudication = await runChallengeAdjudicator(
+        challengeAdjJudge,
+        cell,
+        dossierLines,
+        sterileWinner,
+        surviving,
+        provisional,
+      );
+      challengeAdjudicatorUsed = challengeAdjJudge.id;
+      finalScore = challengeAdjudication.finalScore;
+    }
   }
 
   return {
@@ -381,13 +406,15 @@ export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
     challengeReason: reason,
     objections,
     examinerJudgeId,
+    examinerModelVersion,
+    rejectedObjections,
     challengeAdjudication,
     finalScore,
     roles: {
       scorers: roles.scorers,
       reconciler: reconcilerUsed,
       examiner: examinerJudgeId,
-      challengeAdjudicator: challenged ? challengeAdjJudge.id : null,
+      challengeAdjudicator: challengeAdjudicatorUsed,
     },
     seed,
   };

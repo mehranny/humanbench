@@ -13,9 +13,9 @@ export function isMaterialDisagreement(a: ElementScore, b: ElementScore): boolea
 export type ChallengeReason = "high-score" | "agreed-na" | "sampled";
 
 /**
- * Challenge decision. The reason keys off `final` and `sampled` per the locked rule;
- * `agreed` is part of the locked signature and is recorded on the CellRecord (via
- * materialDisagreement) for provenance, not re-derived here.
+ * Challenge decision. `"agreed-na"` fires only when the final is `"na"` AND the two scorers
+ * agreed (no reconciliation was needed) — a reconciled (non-agreed) `"na"` is not an
+ * agreed-na challenge target and falls through to the sampled check like any other cell.
  */
 export function challengeReason(
   final: ElementScore,
@@ -23,7 +23,7 @@ export function challengeReason(
   sampled: boolean,
 ): ChallengeReason | null {
   if (final === 4 || final === 5) return "high-score";
-  if (final === "na") return "agreed-na";
+  if (final === "na" && agreed) return "agreed-na";
   if (sampled) return "sampled";
   return null;
 }

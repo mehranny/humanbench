@@ -52,6 +52,8 @@ describe("type shapes compile and round-trip", () => {
       challengeReason: "high-score",
       objections: [obj],
       examinerJudgeId: "gpt",
+      examinerModelVersion: "gpt-5-2026",
+      rejectedObjections: [],
       challengeAdjudication: adj,
       finalScore: 3,
       roles: { scorers: ["claude", "gpt"], reconciler: null, examiner: "gpt", challengeAdjudicator: "gemini" },
@@ -61,5 +63,37 @@ describe("type shapes compile and round-trip", () => {
     expect(record.scores).toHaveLength(2);
     expect(sterile.score).toBe(4);
     expect((record.objections ?? [])[0].kind).toBe("overcredit");
+  });
+
+  it("allows the unchallenged shape: examinerModelVersion and rejectedObjections both null", () => {
+    const cell: CellRef = { subjectId: "subject-01", element: "E1" };
+    const cite: Citation = { line: 3, quote: "sentiment neuron" };
+    const cs: CellScore = {
+      cell,
+      score: 3,
+      citations: [cite],
+      justification: "j",
+      judgeId: "claude",
+      modelVersion: "m",
+      voided: false,
+    };
+    const record: CellRecord = {
+      cell,
+      scores: [cs, cs],
+      materialDisagreement: false,
+      reconciliation: null,
+      challenged: false,
+      challengeReason: null,
+      objections: null,
+      examinerJudgeId: null,
+      examinerModelVersion: null,
+      rejectedObjections: null,
+      challengeAdjudication: null,
+      finalScore: 3,
+      roles: { scorers: ["claude", "gpt"], reconciler: null, examiner: null, challengeAdjudicator: null },
+      seed: 5,
+    };
+    expect(record.examinerModelVersion).toBeNull();
+    expect(record.rejectedObjections).toBeNull();
   });
 });

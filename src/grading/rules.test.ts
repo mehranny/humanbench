@@ -27,8 +27,14 @@ describe("challengeReason", () => {
     expect(challengeReason(4, true, false)).toBe("high-score");
     expect(challengeReason(5, false, false)).toBe("high-score");
   });
-  it("returns agreed-na for a final of na", () => {
+  it("returns agreed-na only when final is na AND agreed", () => {
     expect(challengeReason("na", true, false)).toBe("agreed-na");
+  });
+  it("falls through to the sampled check for a reconciled (non-agreed) na", () => {
+    expect(challengeReason("na", false, true)).toBe("sampled");
+  });
+  it("returns null for a reconciled (non-agreed) na that was not sampled", () => {
+    expect(challengeReason("na", false, false)).toBeNull();
   });
   it("returns sampled when sampled and not high/na", () => {
     expect(challengeReason(3, true, true)).toBe("sampled");

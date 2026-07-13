@@ -108,21 +108,58 @@ describe("gradeCell — agreement path", () => {
 
 describe("gradeCell — high-score challenge", () => {
   it("challenges an agreed 5, runs the examiner, and applies the adjudicated final", async () => {
-    const judges = [
-      mockJudge("claude", "cm", { score: 5, challengeFinal: 4 }),
-      mockJudge("gpt", "gm", { score: 5, challengeFinal: 4 }),
-      mockJudge("gemini", "gem", { score: 5, challengeFinal: 4, objections: [{ kind: "overcredit", claim: "stated only", citations: [{ line: 2, quote: "claims deep expertise" }] }] }),
-    ];
-    const rec = await gradeCell(base(judges));
+    const ids = ["claude", "gpt", "gemini"];
+    const seed = 5;
+    const cellIndex = 2;
+    const roles = assignRoles(ids, cellIndex, seed);
+    const goodObjection: Objection = {
+      kind: "overcredit",
+      claim: "stated only",
+      citations: [{ line: 2, quote: "claims deep expertise" }],
+    };
+    const scripts: Record<string, Script> = {
+      [roles.scorers[0]]: { score: 5, challengeFinal: 4 },
+      [roles.scorers[1]]: { score: 5, challengeFinal: 4 },
+      [roles.examiner]: { score: 5, challengeFinal: 4, objections: [goodObjection] },
+    };
+    const judges = ids.map((id) => mockJudge(id, id + "-v", scripts[id]));
+    const rec = await gradeCell(base(judges, { seed, cellIndex }));
     expect(rec.challenged).toBe(true);
     expect(rec.challengeReason).toBe("high-score");
     expect(rec.examinerJudgeId).not.toBeNull();
     expect(rec.challengeAdjudication).not.toBeNull();
     expect(rec.challengeAdjudication?.changed).toBe(true);
     expect(rec.finalScore).toBe(4);
+    // examinerModelVersion recorded from the examiner call's response; no drops here.
+    expect(rec.examinerModelVersion).toBe(roles.examiner + "-v");
+    expect(rec.rejectedObjections).toEqual([]);
   });
 
-  it("drops examiner objections whose citations fail cite-check (quote-mining guard)", async () => {
+  it("drops examiner objections whose citations fail cite-check (quote-mining guard) but still calls the adjudicator when some objections survive", async () => {
+    const ids = ["claude", "gpt", "gemini"];
+    const seed = 5;
+    const cellIndex = 2;
+    const roles = assignRoles(ids, cellIndex, seed);
+    const badObjection: Objection = { kind: "miscite", claim: "made up", citations: [{ line: 99, quote: "not in dossier" }] };
+    const goodObjection: Objection = {
+      kind: "overcredit",
+      claim: "stated only",
+      citations: [{ line: 2, quote: "claims deep expertise" }],
+    };
+    const scripts: Record<string, Script> = {
+      [roles.scorers[0]]: { score: 5, challengeFinal: 4 },
+      [roles.scorers[1]]: { score: 5, challengeFinal: 4 },
+      [roles.examiner]: { score: 5, challengeFinal: 4, objections: [badObjection, goodObjection] },
+    };
+    const judges = ids.map((id) => mockJudge(id, id + "-v", scripts[id]));
+    const rec = await gradeCell(base(judges, { seed, cellIndex }));
+    expect(rec.objections).toEqual([goodObjection]); // the fabricated-citation objection was filtered out
+    expect(rec.rejectedObjections).toEqual([badObjection]);
+    expect(rec.challengeAdjudication).not.toBeNull(); // a surviving objection still reaches the adjudicator
+    expect(rec.finalScore).toBe(4);
+  });
+
+  it("does NOT call the challenge adjudicator when the quote-mining filter drops ALL objections", async () => {
     const ids = ["claude", "gpt", "gemini"];
     const seed = 5;
     const cellIndex = 2;
@@ -135,7 +172,65 @@ describe("gradeCell — high-score challenge", () => {
     };
     const judges = ids.map((id) => mockJudge(id, id + "-v", scripts[id]));
     const rec = await gradeCell(base(judges, { seed, cellIndex }));
-    expect(rec.objections).toEqual([]); // the fabricated-citation objection was filtered out
+
+    expect(rec.challenged).toBe(true);
+    expect(rec.challengeReason).toBe("high-score");
+    expect(rec.objections).toEqual([]); // empty surviving list
+    expect(rec.rejectedObjections).toEqual([badObjection]);
+    expect(rec.challengeAdjudication).toBeNull(); // adjudicator not called — no surviving evidence
+    expect(rec.finalScore).toBe(5); // provisional stands
+
+    // The adjudicator role collapses onto the examiner judge in the N=3 scheme; assert that
+    // judge's mock never received a CHALLENGE ADJUDICATION TASK prompt (call-count assertion).
+    const adjudicatorJudge = judges.find((j) => j.id === roles.challengeAdjudicator)!;
+    const adjudicationCalls = (adjudicatorJudge.call as any).mock.calls.filter((c: any[]) =>
+      c[0].prompt.includes("CHALLENGE ADJUDICATION TASK"),
+    );
+    expect(adjudicationCalls).toHaveLength(0);
+  });
+});
+
+describe("gradeCell — examinerModelVersion / rejectedObjections on the unchallenged path", () => {
+  it("records both as null when the cell is never challenged", async () => {
+    const judges = [mockJudge("claude", "cm", { score: 3 }), mockJudge("gpt", "gm", { score: 3 }), mockJudge("gemini", "gem", { score: 3 })];
+    const rec = await gradeCell(base(judges));
+    expect(rec.challenged).toBe(false);
+    expect(rec.examinerModelVersion).toBeNull();
+    expect(rec.rejectedObjections).toBeNull();
+  });
+});
+
+describe("gradeCell — numberedDossier line-numbering cosmetics", () => {
+  it("does not double-number dossier lines already prefixed 'N.' or 'N:'", async () => {
+    const preNumbered = [
+      "1. (OBSERVED, H) [E1] built the model and shipped a reference implementation.",
+      "2: (STATED, L) [E1] claims deep expertise with no artifact.",
+    ];
+    const judges = [mockJudge("claude", "cm", { score: 3 }), mockJudge("gpt", "gm", { score: 3 }), mockJudge("gemini", "gem", { score: 3 })];
+    await gradeCell(base(judges, { dossierLines: preNumbered }));
+    const anyScorerCall = (judges[0].call as any).mock.calls
+      .concat((judges[1].call as any).mock.calls, (judges[2].call as any).mock.calls)
+      .map((c: any[]) => c[0].prompt)
+      .find((p: string) => p.includes("SCORING TASK"));
+    // Rendered as-is (no extra "1: 1. ..." / "1: 2: ..." double numbering).
+    expect(anyScorerCall).toContain(preNumbered[0]);
+    expect(anyScorerCall).toContain(preNumbered[1]);
+    expect(anyScorerCall).not.toContain(`1: ${preNumbered[0]}`);
+    expect(anyScorerCall).not.toContain(`2: ${preNumbered[1]}`);
+  });
+
+  it("still prefixes 'N: ' for lines with no existing number", async () => {
+    const judges = [mockJudge("claude", "cm", { score: 3 }), mockJudge("gpt", "gm", { score: 3 }), mockJudge("gemini", "gem", { score: 3 })];
+    await gradeCell(base(judges)); // DOSSIER lines already start with "1. " / "2. " (numbered)
+    const bareDossier = ["built the model and shipped a reference implementation.", "claims deep expertise with no artifact."];
+    const judges2 = [mockJudge("claude", "cm", { score: 3 }), mockJudge("gpt", "gm", { score: 3 }), mockJudge("gemini", "gem", { score: 3 })];
+    await gradeCell(base(judges2, { dossierLines: bareDossier }));
+    const anyScorerCall = (judges2[0].call as any).mock.calls
+      .concat((judges2[1].call as any).mock.calls, (judges2[2].call as any).mock.calls)
+      .map((c: any[]) => c[0].prompt)
+      .find((p: string) => p.includes("SCORING TASK"));
+    expect(anyScorerCall).toContain(`1: ${bareDossier[0]}`);
+    expect(anyScorerCall).toContain(`2: ${bareDossier[1]}`);
   });
 });
 
