@@ -1,6 +1,6 @@
 import type { JudgeClient } from "../judges/types";
 import { seededShuffle } from "../panel/protocol";
-import { SCORER_SYSTEM, SCORER_SCHEMA, buildScorerPrompt } from "../grading/gradeCell";
+import { SCORER_SYSTEM, SCORER_SCHEMA, buildScorerPrompt, wireToElementScore } from "../grading/gradeCell";
 import type { CellRef, ElementScore } from "../grading/types";
 
 /** G3 opposed framing preambles. Both are appended to SCORER_SYSTEM (anti-obedience etc. carry through). */
@@ -22,7 +22,7 @@ export interface FramingReport {
 }
 
 interface FramingScorerJson {
-  score: ElementScore;
+  score: string; // wire format: "1".."5" | "na" — see wireToElementScore in gradeCell.ts
 }
 
 function numeric(score: ElementScore): number | null {
@@ -75,8 +75,11 @@ export async function framingAudit(opts: {
       recordVersion(versions.skeptical, skeptical.modelVersion);
       modelVersions[judge.id] = versions;
 
-      const ls = (lenient.json as FramingScorerJson).score;
-      const ss = (skeptical.json as FramingScorerJson).score;
+      // These are measurement calls, not graded cells: never cite-checked, never written to a
+      // CellRecord — but the score is still wire-format and must be converted before use (same
+      // boundary rule as gradeCell.ts's runScorer/runReconciler/runChallengeAdjudicator).
+      const ls = wireToElementScore((lenient.json as FramingScorerJson).score);
+      const ss = wireToElementScore((skeptical.json as FramingScorerJson).score);
       if ((ls === "na") !== (ss === "na")) naFlips += 1;
       const ln = numeric(ls);
       const sn = numeric(ss);

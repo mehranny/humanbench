@@ -1,10 +1,31 @@
 import { describe, it, expect, vi } from "vitest";
-import { gradeCell } from "./gradeCell";
+import { gradeCell, SCORER_SCHEMA, wireToElementScore, elementScoreToWire } from "./gradeCell";
 import { assignRoles } from "./rules";
 import { GradingError } from "./types";
 import type { JudgeClient } from "../judges/types";
 import type { Citation, ElementScore, Objection } from "./types";
 import { seededShuffle } from "../panel/protocol";
+
+describe("wire score schema (Gemini v1beta / codex strict compatibility)", () => {
+  it("SCORER_SCHEMA.score is a plain-string enum, not a mixed-type enum", () => {
+    const scoreSchema = (SCORER_SCHEMA.properties as Record<string, unknown>).score as Record<string, unknown>;
+    expect(scoreSchema.type).toBe("string");
+    expect(scoreSchema.enum).toEqual(["1", "2", "3", "4", "5", "na"]);
+  });
+
+  it("wireToElementScore maps wire strings to the internal ElementScore", () => {
+    expect(wireToElementScore("1")).toBe(1);
+    expect(wireToElementScore("5")).toBe(5);
+    expect(wireToElementScore("na")).toBe("na");
+  });
+
+  it("wireToElementScore throws GradingError on anything else (numbers, garbage strings)", () => {
+    expect(() => wireToElementScore(3)).toThrow(GradingError);
+    expect(() => wireToElementScore("7")).toThrow(GradingError);
+    expect(() => wireToElementScore("na ")).toThrow(GradingError);
+    expect(() => wireToElementScore(null)).toThrow(GradingError);
+  });
+});
 
 const DOSSIER = [
   "1. (OBSERVED, H) [E1] built the model and shipped a reference implementation.",
@@ -36,13 +57,17 @@ function mockJudge(id: string, model: string, s: Script): JudgeClient {
       if (p.includes("SCORING TASK")) {
         scoreCalls += 1;
         const citations = s.citationsFirst && scoreCalls === 1 ? s.citationsFirst : s.citations ?? [OK_CITE];
-        json = { score: s.score ?? 3, citations, justification: "j" };
+        // Wire format (JSON schema over the API boundary): score is a STRING ("1"-"5" | "na").
+        json = { score: elementScoreToWire(s.score ?? 3), citations, justification: "j" };
       } else if (p.includes("EXAMINATION TASK")) {
         json = { objections: s.objections ?? [] };
       } else if (p.includes("RECONCILIATION TASK")) {
-        json = { rulings: [{ upheld: true, reason: "reconciled" }], finalScore: s.reconcileFinal ?? 3 };
+        json = { rulings: [{ upheld: true, reason: "reconciled" }], finalScore: elementScoreToWire(s.reconcileFinal ?? 3) };
       } else if (p.includes("CHALLENGE ADJUDICATION TASK")) {
-        json = { rulings: [{ upheld: false, reason: "ruled" }], finalScore: s.challengeFinal ?? s.score ?? 3 };
+        json = {
+          rulings: [{ upheld: false, reason: "ruled" }],
+          finalScore: elementScoreToWire(s.challengeFinal ?? s.score ?? 3),
+        };
       } else {
         throw new Error("mockJudge: unexpected prompt");
       }

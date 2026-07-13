@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { JudgeClient, JudgeCallOptions, JudgeResponse } from "../judges/types";
 import type { CellRecord, ElementScore } from "../grading/types";
-import { gradeCell } from "../grading/gradeCell";
+import { gradeCell, elementScoreToWire } from "../grading/gradeCell";
 import { writeCellRecord, writeGradingIndex } from "../grading/archive";
 import { evaluateTraps, PREREGISTERED_CATCH_THRESHOLD } from "../traps/evaluate";
 import type { TrapDossier } from "../traps/types";
@@ -148,12 +148,18 @@ export function makeVariedDryRunJudge(id: string): JudgeClient {
         };
       } else if (required.includes("rulings")) {
         const element = extractElement(opts.prompt);
-        json = { rulings: [], finalScore: variedScore(id, element) };
+        // Wire format (JSON schema over the API boundary): finalScore is a STRING ("1"-"5" | "na").
+        json = { rulings: [], finalScore: elementScoreToWire(variedScore(id, element)) };
       } else {
         const element = extractElement(opts.prompt);
         const score = variedScore(id, element);
         const citations = score === "na" ? [] : firstCitation(opts.prompt);
-        json = { score, citations, justification: `deterministic varied score for ${id}/${element}` };
+        // Wire format (JSON schema over the API boundary): score is a STRING ("1"-"5" | "na").
+        json = {
+          score: elementScoreToWire(score),
+          citations,
+          justification: `deterministic varied score for ${id}/${element}`,
+        };
       }
       return Promise.resolve({ json, modelVersion, raw: {} });
     },

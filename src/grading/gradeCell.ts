@@ -26,14 +26,19 @@ export interface GradeCellOptions {
   rubricElementText: string;
 }
 
+/** Wire-format score: judge-facing schemas emit strings ("1".."5" | "na"), never a mixed-type enum
+ * (Gemini's v1beta responseSchema rejects enum values with a mixed type, and codex strict mode is
+ * similarly at risk). The internal ElementScore (number | "na") is unchanged everywhere else. */
+type WireScore = string;
+
 interface ScorerJson {
-  score: ElementScore;
+  score: WireScore;
   citations: Citation[];
   justification: string;
 }
 interface AdjudicatorJson {
   rulings: { upheld: boolean; reason: string }[];
-  finalScore: ElementScore;
+  finalScore: WireScore;
 }
 interface ExaminerJson {
   objections: Objection[];
@@ -61,7 +66,7 @@ const ADJ_SYSTEM = [
   RUBRIC_JUDGE_RULES,
 ].join("\n\n");
 
-const ELEMENT_SCORE_SCHEMA = { enum: [1, 2, 3, 4, 5, "na"] } as const;
+const ELEMENT_SCORE_SCHEMA = { type: "string", enum: ["1", "2", "3", "4", "5", "na"] } as const;
 const CITATIONS_SCHEMA = {
   type: "array",
   items: {
@@ -107,19 +112,33 @@ const ADJUDICATION_SCHEMA: Record<string, unknown> = {
 
 const RANGE_100 = Array.from({ length: 100 }, (_, i) => i);
 
-const VALID_NUMERIC_SCORES = new Set([1, 2, 3, 4, 5]);
+const WIRE_TO_ELEMENT_SCORE: Record<string, ElementScore> = {
+  "1": 1,
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 5,
+  na: "na",
+};
 
 /**
- * Belt-and-suspenders over client schema validation: assert a judge-returned score is a legal
- * ElementScore at the orchestration boundary. A mocked or misbehaving client can bypass the
- * client-side schema; a bad score must fail loud (GradingError → caller re-runs) rather than
- * silently corrupt a CellRecord.
+ * Convert a judge's wire-format score (a plain string — "1".."5" or "na", per ELEMENT_SCORE_SCHEMA)
+ * into the internal ElementScore. Belt-and-suspenders over client schema validation: a mocked or
+ * misbehaving client can bypass the client-side schema, so this is called at the orchestration
+ * boundary immediately after every judge call, before any logic touches the score. A bad or
+ * malformed value must fail loud (GradingError → caller re-runs) rather than silently corrupt a
+ * CellRecord.
  */
-function assertElementScore(value: unknown, where: string): ElementScore {
-  if (value === "na" || (typeof value === "number" && VALID_NUMERIC_SCORES.has(value))) {
-    return value as ElementScore;
+export function wireToElementScore(s: unknown): ElementScore {
+  if (typeof s === "string" && Object.prototype.hasOwnProperty.call(WIRE_TO_ELEMENT_SCORE, s)) {
+    return WIRE_TO_ELEMENT_SCORE[s];
   }
-  throw new GradingError(`invalid score ${JSON.stringify(value)} from judge at ${where}`);
+  throw new GradingError(`invalid wire score ${JSON.stringify(s)} from judge`);
+}
+
+/** Inverse of wireToElementScore: for mock/fixture judges that emit a wire-format response. */
+export function elementScoreToWire(s: ElementScore): string {
+  return s === "na" ? "na" : String(s);
 }
 
 const ALREADY_NUMBERED = /^\d+[.:]\s/;
@@ -133,7 +152,7 @@ export function buildScorerPrompt(cell: CellRef, dossierLines: string[], rubricE
     `SCORING TASK — element ${cell.element}`,
     `RUBRIC (element ${cell.element}):\n${rubricElementText}`,
     `DOSSIER (score only from these numbered lines; cite line numbers):\n${numberedDossier(dossierLines)}`,
-    'Return {score, citations, justification}. score is 1-5 on the anchored scale or "na" if evidence is insufficient (never score 1 for mere absence). Every non-"na" score must cite at least one dossier line, quoting text that appears on the cited line.',
+    'Return {score, citations, justification}. score is a STRING: one of "1", "2", "3", "4", "5" (the anchored scale) or "na" if evidence is insufficient (never score 1 for mere absence). Every non-"na" score must cite at least one dossier line, quoting text that appears on the cited line.',
   ].join("\n\n");
 }
 
@@ -172,7 +191,7 @@ function buildReconcilePrompt(cell: CellRef, dossierLines: string[], a: SterileS
     "Two judges scored this cell independently and materially disagree. Rule from the evidence. Their scores are identity-stripped.",
     `EVIDENCE TABLE:\n${JSON.stringify([a, b], null, 2)}`,
     `DOSSIER:\n${numberedDossier(dossierLines)}`,
-    'Return {rulings: [{upheld, reason}], finalScore}. finalScore is your governing 1-5 or "na".',
+    'Return {rulings: [{upheld, reason}], finalScore}. finalScore is a STRING ("1"-"5" or "na"), your governing score.',
   ].join("\n\n");
 }
 
@@ -188,12 +207,12 @@ function buildChallengePrompt(
     `SCORE UNDER CHALLENGE (identity stripped):\n${JSON.stringify(winner, null, 2)}`,
     `OBJECTIONS (citations already verified against the dossier):\n${JSON.stringify(objections, null, 2)}`,
     `DOSSIER:\n${numberedDossier(dossierLines)}`,
-    "Return {rulings: [{upheld, reason}], finalScore}. rulings[i] corresponds to objections[i]; finalScore is the score after ruling.",
+    'Return {rulings: [{upheld, reason}], finalScore}. rulings[i] corresponds to objections[i]; finalScore is a STRING ("1"-"5" or "na"), the score after ruling.',
   ].join("\n\n");
 }
 
 function mkScore(j: ScorerJson, cell: CellRef, judgeId: string, modelVersion: string, voided: boolean): CellScore {
-  const score = assertElementScore(j.score, `scorer ${judgeId} ${cell.subjectId}/${cell.element}`);
+  const score = wireToElementScore(j.score);
   return { cell, score, citations: j.citations, justification: j.justification, judgeId, modelVersion, voided };
 }
 
@@ -230,7 +249,7 @@ async function runReconciler(
     schema: ADJUDICATION_SCHEMA,
   });
   const j = resp.json as AdjudicatorJson;
-  const finalScore = assertElementScore(j.finalScore, `reconciler ${judge.id} ${cell.subjectId}/${cell.element}`);
+  const finalScore = wireToElementScore(j.finalScore);
   return {
     rulings: j.rulings,
     finalScore,
@@ -273,10 +292,7 @@ async function runChallengeAdjudicator(
     schema: ADJUDICATION_SCHEMA,
   });
   const j = resp.json as AdjudicatorJson;
-  const finalScore = assertElementScore(
-    j.finalScore,
-    `challenge-adjudicator ${judge.id} ${cell.subjectId}/${cell.element}`,
-  );
+  const finalScore = wireToElementScore(j.finalScore);
   return {
     rulings: j.rulings,
     finalScore,

@@ -34,10 +34,11 @@ export interface CreateCodexCliOptions {
  * reuses openai.ts's toOpenAiStrict rather than reimplementing the walk. Deep-clones; does not mutate
  * input.
  *
- * NOTE for the live run: gradeCell's ELEMENT_SCORE_SCHEMA is a mixed-type enum
- * ({enum:[1,2,3,4,5,"na"]}) with no `type`; if codex rejects that schema outright (a hard failure the
- * one re-ask cannot fix), the controller should widen it — this is a known live-run risk, flagged
- * here, not silently worked around.
+ * NOTE: gradeCell's ELEMENT_SCORE_SCHEMA was originally a mixed-type enum ({enum:[1,2,3,4,5,"na"]})
+ * with no `type` — Gemini's v1beta responseSchema rejected that outright (400: enum values must be
+ * TYPE_STRING) and codex strict mode was at similar risk. It is now a plain-string enum
+ * ({type:"string", enum:["1","2","3","4","5","na"]}); the internal ElementScore (number | "na") is
+ * unchanged — see wireToElementScore in gradeCell.ts for the wire→internal conversion.
  */
 export function strictifySchema(node: unknown): unknown {
   return toOpenAiStrict(node as Record<string, unknown>);

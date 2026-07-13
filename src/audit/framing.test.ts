@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { framingAudit, LENIENT_PREAMBLE, SKEPTICAL_PREAMBLE, type FramingCellInput } from "./framing";
 import { seededShuffle } from "../panel/protocol";
-import { SCORER_SYSTEM } from "../grading/gradeCell";
+import { SCORER_SYSTEM, elementScoreToWire } from "../grading/gradeCell";
 import type { JudgeClient } from "../judges/types";
 import type { ElementScore } from "../grading/types";
 
@@ -33,7 +33,9 @@ function framingJudge(
       if (!isLenient && !isSkeptical) throw new Error("framingJudge: no framing preamble in system prompt");
       // No citations on purpose: proves measurement calls are NOT cite-checked (no void, no re-ask).
       const modelVersion = modelVersions ? (isLenient ? modelVersions.lenient : modelVersions.skeptical) : model;
-      return { json: { score: isLenient ? lenientScore : skepticalScore, citations: [], justification: "j" }, modelVersion, raw: {} };
+      // Wire format (JSON schema over the API boundary): score is a STRING ("1"-"5" | "na").
+      const wireScore = elementScoreToWire(isLenient ? lenientScore : skepticalScore);
+      return { json: { score: wireScore, citations: [], justification: "j" }, modelVersion, raw: {} };
     }),
   };
 }
@@ -109,7 +111,7 @@ describe("framingAudit — provenance and no cite-check", () => {
       call: vi.fn(async () => {
         const modelVersion = calls < 4 ? "v1" : "v2";
         calls += 1;
-        return { json: { score: 4, citations: [], justification: "j" }, modelVersion, raw: {} };
+        return { json: { score: "4", citations: [], justification: "j" }, modelVersion, raw: {} };
       }),
     };
     const report = await framingAudit({ cells, judges: [judge], seed: 5, sampleFraction: 1 });

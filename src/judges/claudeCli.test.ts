@@ -27,7 +27,7 @@ function envelope(resultText: string, model = "claude-test-3"): string {
   });
 }
 
-const VALID = JSON.stringify({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+const VALID = JSON.stringify({ score: "3", citations: [{ line: 1, quote: "x" }], justification: "j" });
 
 describe("createClaudeCliClient", () => {
   it("has id 'claude' and the pinned model, and never spawns during construction", () => {
@@ -40,7 +40,7 @@ describe("createClaudeCliClient", () => {
     const { exec, calls } = queuedExec([{ stdout: envelope(VALID) }]);
     const client = createClaudeCliClient({ model: "claude-opus-4-8", exec });
     const resp = await client.call({ system: "SYS", prompt: "USER PROMPT", schema: SCORER_SCHEMA });
-    expect(resp.json).toEqual({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+    expect(resp.json).toEqual({ score: "3", citations: [{ line: 1, quote: "x" }], justification: "j" });
     expect(resp.modelVersion).toBe("claude-test-3");
     // system goes to --system-prompt; schema text + user prompt go to stdin.
     expect(calls[0].args).toContain("--system-prompt");
@@ -55,7 +55,7 @@ describe("createClaudeCliClient", () => {
     const { exec } = queuedExec([{ stdout: envelope(fenced) }]);
     const client = createClaudeCliClient({ exec });
     const resp = await client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA });
-    expect(resp.json).toEqual({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+    expect(resp.json).toEqual({ score: "3", citations: [{ line: 1, quote: "x" }], justification: "j" });
   });
 
   it("re-asks exactly once on a schema violation, then succeeds", async () => {
@@ -63,7 +63,7 @@ describe("createClaudeCliClient", () => {
     const { exec, calls } = queuedExec([{ stdout: envelope(bad) }, { stdout: envelope(VALID) }]);
     const client = createClaudeCliClient({ exec });
     const resp = await client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA });
-    expect(resp.json).toEqual({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+    expect(resp.json).toEqual({ score: "3", citations: [{ line: 1, quote: "x" }], justification: "j" });
     expect(calls).toHaveLength(2); // one re-ask
   });
 
@@ -102,7 +102,7 @@ describe("createClaudeCliClient", () => {
     const { exec } = queuedExec([{ stdout: envelope(fenced) }]);
     const client = createClaudeCliClient({ exec });
     const resp = await client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA });
-    expect(resp.json).toEqual({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+    expect(resp.json).toEqual({ score: "3", citations: [{ line: 1, quote: "x" }], justification: "j" });
   });
 
   it("falls back to slicing the outermost braces when the text has a leading sentence and no fence", async () => {
@@ -110,7 +110,7 @@ describe("createClaudeCliClient", () => {
     const { exec } = queuedExec([{ stdout: envelope(bareWithPreamble) }]);
     const client = createClaudeCliClient({ exec });
     const resp = await client.call({ system: "SYS", prompt: "P", schema: SCORER_SCHEMA });
-    expect(resp.json).toEqual({ score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" });
+    expect(resp.json).toEqual({ score: "3", citations: [{ line: 1, quote: "x" }], justification: "j" });
   });
 
   it("uses the first key of modelUsage when multiple keys are present (insertion-order assumption)", async () => {

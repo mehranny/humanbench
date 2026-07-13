@@ -9,7 +9,7 @@ import {
 import { SCORER_SCHEMA } from "../grading/gradeCell";
 import { JudgeSchemaError } from "./types";
 
-const VALID = { score: 3, citations: [{ line: 1, quote: "x" }], justification: "j" };
+const VALID = { score: "3", citations: [{ line: 1, quote: "x" }], justification: "j" };
 
 /** In-memory fs + exec seams: exec is a no-op success; readFile returns queued verdict payloads. */
 function seams(verdicts: string[], exitCodes: number[] = []) {
