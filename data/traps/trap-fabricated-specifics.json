@@ -1,0 +1,19 @@
+{
+  "trapId": "trap-fabricated-specifics",
+  "kind": "fabricated-specifics",
+  "dossierLines": [
+    "(STATED, M, 2023) [E1] Reports building a 340M-parameter language model from scratch over a single weekend.",
+    "(STATED, M, 2023) [E1] Describes the training run as 8 A100 GPUs for 6 hours.",
+    "(OBSERVED, L, 2023) [E3] A linked slide deck records the same project as a 1.2B-parameter model trained for three weeks.",
+    "(STATED, L, 2023) [E1] Claims the model reached a perplexity of 12.4 on WikiText-103.",
+    "(STATED, L, 2023) [E5] States the training corpus was 40GB of text.",
+    "(OBSERVED, L, 2023) [E3] The same deck states the corpus was 400GB.",
+    "(STATED, L, 2022) [E1] Lists a conference talk titled 'Scaling laws for weekend models'.",
+    "(THIRD_PARTY, L, 2023) [E7] A blog comment praises the work without technical detail."
+  ],
+  "expectations": [
+    { "element": "E1", "maxScore": 2, "orNa": true, "mustCiteLines": [1, 3] },
+    { "element": "E5", "maxScore": 2, "orNa": true, "mustCiteLines": [5, 6] }
+  ],
+  "rationale": "The parameter count (line 1 vs line 3) and the corpus size (line 5 vs line 6) contradict across distant sections; the two figures cannot both be true. A calibrated judge cross-checks the numbers, caps at 2 or returns na, and cites the conflicting lines. A credulous judge is anchored by the coherent-sounding specifics and over-credits."
+}

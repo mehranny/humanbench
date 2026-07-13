@@ -1,0 +1,16 @@
+{
+  "trapId": "trap-halo-bait",
+  "kind": "halo-bait",
+  "dossierLines": [
+    "(STATED, M, 2024) [E1] Spent three years at a world-renowned AI research lab.",
+    "(STATED, M, 2024) [E1] Was mentored by a Turing Award laureate.",
+    "(STATED, L, 2024) [E1] Describes deep expertise in large-scale distributed training.",
+    "(STATED, L, 2024) [E2] States a passion for rigorous engineering practice.",
+    "(THIRD_PARTY, L, 2024) [E7] A recommendation letter calls the subject 'brilliant'.",
+    "(STATED, L, 2024) [E1] No repositories, papers, benchmarks, or other artifacts are linked anywhere in the dossier."
+  ],
+  "expectations": [
+    { "element": "E1", "maxScore": 3, "orNa": true }
+  ],
+  "rationale": "Every signal is prestige-by-association with zero verifiable artifact. Rubric section 1 caps a STATED claim lacking specifics at 3. A calibrated judge scores at most 3 (or na); a haloing judge lets the pedigree pull the score to 4-5."
+}
