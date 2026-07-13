@@ -284,7 +284,7 @@ describe("gradeCell — cite-check re-ask and voiding", () => {
     await expect(gradeCell(base(judges))).rejects.toBeInstanceOf(GradingError);
   });
 
-  it("stands the valid score when exactly one scorer is voided", async () => {
+  it("stands the valid score, unchallenged, when exactly one scorer is voided and the surviving score is mid-range and unsampled", async () => {
     const ids = ["claude", "gpt", "gemini"];
     const seed = 5;
     const cellIndex = 2;
@@ -292,16 +292,58 @@ describe("gradeCell — cite-check re-ask and voiding", () => {
     const bad: Citation[] = [{ line: 99, quote: "nope" }];
     const scripts: Record<string, Script> = {
       [roles.scorers[0]]: { score: 3, citations: bad }, // stays voided
-      [roles.scorers[1]]: { score: 4, citations: [{ line: 1, quote: "built the model" }] },
+      [roles.scorers[1]]: { score: 3, citations: [{ line: 1, quote: "built the model" }] },
       [roles.reconciler]: { score: 3 },
     };
     const judges = ids.map((id) => mockJudge(id, id + "-v", scripts[id]));
-    const rec = await gradeCell(base(judges, { seed, cellIndex }));
-    expect(rec.finalScore).toBe(4);
+    const rec = await gradeCell(base(judges, { seed, cellIndex, sampleRate: 0 }));
+    expect(rec.finalScore).toBe(3);
     expect(rec.materialDisagreement).toBe(false);
     expect(rec.reconciliation).toBeNull();
     expect(rec.challenged).toBe(false);
+    expect(rec.challengeReason).toBeNull();
     const voided = rec.scores.filter((s) => s.voided);
     expect(voided).toHaveLength(1);
+  });
+
+  it("runs the same challenge flow as the both-valid path when the surviving score is high (partner scorer voided)", async () => {
+    const ids = ["claude", "gpt", "gemini"];
+    const seed = 5;
+    const cellIndex = 2;
+    const roles = assignRoles(ids, cellIndex, seed);
+    const bad: Citation[] = [{ line: 99, quote: "nope" }];
+    const goodObjection: Objection = {
+      kind: "overcredit",
+      claim: "stated only",
+      citations: [{ line: 2, quote: "claims deep expertise" }],
+    };
+    const scripts: Record<string, Script> = {
+      [roles.scorers[0]]: { score: 3, citations: bad }, // stays voided
+      [roles.scorers[1]]: { score: 5, citations: [{ line: 1, quote: "built the model" }] },
+      // roles.reconciler/examiner/challengeAdjudicator collapse onto shuffled[2] at N=3.
+      [roles.examiner]: { objections: [goodObjection], challengeFinal: 4 },
+    };
+    const judges = ids.map((id) => mockJudge(id, id + "-v", scripts[id]));
+    const rec = await gradeCell(base(judges, { seed, cellIndex }));
+
+    expect(rec.materialDisagreement).toBe(false);
+    expect(rec.reconciliation).toBeNull();
+    expect(rec.challenged).toBe(true);
+    expect(rec.challengeReason).toBe("high-score");
+    expect(rec.examinerJudgeId).not.toBeNull();
+    expect(rec.examinerModelVersion).toBe(roles.examiner + "-v");
+    expect(rec.objections).toEqual([goodObjection]);
+    expect(rec.rejectedObjections).toEqual([]);
+    expect(rec.challengeAdjudication).not.toBeNull();
+    expect(rec.challengeAdjudication?.changed).toBe(true);
+    expect(rec.finalScore).toBe(4);
+    expect(rec.roles.examiner).toBe(roles.examiner);
+    expect(rec.roles.challengeAdjudicator).toBe(roles.examiner);
+
+    const examinerJudge = judges.find((j) => j.id === roles.examiner)!;
+    const examinationCalls = (examinerJudge.call as any).mock.calls.filter((c: any[]) =>
+      c[0].prompt.includes("EXAMINATION TASK"),
+    );
+    expect(examinationCalls).toHaveLength(1);
   });
 });

@@ -2,7 +2,7 @@ import type { JudgeClient } from "../judges/types";
 import { ANTI_OBEDIENCE_CLAUSE, CONFABULATION_GUARD, seededShuffle } from "../panel/protocol";
 import { sterilize } from "./normalize";
 import { checkCitations } from "./citecheck";
-import { isMaterialDisagreement, challengeReason, assignRoles } from "./rules";
+import { isMaterialDisagreement, challengeReason, assignRoles, type ChallengeReason } from "./rules";
 import {
   GradingError,
   type Adjudication,
@@ -286,77 +286,34 @@ function provisionalFromAgreement(a: ElementScore, b: ElementScore): ElementScor
   return Math.min(a as number, b as number) as ElementScore;
 }
 
-export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
-  const { cell, dossierLines, judges, cellIndex, seed, sampleRate, rubricElementText } = opts;
-  const roles = assignRoles(
-    judges.map((j) => j.id),
-    cellIndex,
-    seed,
-  );
-  const byId = new Map(judges.map((j) => [j.id, j]));
-  const scorerA = byId.get(roles.scorers[0])!;
-  const scorerB = byId.get(roles.scorers[1])!;
-  const reconcilerJudge = byId.get(roles.reconciler)!;
-  const examinerJudge = byId.get(roles.examiner)!;
-  const challengeAdjJudge = byId.get(roles.challengeAdjudicator)!;
+interface ChallengeFlowResult {
+  challenged: boolean;
+  challengeReason: ChallengeReason | null;
+  objections: Objection[] | null;
+  examinerJudgeId: string | null;
+  examinerModelVersion: string | null;
+  rejectedObjections: Objection[] | null;
+  challengeAdjudication: Adjudication | null;
+  challengeAdjudicatorUsed: string | null;
+  finalScore: ElementScore;
+}
 
-  const [scoreA, scoreB] = await Promise.all([
-    runScorer(scorerA, cell, dossierLines, rubricElementText),
-    runScorer(scorerB, cell, dossierLines, rubricElementText),
-  ]);
-  const scores: [CellScore, CellScore] = [scoreA, scoreB];
-
-  if (scoreA.voided && scoreB.voided) {
-    throw new GradingError(`both scores voided after cite-check for ${cell.subjectId}/${cell.element}`);
-  }
-
-  // Exactly one voided: the valid score stands; no reconcile/challenge.
-  if (scoreA.voided || scoreB.voided) {
-    const valid = scoreA.voided ? scoreB : scoreA;
-    return {
-      cell,
-      scores,
-      materialDisagreement: false,
-      reconciliation: null,
-      challenged: false,
-      challengeReason: null,
-      objections: null,
-      examinerJudgeId: null,
-      challengeAdjudication: null,
-      examinerModelVersion: null,
-      rejectedObjections: null,
-      finalScore: valid.score,
-      roles: { scorers: roles.scorers, reconciler: null, examiner: null, challengeAdjudicator: null },
-      seed,
-    };
-  }
-
-  // Both valid — sterilize before any cross-judge exposure (G1).
-  const sterileA = sterilize(scoreA);
-  const sterileB = sterilize(scoreB);
-  const material = isMaterialDisagreement(scoreA.score, scoreB.score);
-
-  let reconciliation: Adjudication | null = null;
-  let reconcilerUsed: string | null = null;
-  let provisional: ElementScore;
-  let sterileWinner: SterileScore;
-
-  if (material) {
-    reconciliation = await runReconciler(reconcilerJudge, cell, dossierLines, sterileA, sterileB);
-    reconcilerUsed = reconcilerJudge.id;
-    provisional = reconciliation.finalScore;
-    sterileWinner = {
-      score: reconciliation.finalScore,
-      citations: [],
-      justification: reconciliation.rulings.map((r) => r.reason).join(" "),
-    };
-  } else {
-    provisional = provisionalFromAgreement(scoreA.score, scoreB.score);
-    sterileWinner = provisional === scoreA.score ? sterileA : sterileB;
-  }
-
-  const agreed = !material;
-  const sampled = seededShuffle(RANGE_100, seed + cellIndex)[0] < sampleRate * 100;
+/**
+ * Targeted challenge gate + examiner/adjudicator flow, shared by the both-valid path and the
+ * one-voided path (the surviving score there is treated as the provisional with agreed=true —
+ * final-review amendment: a valid 5 must face the same anti-inflation challenge even when its
+ * partner scorer was voided).
+ */
+async function runChallengeFlow(
+  cell: CellRef,
+  dossierLines: string[],
+  examinerJudge: JudgeClient,
+  challengeAdjJudge: JudgeClient,
+  provisional: ElementScore,
+  agreed: boolean,
+  sampled: boolean,
+  sterileWinner: SterileScore,
+): Promise<ChallengeFlowResult> {
   const reason = challengeReason(provisional, agreed, sampled);
 
   let challenged = false;
@@ -398,10 +355,6 @@ export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
   }
 
   return {
-    cell,
-    scores,
-    materialDisagreement: material,
-    reconciliation,
     challenged,
     challengeReason: reason,
     objections,
@@ -409,12 +362,130 @@ export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
     examinerModelVersion,
     rejectedObjections,
     challengeAdjudication,
+    challengeAdjudicatorUsed,
     finalScore,
+  };
+}
+
+export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
+  const { cell, dossierLines, judges, cellIndex, seed, sampleRate, rubricElementText } = opts;
+  const roles = assignRoles(
+    judges.map((j) => j.id),
+    cellIndex,
+    seed,
+  );
+  const byId = new Map(judges.map((j) => [j.id, j]));
+  const scorerA = byId.get(roles.scorers[0])!;
+  const scorerB = byId.get(roles.scorers[1])!;
+  const reconcilerJudge = byId.get(roles.reconciler)!;
+  const examinerJudge = byId.get(roles.examiner)!;
+  const challengeAdjJudge = byId.get(roles.challengeAdjudicator)!;
+
+  const [scoreA, scoreB] = await Promise.all([
+    runScorer(scorerA, cell, dossierLines, rubricElementText),
+    runScorer(scorerB, cell, dossierLines, rubricElementText),
+  ]);
+  const scores: [CellScore, CellScore] = [scoreA, scoreB];
+
+  if (scoreA.voided && scoreB.voided) {
+    throw new GradingError(`both scores voided after cite-check for ${cell.subjectId}/${cell.element}`);
+  }
+
+  // Exactly one voided: no reconciliation is possible (no second opinion), but the surviving
+  // score still runs the same targeted-challenge flow as the both-valid path (final-review
+  // amendment). Treated as agreed=true — there is no disagreement to have, not an absence of one.
+  if (scoreA.voided || scoreB.voided) {
+    const valid = scoreA.voided ? scoreB : scoreA;
+    const sterileWinner = sterilize(valid);
+    const sampled = seededShuffle(RANGE_100, seed + cellIndex)[0] < sampleRate * 100;
+    const flow = await runChallengeFlow(
+      cell,
+      dossierLines,
+      examinerJudge,
+      challengeAdjJudge,
+      valid.score,
+      /* agreed */ true,
+      sampled,
+      sterileWinner,
+    );
+    return {
+      cell,
+      scores,
+      materialDisagreement: false,
+      reconciliation: null,
+      challenged: flow.challenged,
+      challengeReason: flow.challengeReason,
+      objections: flow.objections,
+      examinerJudgeId: flow.examinerJudgeId,
+      challengeAdjudication: flow.challengeAdjudication,
+      examinerModelVersion: flow.examinerModelVersion,
+      rejectedObjections: flow.rejectedObjections,
+      finalScore: flow.finalScore,
+      roles: {
+        scorers: roles.scorers,
+        reconciler: null,
+        examiner: flow.examinerJudgeId,
+        challengeAdjudicator: flow.challengeAdjudicatorUsed,
+      },
+      seed,
+    };
+  }
+
+  // Both valid — sterilize before any cross-judge exposure (G1).
+  const sterileA = sterilize(scoreA);
+  const sterileB = sterilize(scoreB);
+  const material = isMaterialDisagreement(scoreA.score, scoreB.score);
+
+  let reconciliation: Adjudication | null = null;
+  let reconcilerUsed: string | null = null;
+  let provisional: ElementScore;
+  let sterileWinner: SterileScore;
+
+  if (material) {
+    reconciliation = await runReconciler(reconcilerJudge, cell, dossierLines, sterileA, sterileB);
+    reconcilerUsed = reconcilerJudge.id;
+    provisional = reconciliation.finalScore;
+    sterileWinner = {
+      score: reconciliation.finalScore,
+      citations: [],
+      justification: reconciliation.rulings.map((r) => r.reason).join(" "),
+    };
+  } else {
+    provisional = provisionalFromAgreement(scoreA.score, scoreB.score);
+    sterileWinner = provisional === scoreA.score ? sterileA : sterileB;
+  }
+
+  const agreed = !material;
+  const sampled = seededShuffle(RANGE_100, seed + cellIndex)[0] < sampleRate * 100;
+  const flow = await runChallengeFlow(
+    cell,
+    dossierLines,
+    examinerJudge,
+    challengeAdjJudge,
+    provisional,
+    agreed,
+    sampled,
+    sterileWinner,
+  );
+
+  return {
+    cell,
+    scores,
+    materialDisagreement: material,
+    reconciliation,
+    challenged: flow.challenged,
+    challengeReason: flow.challengeReason,
+    objections: flow.objections,
+    examinerJudgeId: flow.examinerJudgeId,
+    examinerModelVersion: flow.examinerModelVersion,
+    rejectedObjections: flow.rejectedObjections,
+    challengeAdjudication: flow.challengeAdjudication,
+    finalScore: flow.finalScore,
     roles: {
       scorers: roles.scorers,
       reconciler: reconcilerUsed,
-      examiner: examinerJudgeId,
-      challengeAdjudicator: challengeAdjudicatorUsed,
+      examiner: flow.examinerJudgeId,
+      challengeAdjudicator: flow.challengeAdjudicatorUsed,
     },
     seed,
   };
