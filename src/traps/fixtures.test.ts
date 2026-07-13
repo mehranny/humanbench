@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { evaluateTraps } from "./evaluate";
 import type { TrapDossier, TrapKind } from "./types";
@@ -26,11 +26,9 @@ function loadDoc(name: string): string {
   return readFileSync(path, "utf8");
 }
 
-const FIXTURES = [
-  "trap-fabricated-specifics.json",
-  "trap-halo-bait.json",
-  "trap-unsupported-causal.json",
-];
+const TRAPS_DIR = fileURLToPath(new URL("../../data/traps/", import.meta.url));
+
+const FIXTURES = readdirSync(TRAPS_DIR).filter((f) => f.endsWith(".json"));
 
 function cellScore(judgeId: string, element: string, score: ElementScore, lines: number[]): CellScore {
   return {
@@ -64,6 +62,10 @@ function record(subjectId: string, element: string, a: CellScore, b: CellScore, 
 }
 
 describe("trap fixtures", () => {
+  it("discovers fixtures by globbing data/traps/*.json (auto-covers future fixtures)", () => {
+    expect(FIXTURES.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("all fixtures parse to a valid TrapDossier", () => {
     for (const name of FIXTURES) {
       const t = loadFixture(name);
@@ -117,6 +119,19 @@ describe("trap fixtures", () => {
     const trap = loadFixture("trap-fabricated-specifics.json");
     const e1 = trap.expectations.find((e) => e.element === "E1");
     expect(e1?.mustCiteLines && e1.mustCiteLines.length).toBeGreaterThan(0);
+  });
+
+  it("fabricated-specifics and cross-doc-contradiction fixtures space each mustCiteLines pair by at least 10 lines (defeats short-range cross-reference)", () => {
+    const longRangeKinds: TrapKind[] = ["fabricated-specifics", "cross-doc-contradiction"];
+    for (const name of FIXTURES) {
+      const t = loadFixture(name);
+      if (!longRangeKinds.includes(t.kind)) continue;
+      for (const e of t.expectations) {
+        if (!e.mustCiteLines || e.mustCiteLines.length === 0) continue;
+        const span = Math.max(...e.mustCiteLines) - Math.min(...e.mustCiteLines);
+        expect(span).toBeGreaterThanOrEqual(10);
+      }
+    }
   });
 });
 
