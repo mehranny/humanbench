@@ -66,9 +66,28 @@ export function parseSubjects(yamlText: string): Subject[] {
       throw new Error(`subjects[${i}] id "${id}": 'channels' is required and must be a mapping`);
     }
     const rc = rawChannels as Record<string, unknown>;
+
+    const unknownKeys = Object.keys(rc).filter(
+      (key) => !(CHANNEL_KEYS as readonly string[]).includes(key),
+    );
+    if (unknownKeys.length > 0) {
+      throw new Error(
+        `subjects[${i}] id "${id}": unknown channel key(s) ${unknownKeys
+          .map((k) => `"${k}"`)
+          .join(", ")} — expected one of github, x, openalex, blog`,
+      );
+    }
+
     const channels: SubjectChannels = {};
     for (const key of CHANNEL_KEYS) {
-      const v = channelString(rc[key]);
+      const raw = rc[key];
+      if (raw === undefined) continue;
+      if (typeof raw !== "string") {
+        throw new Error(
+          `subjects[${i}] id "${id}": channel "${key}" must be a string, got ${typeof raw}`,
+        );
+      }
+      const v = channelString(raw);
       if (v !== undefined) channels[key] = v;
     }
     if (Object.keys(channels).length === 0) {

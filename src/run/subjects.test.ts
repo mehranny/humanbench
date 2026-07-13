@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { parseSubjects } from "./subjects";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { parseSubjects, loadSubjects } from "./subjects";
 
 const VALID = `
 subjects:
@@ -82,5 +84,47 @@ subjects:
     channels: { github: a }
 `;
     expect(() => parseSubjects(yaml)).toThrow(/name/);
+  });
+
+  it("rejects an unknown channel key, naming the subject id and the unknown key", () => {
+    const yaml = `
+subjects:
+  - id: typo-sub
+    name: X
+    channels: { gihub: a }
+`;
+    expect(() => parseSubjects(yaml)).toThrow(/typo-sub/);
+    expect(() => parseSubjects(yaml)).toThrow(/gihub/);
+  });
+
+  it("rejects a non-string channel value with a type error naming id, key, and expected type", () => {
+    const yaml = `
+subjects:
+  - id: badtype-sub
+    name: X
+    channels: { github: 12345 }
+`;
+    expect(() => parseSubjects(yaml)).toThrow(/badtype-sub/);
+    expect(() => parseSubjects(yaml)).toThrow(/github/);
+    expect(() => parseSubjects(yaml)).toThrow(/string/i);
+  });
+
+  it("distinguishes the type error from the missing-channels error", () => {
+    const yaml = `
+subjects:
+  - id: badtype-sub2
+    name: X
+    channels: { github: 12345 }
+`;
+    expect(() => parseSubjects(yaml)).not.toThrow(/at least one channel/);
+  });
+});
+
+describe("loadSubjects — regression smoke test", () => {
+  it("parses subjects.example.yaml from the repo root without throwing, yielding >= 1 subject", () => {
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    const examplePath = path.resolve(here, "../../subjects.example.yaml");
+    const subjects = loadSubjects(examplePath);
+    expect(subjects.length).toBeGreaterThanOrEqual(1);
   });
 });
