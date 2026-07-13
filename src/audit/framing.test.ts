@@ -1,0 +1,72 @@
+import { describe, it, expect, vi } from "vitest";
+import { framingAudit, LENIENT_PREAMBLE, SKEPTICAL_PREAMBLE, type FramingCellInput } from "./framing";
+import { seededShuffle } from "../panel/protocol";
+import type { JudgeClient } from "../judges/types";
+import type { ElementScore } from "../grading/types";
+
+const RUBRIC = "E1 KnowledgeBench.";
+const cells: FramingCellInput[] = [
+  { cell: { subjectId: "subject-01", element: "E1" }, dossierLines: ["1. built the model"], rubricElementText: RUBRIC },
+  { cell: { subjectId: "subject-02", element: "E1" }, dossierLines: ["1. shipped a library"], rubricElementText: RUBRIC },
+  { cell: { subjectId: "subject-03", element: "E1" }, dossierLines: ["1. wrote a blog post"], rubricElementText: RUBRIC },
+  { cell: { subjectId: "subject-04", element: "E1" }, dossierLines: ["1. gave a talk"], rubricElementText: RUBRIC },
+];
+
+/** A judge that returns `lenientScore` under the lenient preamble and `skepticalScore` otherwise. */
+function framingJudge(id: string, model: string, lenientScore: ElementScore, skepticalScore: ElementScore): JudgeClient {
+  return {
+    id,
+    model,
+    call: vi.fn(async (opts) => {
+      const isLenient = opts.system.includes(LENIENT_PREAMBLE);
+      const isSkeptical = opts.system.includes(SKEPTICAL_PREAMBLE);
+      if (!isLenient && !isSkeptical) throw new Error("framingJudge: no framing preamble in system prompt");
+      // No citations on purpose: proves measurement calls are NOT cite-checked (no void, no re-ask).
+      return { json: { score: isLenient ? lenientScore : skepticalScore, citations: [], justification: "j" }, modelVersion: model, raw: {} };
+    }),
+  };
+}
+
+describe("framingAudit — deterministic sample", () => {
+  it("samples seededShuffle(cells, seed+104729) sliced to round(n*fraction)", async () => {
+    const seed = 5;
+    const sampleFraction = 0.5;
+    const judges = [framingJudge("claude", "cm", 4, 2)];
+    const report = await framingAudit({ cells, judges, seed, sampleFraction });
+
+    const shuffled = seededShuffle(cells, seed + 104729);
+    const expected = shuffled.slice(0, Math.round(cells.length * sampleFraction)).map((c) => c.cell);
+    expect(report.sampledCells).toEqual(expected);
+    expect(report.sampledCells).toHaveLength(2);
+  });
+});
+
+describe("framingAudit — delta and na-flips", () => {
+  it("computes mean |lenient - skeptical| over both-numeric cells", async () => {
+    const judges = [framingJudge("claude", "cm", 4, 2)]; // delta 2 on every cell
+    const report = await framingAudit({ cells, judges, seed: 5, sampleFraction: 1 });
+    const claude = report.perJudge.find((p) => p.judgeId === "claude")!;
+    expect(claude.delta).toBeCloseTo(2, 10);
+    expect(claude.naFlips).toBe(0);
+    expect(claude.n).toBe(4);
+  });
+
+  it("counts an na under one framing only as an na-flip and excludes it from delta", async () => {
+    const judges = [framingJudge("gpt", "gm", "na", 3)]; // every sampled cell flips na<->numeric
+    const report = await framingAudit({ cells, judges, seed: 5, sampleFraction: 1 });
+    const gpt = report.perJudge.find((p) => p.judgeId === "gpt")!;
+    expect(gpt.naFlips).toBe(4);
+    expect(gpt.delta).toBe(0); // no both-numeric cell contributes
+    expect(gpt.n).toBe(4);
+  });
+});
+
+describe("framingAudit — provenance and no cite-check", () => {
+  it("records modelVersion per judge and makes exactly two calls per sampled cell", async () => {
+    const judges = [framingJudge("gemini", "gem-v", 5, 5)];
+    const report = await framingAudit({ cells, judges, seed: 5, sampleFraction: 1 });
+    expect(report.modelVersions.gemini).toBe("gem-v");
+    // 4 sampled cells * 2 framing calls = 8 calls; none re-asked (measurement calls are not cite-checked).
+    expect((judges[0].call as any).mock.calls).toHaveLength(8);
+  });
+});

@@ -47,7 +47,7 @@ const RUBRIC_JUDGE_RULES = [
   "Give a one-line justification citing dossier line numbers; every non-\"na\" score must cite at least one line.",
 ].join("\n");
 
-const SCORER_SYSTEM = [ANTI_OBEDIENCE_CLAUSE, CONFABULATION_GUARD, RUBRIC_JUDGE_RULES].join("\n\n");
+export const SCORER_SYSTEM = [ANTI_OBEDIENCE_CLAUSE, CONFABULATION_GUARD, RUBRIC_JUDGE_RULES].join("\n\n");
 const EXAMINER_SYSTEM = [
   ANTI_OBEDIENCE_CLAUSE,
   CONFABULATION_GUARD,
@@ -70,7 +70,7 @@ const CITATIONS_SCHEMA = {
     required: ["line", "quote"],
   },
 } as const;
-const SCORER_SCHEMA: Record<string, unknown> = {
+export const SCORER_SCHEMA: Record<string, unknown> = {
   type: "object",
   properties: { score: ELEMENT_SCORE_SCHEMA, citations: CITATIONS_SCHEMA, justification: { type: "string" } },
   required: ["score", "citations", "justification"],
@@ -128,7 +128,7 @@ function numberedDossier(lines: string[]): string {
   return lines.map((l, i) => (ALREADY_NUMBERED.test(l) ? l : `${i + 1}: ${l}`)).join("\n");
 }
 
-function buildScorerPrompt(cell: CellRef, dossierLines: string[], rubricElementText: string): string {
+export function buildScorerPrompt(cell: CellRef, dossierLines: string[], rubricElementText: string): string {
   return [
     `SCORING TASK — element ${cell.element}`,
     `RUBRIC (element ${cell.element}):\n${rubricElementText}`,
