@@ -684,7 +684,7 @@ export function evaluateTraps(
   // correlatedMisses: (trap, element) with >= 1 outcome, every one a miss.
   const byCell = new Map<string, TrapOutcome[]>();
   for (const o of outcomes) {
-    const key = `${o.trapId} ${o.element}`;
+    const key = `${o.trapId}::${o.element}`;
     (byCell.get(key) ?? byCell.set(key, []).get(key)!).push(o);
   }
   const correlatedMisses: { trapId: string; element: string }[] = [];
@@ -1697,7 +1697,7 @@ export function pairOverturnAudit(records: CellRecord[]): PairReport {
     for (const s of r.scores) {
       if (s.voided) continue;
       if (s.judgeId === adjudicator) continue; // no self-pairs (never happens at N=3)
-      const key = `${s.judgeId} ${adjudicator}`;
+      const key = `${s.judgeId}::${adjudicator}`;
       let stat = map.get(key);
       if (!stat) {
         stat = { scorer: s.judgeId, adjudicator, opportunities: 0, overturns: 0, overturnRate: 0 };

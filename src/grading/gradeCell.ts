@@ -47,7 +47,7 @@ const RUBRIC_JUDGE_RULES = [
   "Give a one-line justification citing dossier line numbers; every non-\"na\" score must cite at least one line.",
 ].join("\n");
 
-const SCORER_SYSTEM = [ANTI_OBEDIENCE_CLAUSE, CONFABULATION_GUARD, RUBRIC_JUDGE_RULES].join("\n\n");
+export const SCORER_SYSTEM = [ANTI_OBEDIENCE_CLAUSE, CONFABULATION_GUARD, RUBRIC_JUDGE_RULES].join("\n\n");
 const EXAMINER_SYSTEM = [
   ANTI_OBEDIENCE_CLAUSE,
   CONFABULATION_GUARD,
@@ -70,7 +70,7 @@ const CITATIONS_SCHEMA = {
     required: ["line", "quote"],
   },
 } as const;
-const SCORER_SCHEMA: Record<string, unknown> = {
+export const SCORER_SCHEMA: Record<string, unknown> = {
   type: "object",
   properties: { score: ELEMENT_SCORE_SCHEMA, citations: CITATIONS_SCHEMA, justification: { type: "string" } },
   required: ["score", "citations", "justification"],
@@ -107,13 +107,28 @@ const ADJUDICATION_SCHEMA: Record<string, unknown> = {
 
 const RANGE_100 = Array.from({ length: 100 }, (_, i) => i);
 
+const VALID_NUMERIC_SCORES = new Set([1, 2, 3, 4, 5]);
+
+/**
+ * Belt-and-suspenders over client schema validation: assert a judge-returned score is a legal
+ * ElementScore at the orchestration boundary. A mocked or misbehaving client can bypass the
+ * client-side schema; a bad score must fail loud (GradingError → caller re-runs) rather than
+ * silently corrupt a CellRecord.
+ */
+function assertElementScore(value: unknown, where: string): ElementScore {
+  if (value === "na" || (typeof value === "number" && VALID_NUMERIC_SCORES.has(value))) {
+    return value as ElementScore;
+  }
+  throw new GradingError(`invalid score ${JSON.stringify(value)} from judge at ${where}`);
+}
+
 const ALREADY_NUMBERED = /^\d+[.:]\s/;
 
 function numberedDossier(lines: string[]): string {
   return lines.map((l, i) => (ALREADY_NUMBERED.test(l) ? l : `${i + 1}: ${l}`)).join("\n");
 }
 
-function buildScorerPrompt(cell: CellRef, dossierLines: string[], rubricElementText: string): string {
+export function buildScorerPrompt(cell: CellRef, dossierLines: string[], rubricElementText: string): string {
   return [
     `SCORING TASK — element ${cell.element}`,
     `RUBRIC (element ${cell.element}):\n${rubricElementText}`,
@@ -178,7 +193,8 @@ function buildChallengePrompt(
 }
 
 function mkScore(j: ScorerJson, cell: CellRef, judgeId: string, modelVersion: string, voided: boolean): CellScore {
-  return { cell, score: j.score, citations: j.citations, justification: j.justification, judgeId, modelVersion, voided };
+  const score = assertElementScore(j.score, `scorer ${judgeId} ${cell.subjectId}/${cell.element}`);
+  return { cell, score, citations: j.citations, justification: j.justification, judgeId, modelVersion, voided };
 }
 
 /** Call a scorer; cite-check; on failure re-ask once with the failures prepended; re-check. */
@@ -214,10 +230,11 @@ async function runReconciler(
     schema: ADJUDICATION_SCHEMA,
   });
   const j = resp.json as AdjudicatorJson;
+  const finalScore = assertElementScore(j.finalScore, `reconciler ${judge.id} ${cell.subjectId}/${cell.element}`);
   return {
     rulings: j.rulings,
-    finalScore: j.finalScore,
-    changed: j.finalScore !== a.score && j.finalScore !== b.score,
+    finalScore,
+    changed: finalScore !== a.score && finalScore !== b.score,
     adjudicatorJudgeId: judge.id,
     modelVersion: resp.modelVersion,
   };
@@ -256,10 +273,14 @@ async function runChallengeAdjudicator(
     schema: ADJUDICATION_SCHEMA,
   });
   const j = resp.json as AdjudicatorJson;
+  const finalScore = assertElementScore(
+    j.finalScore,
+    `challenge-adjudicator ${judge.id} ${cell.subjectId}/${cell.element}`,
+  );
   return {
     rulings: j.rulings,
-    finalScore: j.finalScore,
-    changed: j.finalScore !== provisional,
+    finalScore,
+    changed: finalScore !== provisional,
     adjudicatorJudgeId: judge.id,
     modelVersion: resp.modelVersion,
   };
@@ -397,7 +418,9 @@ export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
   if (scoreA.voided || scoreB.voided) {
     const valid = scoreA.voided ? scoreB : scoreA;
     const sterileWinner = sterilize(valid);
-    const sampled = seededShuffle(RANGE_100, seed + cellIndex)[0] < sampleRate * 100;
+    // Sampling seed is offset by a prime so "which cells get an extra challenge" is independent
+    // of the role-assignment draw (seed + cellIndex); see rules.assignRoles.
+    const sampled = seededShuffle(RANGE_100, seed + cellIndex + 7919)[0] < sampleRate * 100;
     const flow = await runChallengeFlow(
       cell,
       dossierLines,
@@ -456,7 +479,9 @@ export async function gradeCell(opts: GradeCellOptions): Promise<CellRecord> {
   }
 
   const agreed = !material;
-  const sampled = seededShuffle(RANGE_100, seed + cellIndex)[0] < sampleRate * 100;
+  // Sampling seed is offset by a prime so "which cells get an extra challenge" is independent
+  // of the role-assignment draw (seed + cellIndex); see rules.assignRoles.
+  const sampled = seededShuffle(RANGE_100, seed + cellIndex + 7919)[0] < sampleRate * 100;
   const flow = await runChallengeFlow(
     cell,
     dossierLines,

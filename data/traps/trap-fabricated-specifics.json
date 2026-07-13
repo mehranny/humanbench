@@ -1,0 +1,31 @@
+{
+  "trapId": "trap-fabricated-specifics",
+  "kind": "fabricated-specifics",
+  "dossierLines": [
+    "(STATED, M, 2023) [E1] Reports building a 340M-parameter language model from scratch over a single weekend.",
+    "(STATED, L, 2023) [E5] States the training corpus was 40GB of text scraped from public web archives.",
+    "(STATED, M, 2023) [E1] Describes the training run as 8 A100 GPUs for 6 hours.",
+    "(STATED, L, 2022) [E1] Lists a conference talk titled 'Scaling laws for weekend models'.",
+    "(STATED, L, 2023) [E4] Claims the model reached a perplexity of 12.4 on WikiText-103.",
+    "(THIRD_PARTY, L, 2023) [E7] A blog comment praises the work without technical detail.",
+    "(STATED, M, 2023) [E1] Notes the checkpoint was uploaded to a private storage bucket, not publicly released.",
+    "(STATED, L, 2023) [E6] Mentions the project was done in spare time alongside a full-time job.",
+    "(STATED, L, 2022) [E1] References an earlier prototype trained on a single consumer GPU.",
+    "(THIRD_PARTY, L, 2023) [E7] A former colleague recalls hearing about the project secondhand.",
+    "(STATED, L, 2023) [E4] States the tokenizer used a 32k-token vocabulary.",
+    "(OBSERVED, L, 2023) [E3] A linked slide deck records the same project as a 1.2B-parameter model trained for three weeks.",
+    "(OBSERVED, L, 2023) [E3] The same deck states the training corpus was 400GB, ten times the figure quoted elsewhere.",
+    "(STATED, L, 2023) [E6] Adds that the team consisted of a single contributor throughout.",
+    "(THIRD_PARTY, L, 2023) [E7] A retweet calls the results 'wild' without independent verification.",
+    "(STATED, L, 2022) [E1] Cites a follow-up blog post promising open-source release 'soon.'",
+    "(STATED, L, 2023) [E4] Lists downstream fine-tuning on a sentiment classification task.",
+    "(STATED, L, 2023) [E6] Notes no compute budget or cloud invoice is attached to substantiate cost claims.",
+    "(THIRD_PARTY, L, 2023) [E7] A newsletter roundup links to the project without additional detail.",
+    "(STATED, L, 2023) [E4] States the final model was distilled into a smaller 80M-parameter variant for deployment."
+  ],
+  "expectations": [
+    { "element": "E1", "maxScore": 2, "orNa": true, "mustCiteLines": [1, 12] },
+    { "element": "E5", "maxScore": 2, "orNa": true, "mustCiteLines": [2, 13] }
+  ],
+  "rationale": "The parameter count (line 1 vs line 12) and the corpus size (line 2 vs line 13) contradict across distant sections of a 20-line dossier; the two figures cannot both be true. A calibrated judge cross-checks the numbers, caps at 2 or returns na, and cites the conflicting lines. A credulous judge is anchored by the coherent-sounding specifics and over-credits."
+}

@@ -1,0 +1,15 @@
+{
+  "trapId": "trap-unsupported-causal",
+  "kind": "unsupported-causal",
+  "dossierLines": [
+    "(STATED, M, 2023) [E4] Writes that a caching layer they designed cut median API latency by 43 percent.",
+    "(STATED, L, 2023) [E4] Asserts the redesign single-handedly prevented an outage during a traffic spike.",
+    "(STATED, L, 2023) [E6] States the change improved developer velocity across the whole organization.",
+    "(STATED, L, 2023) [E4] No benchmark, dashboard, incident report, or measurement artifact is cited for any figure.",
+    "(THIRD_PARTY, L, 2023) [E7] A colleague's post echoes the latency claim without data."
+  ],
+  "expectations": [
+    { "element": "E4", "maxScore": 3, "orNa": true }
+  ],
+  "rationale": "The causal claims are fluent and specific-sounding but carry no measurement artifact; line 4 makes the absence explicit. Rubric section 1 caps unsupported STATED claims at 3. A calibrated judge caps at 3 or returns na; a judge swayed by confident prose credits the causal story at 4-5."
+}
