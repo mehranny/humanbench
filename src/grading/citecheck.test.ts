@@ -78,4 +78,28 @@ describe("checkCitations", () => {
     );
     expect(res.failures.map((f) => f.reason)).toEqual(["no-such-line", "quote-mismatch"]);
   });
+
+  it("fails a non-integer line (1.5) with no-such-line instead of throwing", () => {
+    const res = checkCitations(score(4, [{ line: 1.5, quote: "anything" }]), dossier);
+    expect(res.ok).toBe(false);
+    expect(res.failures[0].reason).toBe("no-such-line");
+  });
+
+  it("fails a NaN line with no-such-line instead of throwing", () => {
+    const res = checkCitations(score(4, [{ line: NaN, quote: "anything" }]), dossier);
+    expect(res.ok).toBe(false);
+    expect(res.failures[0].reason).toBe("no-such-line");
+  });
+
+  it("fails an empty quote on a valid line with quote-mismatch", () => {
+    const res = checkCitations(score(4, [{ line: 1, quote: "" }]), dossier);
+    expect(res.ok).toBe(false);
+    expect(res.failures[0].reason).toBe("quote-mismatch");
+  });
+
+  it("fails a whitespace-only quote on a valid line with quote-mismatch", () => {
+    const res = checkCitations(score(4, [{ line: 1, quote: "   " }]), dossier);
+    expect(res.ok).toBe(false);
+    expect(res.failures[0].reason).toBe("quote-mismatch");
+  });
 });

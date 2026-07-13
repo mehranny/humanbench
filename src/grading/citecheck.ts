@@ -27,12 +27,13 @@ export function checkCitations(score: CellScore, dossierLines: string[]): CiteCh
   }
 
   for (const citation of score.citations) {
-    if (citation.line < 1 || citation.line > dossierLines.length) {
+    if (!Number.isInteger(citation.line) || citation.line < 1 || citation.line > dossierLines.length) {
       failures.push({ citation, reason: "no-such-line" });
       continue;
     }
     const lineText = normalizeWs(dossierLines[citation.line - 1]);
-    if (!lineText.includes(normalizeWs(citation.quote))) {
+    const normalizedQuote = normalizeWs(citation.quote);
+    if (normalizedQuote === "" || !lineText.includes(normalizedQuote)) {
       failures.push({ citation, reason: "quote-mismatch" });
     }
   }
