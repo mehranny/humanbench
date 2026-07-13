@@ -47,7 +47,9 @@ if (args.seed === undefined || Number.isNaN(args.seed)) {
   process.exit(1);
 }
 
-const config = loadEnv();
+// loadEnv() reads .env / process.env (dotenv.config()) — never invoked on the --dry-run path,
+// which must stay hermetic (no keys, no network, no filesystem reads outside the repo fixtures).
+const config = args.dryRun ? undefined : loadEnv();
 const subjects = loadSubjects(join(ROOT, "subjects.yaml"));
 const trapDossiers = loadTraps();
 const rubricByElement = loadRubricByElement();
@@ -75,7 +77,7 @@ const result = await runBench({
   judges,
   now: new Date(),
   harvest,
-  githubToken: config.githubToken,
+  githubToken: args.dryRun ? undefined : config.githubToken,
 });
 
 console.log(`bench complete (dryRun=${args.dryRun}, seed=${args.seed})`);

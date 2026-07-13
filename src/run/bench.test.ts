@@ -1,11 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { mkdtempSync, existsSync, readFileSync } from "node:fs";
+import { mkdtempSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runBench, makeDryRunJudge, ELEMENTS } from "./bench";
+import { runBench, makeDryRunJudge, makeVariedDryRunJudge, ELEMENTS } from "./bench";
 import type { Subject } from "./subjects";
 import type { TrapDossier } from "../traps/types";
+import type { CellRecord } from "../grading/types";
 
 function loadTrap(name: string): TrapDossier {
   const path = fileURLToPath(new URL(`../../data/traps/${name}`, import.meta.url));
@@ -27,6 +28,29 @@ const traps: TrapDossier[] = [
   loadTrap("trap-unsupported-causal.json"),
 ];
 
+/** Trap units grade ONLY their own expectations' elements (not all E1-E8) — live-run cost. */
+const TRAP_RECORD_COUNT = traps.reduce(
+  (sum, t) => sum + new Set(t.expectations.map((e) => e.element)).size,
+  0,
+);
+
+/**
+ * Count archived per-cell JSON files under <dir>/grading/<subjectId>/<element>.json. The
+ * grading/ dir returned by readdirSync also mixes in sibling report files (index.json,
+ * traps-report.json, judge-quality.json, dossier-key.json) for the real-records case, so only
+ * directory entries (one per subjectId) are descended into.
+ */
+function countArchivedRecords(gradingDir: string): number {
+  if (!existsSync(gradingDir)) return 0;
+  let count = 0;
+  for (const entry of readdirSync(gradingDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const subjectDir = join(gradingDir, entry.name);
+    count += readdirSync(subjectDir).filter((f) => f.endsWith(".json")).length;
+  }
+  return count;
+}
+
 describe("runBench — dry-run path (no keys, no network, deterministic)", () => {
   it("grades every cell, excludes traps from the index, and writes judge-quality", async () => {
     const outDir = mkdtempSync(join(tmpdir(), "humanbench-"));
@@ -43,9 +67,11 @@ describe("runBench — dry-run path (no keys, no network, deterministic)", () =>
       now: new Date("2026-07-12"),
     });
 
-    // Every cell graded: 2 subjects x 8 elements real; 3 traps x 8 elements trap.
+    // Every cell graded: 2 subjects x 8 elements real; traps graded ONLY on their own
+    // expectations' elements (not all E1-E8 — grading elements a trap says nothing about is
+    // pure live-run cost with no calibration signal).
     expect(result.realRecordCount).toBe(subjects.length * ELEMENTS.length);
-    expect(result.trapRecordCount).toBe(traps.length * ELEMENTS.length);
+    expect(result.trapRecordCount).toBe(TRAP_RECORD_COUNT);
 
     // The published index contains NO trap ids.
     const index = JSON.parse(readFileSync(result.indexPath, "utf8"));
@@ -57,6 +83,11 @@ describe("runBench — dry-run path (no keys, no network, deterministic)", () =>
     // Every CellRecord archived: real under grading/, traps under traps-internal/grading/.
     expect(existsSync(join(outDir, "grading", "subject-01", "E1.json"))).toBe(true);
     expect(existsSync(join(outDir, "traps-internal", "grading", "trap-halo-bait", "E1.json"))).toBe(true);
+
+    // Strengthened archive assertion: the count of files actually on disk under grading/ and
+    // traps-internal/grading/ equals the record counts runBench reports back.
+    expect(countArchivedRecords(join(outDir, "grading"))).toBe(result.realRecordCount);
+    expect(countArchivedRecords(join(outDir, "traps-internal", "grading"))).toBe(result.trapRecordCount);
 
     // judge-quality.json exists and carries the trap threshold + framing block.
     expect(existsSync(result.judgeQualityPath)).toBe(true);
@@ -81,5 +112,54 @@ describe("runBench — dry-run path (no keys, no network, deterministic)", () =>
     const a = await runBench({ ...common, outDir: outA, judges: mk() });
     const b = await runBench({ ...common, outDir: outB, judges: mk() });
     expect(readFileSync(a.indexPath, "utf8")).toBe(readFileSync(b.indexPath, "utf8"));
+  });
+});
+
+describe("runBench — varied dry-run judges (material disagreement + agreed high-score)", () => {
+  it("produces reconciliation, challenge adjudication, pair-overturn pairs, and framing bothNumeric", async () => {
+    const outDir = mkdtempSync(join(tmpdir(), "humanbench-varied-"));
+    const judges = [
+      makeVariedDryRunJudge("claude"),
+      makeVariedDryRunJudge("gpt"),
+      makeVariedDryRunJudge("gemini"),
+    ];
+
+    const result = await runBench({
+      seed: 42,
+      dryRun: true,
+      outDir,
+      subjects,
+      trapDossiers: traps,
+      rubricByElement: RUBRIC,
+      judges,
+      now: new Date("2026-07-12"),
+    });
+
+    // Read every archived real CellRecord back off disk (bench.ts's BenchResult only returns
+    // counts/paths, not the records themselves).
+    const gradingDir = join(outDir, "grading");
+    const records: CellRecord[] = [];
+    for (const entry of readdirSync(gradingDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const subjectDir = join(gradingDir, entry.name);
+      for (const file of readdirSync(subjectDir)) {
+        if (!file.endsWith(".json")) continue;
+        records.push(JSON.parse(readFileSync(join(subjectDir, file), "utf8")) as CellRecord);
+      }
+    }
+    expect(records.length).toBe(result.realRecordCount);
+
+    // (a) at least one record materially disagreed and went through reconciliation.
+    expect(records.some((r) => r.reconciliation !== null)).toBe(true);
+
+    // (b) at least one record was challenged through to a challenge adjudication.
+    expect(records.some((r) => r.challengeAdjudication !== null)).toBe(true);
+
+    // (c) pairOverturnAudit output in judge-quality.json has at least one pair.
+    const jq = JSON.parse(readFileSync(result.judgeQualityPath, "utf8"));
+    expect(jq.pairs.pairs.length).toBeGreaterThanOrEqual(1);
+
+    // (d) framing perJudge has at least one judge with bothNumeric > 0.
+    expect(jq.framing.perJudge.some((p: { bothNumeric: number }) => p.bothNumeric > 0)).toBe(true);
   });
 });

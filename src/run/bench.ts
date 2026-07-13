@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { JudgeClient, JudgeCallOptions, JudgeResponse } from "../judges/types";
-import type { CellRecord } from "../grading/types";
+import type { CellRecord, ElementScore } from "../grading/types";
 import { gradeCell } from "../grading/gradeCell";
 import { writeCellRecord, writeGradingIndex } from "../grading/archive";
 import { evaluateTraps, PREREGISTERED_CATCH_THRESHOLD } from "../traps/evaluate";
@@ -34,6 +34,114 @@ export function makeDryRunJudge(id: string): JudgeClient {
         json = { score: "na", citations: [], justification: "insufficient evidence (dry-run mock)" };
       }
       return Promise.resolve({ json, modelVersion: `${id}-dryrun`, raw: {} });
+    },
+  };
+}
+
+/**
+ * Deterministic per-(judgeId, element) score table for makeVariedDryRunJudge. Hand-picked (not a
+ * hash) so the fixture reliably exercises both a material disagreement (reconciliation) and an
+ * agreed 4/5 (challenge → examiner → challenge adjudicator), verified by simulation against the
+ * seed=42 role assignment used in bench.test.ts's varied-judge integration test. Falls back to a
+ * stable hash for any judgeId/element not in the table (e.g. a 4th judge, or elements beyond E1-E8).
+ */
+const VARIED_SCORE_TABLE: Record<string, Record<string, ElementScore>> = {
+  E1: { claude: 4, gpt: 4, gemini: 1 },
+  E2: { claude: 1, gpt: 3, gemini: 5 },
+  E3: { claude: 5, gpt: 5, gemini: 2 },
+  E4: { claude: 2, gpt: 2, gemini: 4 },
+  E5: { claude: 3, gpt: 1, gemini: 3 },
+  E6: { claude: 1, gpt: 5, gemini: 1 },
+  E7: { claude: "na", gpt: 4, gemini: 4 },
+  E8: { claude: 4, gpt: 1, gemini: "na" },
+};
+
+function hashScoreFallback(judgeId: string, element: string): ElementScore {
+  const key = `${judgeId}:${element}`;
+  let h = 0;
+  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+  const table: ElementScore[] = [1, 2, 3, 4, 5, "na"];
+  return table[Math.abs(h) % table.length];
+}
+
+function variedScore(judgeId: string, element: string): ElementScore {
+  return VARIED_SCORE_TABLE[element]?.[judgeId] ?? hashScoreFallback(judgeId, element);
+}
+
+/** Extract the element ("E1".."E8") named in a scorer/reconciler/examiner/challenge prompt. */
+function extractElement(prompt: string): string {
+  const m = prompt.match(/\bE[1-8]\b/);
+  return m ? m[0] : "E1";
+}
+
+/**
+ * Extract the rendered dossier lines from a gradeCell/framing prompt. All four prompt builders
+ * (buildScorerPrompt, buildExaminerPrompt, buildReconcilePrompt, buildChallengePrompt) embed a
+ * section starting with "DOSSIER" followed by the numbered lines, one per line, sections joined
+ * by "\n\n" (numberedDossier itself joins lines with a single "\n").
+ */
+function extractDossierLines(prompt: string): string[] {
+  const section = prompt.split("\n\n").find((s) => s.startsWith("DOSSIER"));
+  if (!section) return [];
+  return section.split("\n").slice(1);
+}
+
+/**
+ * numberedDossier (gradeCell.ts) only prepends "N: " to lines that do NOT already start with
+ * `\d+[.:]\s` (real-subject dossier lines from formatLine already start with "N. ", so they pass
+ * through unchanged and rendered text === the original dossierLines entry; trap dossier lines have
+ * no such prefix, so numberedDossier adds "N: ", which must be stripped back off to recover the
+ * original text this mock must quote to satisfy checkCitations).
+ */
+function rawDossierLine(renderedLine: string): string {
+  return renderedLine.replace(/^\d+:\s/, "");
+}
+
+/** A single valid citation (line 1) against whatever dossier the prompt embeds, or none. */
+function firstCitation(prompt: string): { line: number; quote: string }[] {
+  const lines = extractDossierLines(prompt);
+  if (lines.length === 0) return [];
+  const raw = rawDossierLine(lines[0]);
+  if (raw.trim() === "") return [];
+  return [{ line: 1, quote: raw }];
+}
+
+/**
+ * A second deterministic dry-run judge whose scorer/adjudicator scores are a pure function of
+ * (judgeId, element) — see VARIED_SCORE_TABLE. Unlike makeDryRunJudge (all-"na", used for the
+ * hermetic CLI path), this judge produces real spread: some element/judge pairs materially
+ * disagree (exercising the reconciler) and some agree at 4 or 5 (exercising the examiner +
+ * challenge adjudicator via the "high-score" challenge gate). Citations always land on dossier
+ * line 1 with the exact original line text, so cite-check never voids a score. The examiner
+ * always raises one objection citing line 1 (also always cite-check-valid), so any triggered
+ * challenge always reaches the challenge adjudicator.
+ */
+export function makeVariedDryRunJudge(id: string): JudgeClient {
+  return {
+    id,
+    model: `${id}-varied-dryrun`,
+    call(opts: JudgeCallOptions): Promise<JudgeResponse> {
+      const required = Array.isArray(opts.schema.required) ? (opts.schema.required as string[]) : [];
+      const modelVersion = `${id}-varied-dryrun`;
+      let json: unknown;
+      if (required.includes("objections")) {
+        const citations = firstCitation(opts.prompt);
+        json = {
+          objections:
+            citations.length > 0
+              ? [{ kind: "overcredit", claim: `deterministic varied-judge objection (${id})`, citations }]
+              : [],
+        };
+      } else if (required.includes("rulings")) {
+        const element = extractElement(opts.prompt);
+        json = { rulings: [], finalScore: variedScore(id, element) };
+      } else {
+        const element = extractElement(opts.prompt);
+        const score = variedScore(id, element);
+        const citations = score === "na" ? [] : firstCitation(opts.prompt);
+        json = { score, citations, justification: `deterministic varied score for ${id}/${element}` };
+      }
+      return Promise.resolve({ json, modelVersion, raw: {} });
     },
   };
 }
@@ -81,6 +189,10 @@ interface GradableUnit {
   subjectId: string;
   dossierLines: string[];
   isTrap: boolean;
+  /** Elements to grade for this unit: all of ELEMENTS for real subjects; for traps, only the
+   * elements named in the trap's own expectations (a trap's other elements say nothing about the
+   * trap, so grading them would be pure live-run cost with no calibration signal). */
+  elements: readonly string[];
 }
 
 export async function runBench(opts: RunBenchOptions): Promise<BenchResult> {
@@ -106,8 +218,13 @@ export async function runBench(opts: RunBenchOptions): Promise<BenchResult> {
   // 3. Gradable units: real (blind id) + traps (subjectId = trapId; never enters the prompt, so
   //    blinding is structurally intact — buildScorerPrompt uses only cell.element + dossierLines).
   const units: GradableUnit[] = [
-    ...dossiers.map((d) => ({ subjectId: d.blindId, dossierLines: d.lines, isTrap: false })),
-    ...opts.trapDossiers.map((t) => ({ subjectId: t.trapId, dossierLines: t.dossierLines, isTrap: true })),
+    ...dossiers.map((d) => ({ subjectId: d.blindId, dossierLines: d.lines, isTrap: false, elements: ELEMENTS })),
+    ...opts.trapDossiers.map((t) => ({
+      subjectId: t.trapId,
+      dossierLines: t.dossierLines,
+      isTrap: true,
+      elements: [...new Set(t.expectations.map((e) => e.element))],
+    })),
   ];
 
   // 4. Grade every unit x element.
@@ -115,7 +232,7 @@ export async function runBench(opts: RunBenchOptions): Promise<BenchResult> {
   const trapRecords: CellRecord[] = [];
   let cellIndex = 0;
   for (const unit of units) {
-    for (const element of ELEMENTS) {
+    for (const element of unit.elements) {
       const record = await gradeCell({
         cell: { subjectId: unit.subjectId, element },
         dossierLines: unit.dossierLines,
